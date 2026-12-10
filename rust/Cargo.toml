@@ -1,0 +1,17 @@
+[package]
+name = "applyverbalautopsy"
+version = "0.0.1"
+edition = "2024"
+rust-version = "1.85"
+description = "AVA (apply verbal autopsy): accuracy measures for verbal autopsy cause-of-death methods (CSMF accuracy, chance-corrected concordance). The full program follows at verbalautopsy.org."
+authors = ["Samuel J. Clark <work@samclark.net>"]
+license = "GPL-3.0-or-later"
+homepage = "https://verbalautopsy.org"
+repository = "https://github.com/verbalautopsy/applyverbalautopsy"
+readme = "README.md"
+keywords = ["verbal-autopsy", "cause-of-death", "mortality", "epidemiology", "csmf"]
+categories = ["science"]
+include = ["src/**", "Cargo.toml", "README.md", "LICENSE", "NOTICE"]
+
+# A workspace of its own, so that cargo does not look for one in a parent folder.
+[workspace]

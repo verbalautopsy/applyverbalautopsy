@@ -1,0 +1,58 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, please cite it as below. Developed with the assistance of Claude
+  (Anthropic) as a research assistant; every scientific and software development decision is the
+  author's, and the author reviewed everything it produced.
+title: "AVA (apply verbal autopsy)"
+type: software
+version: 0.0.1
+license: GPL-3.0-or-later
+url: "https://verbalautopsy.org"
+repository-code: "https://github.com/verbalautopsy/applyverbalautopsy"
+authors:
+  - family-names: Clark
+    given-names: Samuel J.
+    email: work@samclark.net
+    affiliation: "Department of Sociology, The Ohio State University"
+    orcid: "https://orcid.org/0000-0002-4929-6231"
+references:
+  - type: article
+    title: >-
+      Robust metrics for assessing the performance of different verbal autopsy cause assignment
+      methods in validation studies
+    authors:
+      - family-names: Murray
+        given-names: Christopher J. L.
+      - family-names: Lozano
+        given-names: Rafael
+      - family-names: Flaxman
+        given-names: Abraham D.
+      - family-names: Vahdatpour
+        given-names: Alireza
+      - family-names: Lopez
+        given-names: Alan D.
+    journal: Population Health Metrics
+    volume: 9
+    issue: 28
+    year: 2011
+    doi: 10.1186/1478-7954-9-28
+  - type: article
+    title: >-
+      Erratum to: Robust metrics for assessing the performance of different verbal autopsy cause
+      assignment methods in validation studies
+    authors:
+      - family-names: Murray
+        given-names: Christopher J. L.
+      - family-names: Lozano
+        given-names: Rafael
+      - family-names: Flaxman
+        given-names: Abraham D.
+      - family-names: Vahdatpour
+        given-names: Alireza
+      - family-names: Lopez
+        given-names: Alan D.
+    journal: Population Health Metrics
+    volume: 12
+    issue: 7
+    year: 2014
+    doi: 10.1186/1478-7954-12-7
