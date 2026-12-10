@@ -1,4 +1,4 @@
-# applyverbalautopsy (Rust)
+# applyverbalautopsy (Rust) <img src="https://raw.githubusercontent.com/verbalautopsy/applyverbalautopsy/main/brand/logo.png" align="right" height="139" alt="AVA logo" />
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25070919.svg)](https://doi.org/10.5281/zenodo.25070919)
 

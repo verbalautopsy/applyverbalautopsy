@@ -7,3 +7,20 @@ Licensed under the GNU General Public License, version 3 or (at your option) any
 
 This release contains no code copied, ported or modified from other software. The measures it
 computes are defined in the publications cited in README.md.
+
+Names and logo
+--------------
+
+The names "AVA", "apply verbal autopsy" and "applyverbalautopsy", the domain verbalautopsy.org and
+the AVA logo identify the official project of Samuel J. Clark. The GPL covers the code; it grants
+no rights to these names or to the logo. As additional terms under section 7 of the GNU General
+Public License, version 3:
+
+- the licence grants no rights under trademark law to these names or to the logo (section 7(e));
+- a modified version must be marked as different from the original: it must not use these names or
+  the logo, or anything confusingly similar, as its name or in a way that suggests it is the
+  original or is endorsed by its author (section 7(c)).
+
+The logo files (the folder brand/ in the source repository,
+https://github.com/verbalautopsy/applyverbalautopsy) are not licensed under the GPL; their terms
+are in brand/LICENSE.md.

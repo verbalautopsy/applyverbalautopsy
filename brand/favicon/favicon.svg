@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img">
+<title>AVA, apply verbal autopsy</title>
+<g transform="translate(40.0 0)"><polygon points="260.0,0.0 520.0,150.0 520.0,450.0 260.0,600.0 0.0,450.0 0.0,150.0" fill="#8EC5FF"/>
+<polygon points="260.0,18.5 504.0,159.2 504.0,440.8 260.0,581.5 16.0,440.8 16.0,159.2" fill="#0B2E83"/>
+<g transform="translate(32.9 144.2) scale(1.64)">
+<circle cx="15.5" cy="137.5" r="12.5" fill="#8EC5FF"/>
+<circle cx="47.5" cy="137.5" r="10.75" fill="none" stroke="#8EC5FF" stroke-width="3.5"/>
+<circle cx="79.5" cy="137.5" r="12.5" fill="#8EC5FF"/>
+<circle cx="111.5" cy="137.5" r="12.5" fill="#8EC5FF"/>
+<circle cx="31.5" cy="109.8" r="12.5" fill="#8EC5FF"/>
+<circle cx="63.5" cy="109.8" r="12.5" fill="#8EC5FF"/>
+<circle cx="95.5" cy="109.8" r="10.75" fill="none" stroke="#8EC5FF" stroke-width="3.5"/>
+<circle cx="47.5" cy="82.1" r="10.75" fill="none" stroke="#8EC5FF" stroke-width="3.5"/>
+<circle cx="79.5" cy="82.1" r="12.5" fill="#8EC5FF"/>
+<circle cx="63.5" cy="54.4" r="12.5" fill="#8EC5FF"/>
+<polygon points="80.2,43.0 196.8,43.0 138.5,144.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+<path d="M102 58 H112 M102 66 H112 M128 62 H136 V80 H141" fill="none" stroke="#0B2E83" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M162.4 80 H165.5 V86 L153.5 98 H141.5 V104" fill="none" stroke="#0B2E83" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M111 84 H121.5 L135.5 98 V104" fill="none" stroke="#0B2E83" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M138.5 115 V122" fill="none" stroke="#0B2E83" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M136 62 H148 M143 55 H148 M162 58.5 H171" fill="none" stroke="#0B2E83" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="101.0" cy="58.0" r="2.8" fill="#0B2E83"/>
+<circle cx="101.0" cy="66.0" r="2.8" fill="#0B2E83"/>
+<circle cx="110.5" cy="84.0" r="2.8" fill="#0B2E83"/>
+<circle cx="136.0" cy="62.0" r="2.4" fill="#0B2E83"/>
+<circle cx="140.5" cy="55.0" r="2.8" fill="#0B2E83"/>
+<circle cx="173.5" cy="58.5" r="2.8" fill="#0B2E83"/>
+<path d="M148 51.5 H155 A7 7 0 0 1 155 65.5 H148 Z" fill="#0B2E83"/>
+<path d="M112 54 H120 A8 8 0 0 1 120 70 H112 Z" fill="#0B2E83"/>
+<polygon points="141.0,72.0 141.0,88.0 155.0,80.0" fill="#0B2E83" stroke="#0B2E83" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="158.8" cy="80.0" r="2.6" fill="none" stroke="#0B2E83" stroke-width="2"/>
+<path d="M132.5 103.5 H144.5 V109 A6 6 0 0 1 132.5 109 Z" fill="#0B2E83"/>
+<circle cx="138.5" cy="124.6" r="2.8" fill="#0B2E83"/>
+<polygon points="213.5,43.0 233.5,79.0 193.5,79.0" fill="#CFE6FF" stroke="#CFE6FF" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="186.2,90.0 240.8,90.0 255.2,114.0 171.8,114.0" fill="#3D8BFF" stroke="#3D8BFF" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="167.0,125.0 260.0,125.0 273.5,148.0 153.5,148.0" fill="#FF7A1A" stroke="#FF7A1A" stroke-width="4" stroke-linejoin="round"/>
+</g></g>
+</svg>
