@@ -1,5 +1,7 @@
 # applyverbalautopsy (Rust)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25070919.svg)](https://doi.org/10.5281/zenodo.25070919)
+
 **AVA** ("apply verbal autopsy") assigns causes of death from verbal autopsy (VA) interviews. It
 is in development at **[verbalautopsy.org](https://verbalautopsy.org)**, where the full program
 (data checks, InterVA, InSilicoVA and the other cause-of-death methods, calibration, summaries and
@@ -40,6 +42,13 @@ let accuracy = csmf_accuracy(&csmf(&truth), &csmf(&assigned))?;   // 0.75
 
 `csmf_accuracy_with_causes` and `concordance_with_causes` take an explicit cause list. Errors are
 returned as `MetricError`; nothing panics on bad input. No dependencies.
+
+## How to cite
+
+Clark SJ. AVA (apply verbal autopsy). Zenodo. https://doi.org/10.5281/zenodo.25070919
+
+That DOI covers every version and resolves to the latest. Each version also has a DOI of its own,
+listed on the Zenodo page; version 0.0.1 is https://doi.org/10.5281/zenodo.25070920.
 
 ## References
 

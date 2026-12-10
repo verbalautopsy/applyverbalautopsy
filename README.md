@@ -1,5 +1,7 @@
 # applyverbalautopsy
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25070919.svg)](https://doi.org/10.5281/zenodo.25070919)
+
 **AVA** ("apply verbal autopsy") assigns causes of death from verbal autopsy (VA) interviews. It
 is in development at **[verbalautopsy.org](https://verbalautopsy.org)**, where the full program
 (data checks, InterVA, InSilicoVA and the other cause-of-death methods, calibration, summaries and
@@ -27,6 +29,14 @@ The same measures, with the same names and results, are in two packages:
 |---|---|---|
 | Rust | [`applyverbalautopsy` on crates.io](https://crates.io/crates/applyverbalautopsy) | `rust/` |
 | Python | [`applyverbalautopsy` on PyPI](https://pypi.org/project/applyverbalautopsy/) | `python/` |
+
+## How to cite
+
+Clark SJ. AVA (apply verbal autopsy). Zenodo. https://doi.org/10.5281/zenodo.25070919
+
+That DOI covers every version and resolves to the latest. Each version also has a DOI of its own,
+listed on the Zenodo page; version 0.0.1 is https://doi.org/10.5281/zenodo.25070920. `CITATION.cff` gives the same
+in machine-readable form (GitHub's "Cite this repository" button).
 
 ## References
 

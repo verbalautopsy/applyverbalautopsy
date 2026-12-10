@@ -1,5 +1,7 @@
 # applyverbalautopsy (Python)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25070919.svg)](https://doi.org/10.5281/zenodo.25070919)
+
 **AVA** ("apply verbal autopsy") assigns causes of death from verbal autopsy (VA) interviews. It
 is in development at **[verbalautopsy.org](https://verbalautopsy.org)**, where the full program
 (data checks, InterVA, InSilicoVA and the other cause-of-death methods, calibration, summaries and
@@ -40,6 +42,13 @@ ava.csmf_accuracy({"a": 50, "b": 30, "c": 20}, {"a": 4, "b": 4, "c": 2})  # coun
 
 Both functions take `causes=[...]` for an explicit cause list, and raise `ValueError` (or
 `TypeError` for a value that is not a number) on bad input. Pure Python, no dependencies, Python 3.10 or later.
+
+## How to cite
+
+Clark SJ. AVA (apply verbal autopsy). Zenodo. https://doi.org/10.5281/zenodo.25070919
+
+That DOI covers every version and resolves to the latest. Each version also has a DOI of its own,
+listed on the Zenodo page; version 0.0.1 is https://doi.org/10.5281/zenodo.25070920.
 
 ## References
 
