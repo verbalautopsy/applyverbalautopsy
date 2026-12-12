@@ -3,12 +3,25 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25070919.svg)](https://doi.org/10.5281/zenodo.25070919)
 
 **AVA** ("apply verbal autopsy") assigns causes of death from verbal autopsy (VA) interviews. It
-is in development at **[verbalautopsy.org](https://verbalautopsy.org)**, where the full program
-(data checks, InterVA, InSilicoVA and the other cause-of-death methods, calibration, summaries and
-a desktop app) will be released.
+is in development and coming in 2027: one program for the whole VA workflow, which installs once
+and works offline. Its home is **[verbalautopsy.org](https://verbalautopsy.org)**.
 
-This first, small release (0.0.1) provides the two accuracy measures in standard use for VA
-methods, from Murray et al. (2011):
+## Coming in 2027
+
+- **One program** for the work now done with the [openVA](https://openva.net) software: reading VA
+  data from the WHO 2012, 2016 and 2022 instruments, checking it, assigning causes with InterVA,
+  InSilicoVA and the other established methods, calibrating the results, and summarising them in
+  tables and graphs.
+- **A desktop app** for Windows, macOS and Linux, with nothing else to install: no R, Java or
+  Python.
+- **Packages for Python, R and Rust**, for analysts who work in code.
+- **Open, versioned data** behind every method (the instruments, the mappings between them, and the
+  symptom–cause information), with a way for experts to propose and review corrections.
+
+## Available now
+
+AVA 0.0.1, a first release that sets up AVA's code and package repositories, provides the two
+standard measures of how well a VA method performs, from Murray et al. (2011):
 
 - **CSMF accuracy** compares an estimated cause-specific mortality fraction (CSMF) with the true
   one: $1 - \sum_j |\hat\pi_j - \pi_j| \,/\, \bigl(2(1 - \min_j \pi_j)\bigr)$. It runs from 0 (every death
@@ -43,6 +56,14 @@ let accuracy = csmf_accuracy(&csmf(&truth), &csmf(&assigned))?;   // 0.75
 `csmf_accuracy_with_causes` and `concordance_with_causes` take an explicit cause list. Errors are
 returned as `MetricError`; nothing panics on bad input. No dependencies.
 
+## Contact
+
+- [help@verbalautopsy.org](mailto:help@verbalautopsy.org): general help with AVA.
+- [info@verbalautopsy.org](mailto:info@verbalautopsy.org): general information about AVA and its
+  related projects.
+- [issue@verbalautopsy.org](mailto:issue@verbalautopsy.org): to report an issue (a problem, a
+  mistake or a suggestion). Please say what happened and which version of AVA you used.
+
 ## How to cite
 
 Clark SJ. AVA (apply verbal autopsy). Zenodo. https://doi.org/10.5281/zenodo.25070919
@@ -60,6 +81,9 @@ listed on the Zenodo page; version 0.0.1 is https://doi.org/10.5281/zenodo.25070
 
 ## Authors and contributors
 
+AVA is developed by Samuel J. Clark (The Ohio State University), leader of the
+[openVA Team](https://openva.net).
+
 | Person | Roles | Details |
 |---|---|---|
 | Samuel J. Clark | aut, cre, cph | Department of Sociology, The Ohio State University; ORCID [0000-0002-4929-6231](https://orcid.org/0000-0002-4929-6231); work@samclark.net |
@@ -71,4 +95,6 @@ software development decision is the author's, and the author reviewed everythin
 
 ## Licence
 
-GPL-3.0-or-later; see `LICENSE` and `NOTICE`.
+© 2026 Samuel J. Clark. AVA's code is open source: GPL-3.0-or-later; see `LICENSE` and `NOTICE`.
+The AVA name and logo identify the official project and are not covered by the GPL (`NOTICE`;
+the logo's terms are in `brand/LICENSE.md` in the source repository).
