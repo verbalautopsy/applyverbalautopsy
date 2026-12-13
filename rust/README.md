@@ -8,7 +8,7 @@ and works offline. Its home is **[verbalautopsy.org](https://verbalautopsy.org)*
 
 ## Coming in 2027
 
-- **One program** for the work now done with the [openVA](https://openva.net) software: reading VA
+- **One program** for the whole verbal autopsy workflow: reading VA
   data from the WHO 2012, 2016 and 2022 instruments, checking it, assigning causes with InterVA,
   InSilicoVA and the other established methods, calibrating the results, and summarising them in
   tables and graphs.
