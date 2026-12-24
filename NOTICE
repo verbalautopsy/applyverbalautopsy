@@ -5,8 +5,11 @@ Copyright (c) 2026 Samuel J. Clark (https://samclark.net; ORCID 0000-0002-4929-6
 Licensed under the GNU General Public License, version 3 or (at your option) any later version
 (SPDX: GPL-3.0-or-later); see LICENSE. Contact for licences: work@samclark.net.
 
-This release contains no code copied, ported or modified from other software. The measures it
-computes are defined in the publications cited in README.md.
+The packages in rust/ and python/ contain no code copied, ported or modified from other software. The
+measures they compute are defined in the publications cited in README.md.
+
+The desktop program, in app/, contains tables that come from other software, adjusted for AVA. Their
+authors hold the copyright in them; app/NOTICE names them.
 
 Names and logo
 --------------

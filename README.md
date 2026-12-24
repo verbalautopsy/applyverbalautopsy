@@ -3,24 +3,29 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25070919.svg)](https://doi.org/10.5281/zenodo.25070919)
 
 **AVA** ("apply verbal autopsy") assigns causes of death from verbal autopsy (VA) interviews. It
-is in development and coming in 2027: one program for the whole VA workflow, which installs once
-and works offline. Its home is **[verbalautopsy.org](https://verbalautopsy.org)**.
+installs once and works offline. Its home is **[verbalautopsy.org](https://verbalautopsy.org)**.
+
+## The desktop program
+
+AVA 0.0.0 runs InterVA5 and InSilicoVA on WHO 2016 and WHO 2012 interviews, on Windows, macOS and Linux. It
+checks your file, explains what it finds, and shows and saves the causes of death. It needs no R, Java
+or Python, and your data stay on your computer. Its code is new, written in Rust from the published papers and
+the WHO questionnaires; none of the existing software's code was copied or translated.
+
+**[Download AVA](https://github.com/verbalautopsy/applyverbalautopsy/releases)**. The source and more about it are in
+[`app/`](app/README.md).
 
 ## Coming in 2027
 
-- **One program** for the whole verbal autopsy workflow: reading VA
-  data from the WHO 2012, 2016 and 2022 instruments, checking it, assigning causes with InterVA,
-  InSilicoVA and the other established methods, calibrating the results, and summarising them in
-  tables and graphs.
-- **A desktop app** for Windows, macOS and Linux, with nothing else to install: no R, Java or
-  Python.
+- **The whole verbal autopsy workflow** in the program: the WHO 2022 instrument too, the other
+  established methods, and calibration of the results.
 - **Packages for Python, R and Rust**, for analysts who work in code.
 - **Open, versioned data** behind every method (the instruments, the mappings between them, and the
   symptom–cause information), with a way for experts to propose and review corrections.
 
-## Available now
+## Packages for Rust and Python
 
-AVA 0.0.1, a first release that sets up AVA's code and package repositories, provides the two
+The package `applyverbalautopsy` 0.0.1 provides the two
 standard measures of how well a VA method performs, from Murray et al. (2011):
 
 - **CSMF accuracy** compares an estimated cause-specific mortality fraction (CSMF) with the true
