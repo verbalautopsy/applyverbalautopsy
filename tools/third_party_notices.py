@@ -3,8 +3,8 @@
 Each compiled package contains the Rust engine, and with it the crates it links (pyo3 or
 extendr-api, serde, rayon and others). Every one of them may be used under the MIT licence, which
 asks that its copyright notice and permission notice travel with copies. For each package this
-script lists the crates its extension links (`cargo tree`, normal dependencies, procedural macros
-excluded: those run only at compile time), takes each one's copyright lines from its licence file,
+script lists the crates its extension links on any system the packages are built for (`cargo tree`,
+normal dependencies, procedural macros excluded: those run only at compile time), takes each one's copyright lines from its licence file,
 and writes them with the MIT licence text:
 
 - `python/THIRD-PARTY-NOTICES`, for the wheels (the crate `ava-python`);
@@ -50,6 +50,17 @@ PACKAGES = [
     ),
 ]
 
+# The systems the packages are built for. The crates are listed for all of them, so the files are the
+# same wherever this script runs (libc, for example, is linked on macOS and not on Windows).
+TARGETS = [
+    "aarch64-apple-darwin",
+    "x86_64-apple-darwin",
+    "aarch64-unknown-linux-gnu",
+    "x86_64-unknown-linux-gnu",
+    "x86_64-pc-windows-gnu",
+    "x86_64-pc-windows-msvc",
+]
+
 MIT = """\
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
 associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -87,6 +98,7 @@ def linked(cwd: pathlib.Path, crate: str) -> list[tuple[str, str]]:
         "none",
         "-f",
         "{p}",
+        *(arg for target in TARGETS for arg in ("--target", target)),
     )
     found = set()
     for line in tree.splitlines():
