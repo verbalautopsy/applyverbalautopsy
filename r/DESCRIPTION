@@ -1,0 +1,39 @@
+Package: applyverbalautopsy
+Title: Accuracy Measures for Verbal Autopsy Methods
+Version: 0.0.3
+Authors@R: c(
+    person("Samuel J.", "Clark", email = "work@samclark.net",
+           role = c("aut", "cre", "cph"),
+           comment = c(ORCID = "0000-0002-4929-6231",
+                       affiliation = "Department of Sociology, The Ohio State University")),
+    person("Authors of the bundled 'Rust' crates", role = "cph",
+           comment = "not involved; see inst/COPYRIGHTS"))
+Description: Measures the accuracy of verbal autopsy (VA) methods, and of
+    other methods that assign causes of death. It provides the metric set of
+    'AVA' ("apply verbal autopsy"), versions 'ava-metrics/1' and
+    'ava-metrics/2', which measure a method's individual and population
+    accuracy as its gain over the best answer that uses no information about
+    the deaths, and the two accuracy measures in standard use for VA
+    methods: cause-specific mortality fraction (CSMF) accuracy and
+    chance-corrected concordance, as defined by Murray et al. (2011)
+    <doi:10.1186/1478-7954-9-28>. The chance-corrected CSMF accuracy of
+    Flaxman et al. (2015) <doi:10.1186/s12963-015-0061-1> is included. Every
+    value is computed by the compiled 'Rust' engine of 'AVA'.
+License: GPL (>= 3)
+Copyright: Samuel J. Clark, for the package and the 'Rust' engine of 'AVA'.
+    The 'Rust' crates bundled in 'src/rust/vendor.tar.xz' are the work of
+    their authors; inst/COPYRIGHTS lists each crate with its authors,
+    copyright notices and licence.
+URL: https://verbalautopsy.org, https://github.com/verbalautopsy/applyverbalautopsy
+BugReports: https://github.com/verbalautopsy/applyverbalautopsy/issues
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Suggests:
+    jsonlite,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+SystemRequirements: Cargo (Rust's package manager), rustc >= 1.85
+Config/rextendr/version: 0.5.0
+Depends:
+    R (>= 4.2)
+Config/roxygen2/version: 8.1.2

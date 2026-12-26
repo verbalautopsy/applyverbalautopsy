@@ -1,6 +1,7 @@
 """Hand-computed cases; the Rust crate's tests use the same ones."""
 
 import math
+import random
 import unittest
 
 import applyverbalautopsy as ava
@@ -65,6 +66,9 @@ class TestConcordance(unittest.TestCase):
         self.assertTrue(close(c.by_cause["b"], 1.0))
         self.assertTrue(close(c.by_cause["c"], 0.25))
         self.assertTrue(close(c.mean, 0.5))
+        # Pooled: 4 of 6 deaths assigned correctly; (2/3 - 1/3) / (1 - 1/3) = 0.5.
+        self.assertTrue(close(c.pooled, 0.5))
+        self.assertEqual(c.k, 1)
 
     def test_bounds(self):
         self.assertTrue(close(ava.concordance(["a", "b"], ["b", "a"]).mean, -1.0))
@@ -90,11 +94,69 @@ class TestConcordance(unittest.TestCase):
         with self.assertRaises(ValueError):
             ava.concordance(["a", "z"], ["a", "a"], causes=["a", "b"])
 
+    def test_order_of_deaths_does_not_matter(self):
+        rng = random.Random(20261213)
+        causes = [f"c{j}" for j in range(17)]
+        truth = [rng.choice(causes) for _ in range(500)]
+        assigned = [t if rng.random() < 0.6 else rng.choice(causes) for t in truth]
+        first = ava.concordance(truth, assigned)
+        pairs = list(zip(truth, assigned))
+        for _ in range(5):
+            rng.shuffle(pairs)
+            again = ava.concordance([t for t, _ in pairs], [a for _, a in pairs])
+            self.assertEqual(again, first)
+
     def test_readme_example(self):
         truth = ["stroke", "stroke", "malaria", "malaria", "injury", "injury"]
         assigned = ["stroke", "malaria", "malaria", "malaria", "injury", "stroke"]
         self.assertTrue(close(ava.concordance(truth, assigned).mean, 0.5))
         self.assertTrue(close(ava.csmf_accuracy(ava.csmf(truth), ava.csmf(assigned)), 0.75))
+
+
+class TestConcordanceTopK(unittest.TestCase):
+    def test_by_hand(self):
+        # J = 4, k = 2: chance 1/2. Death 1 (a) hits, death 2 (a) misses, death 3 (b) hits,
+        # death 4 (c) has no cause. CCC: a 0, b 1, c -1; mean 0. Pooled: 2 of 4 hit, so 0.
+        c = ava.concordance_top_k(
+            ["a", "a", "b", "c"], [["a", "b"], ("b", "c"), ["c", "b"], []], 2, causes="abcd"
+        )
+        self.assertEqual((c.k, c.causes), (2, 4))
+        self.assertEqual(set(c.by_cause), {"a", "b", "c"})
+        self.assertTrue(close(c.by_cause["a"], 0.0))
+        self.assertTrue(close(c.by_cause["b"], 1.0))
+        self.assertTrue(close(c.by_cause["c"], -1.0))
+        self.assertTrue(close(c.mean, 0.0))
+        self.assertTrue(close(c.pooled, 0.0))
+
+    def test_top_1_is_concordance(self):
+        truth = ["a", "a", "b", "b", "c", "c"]
+        assigned = ["a", "b", "b", "b", "c", "a"]
+        self.assertEqual(
+            ava.concordance_top_k(truth, [[x] for x in assigned], 1),
+            ava.concordance(truth, assigned),
+        )
+
+    def test_k_beyond_3(self):
+        causes = [f"c{j}" for j in range(8)]
+        truth = causes[:4]
+        ranked = [causes[:5], causes[1:6], causes[5:], []]  # hits: yes, yes, no, no
+        c = ava.concordance_top_k(truth, ranked, 5)
+        chance = 5 / 8
+        self.assertTrue(close(c.pooled, (0.5 - chance) / (1 - chance)))
+
+    def test_errors(self):
+        with self.assertRaisesRegex(ValueError, "names cause 'a' more than once"):
+            ava.concordance_top_k(["a", "b"], [["a", "a"], ["b"]], 1)
+        with self.assertRaises(ValueError):
+            ava.concordance_top_k(["a", "b"], [["a"], ["b"]], 0)
+        with self.assertRaises(ValueError):
+            ava.concordance_top_k(["a", "b"], [["a"], ["b"]], 2)
+        with self.assertRaises(ValueError):
+            ava.concordance_top_k(["a", "z"], [["a"], ["b"]], 1, causes=["a", "b"])
+        with self.assertRaises(ValueError):
+            ava.concordance_top_k(["a"], [["a"], ["b"]], 1)
+        with self.assertRaises(TypeError):
+            ava.concordance_top_k(["a", "b"], ["ab", "ba"], 1)
 
 
 if __name__ == "__main__":

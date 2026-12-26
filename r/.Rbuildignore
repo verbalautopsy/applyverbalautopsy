@@ -1,0 +1,12 @@
+^renv$
+^renv\.lock$
+^\.Rprofile$
+^\.vscode$
+^\.cargo$
+^src/\.cargo$
+^src/rust/vendor$
+^src/rust/target$
+^src/Makevars$
+^src/Makevars\.win$
+^.*\.DS_Store$
+^cran-comments\.md$

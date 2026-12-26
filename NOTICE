@@ -5,11 +5,15 @@ Copyright (c) 2026 Samuel J. Clark (https://samclark.net; ORCID 0000-0002-4929-6
 Licensed under the GNU General Public License, version 3 or (at your option) any later version
 (SPDX: GPL-3.0-or-later); see LICENSE. Contact for licences: work@samclark.net.
 
-The packages in rust/ and python/ contain no code copied, ported or modified from other software. The
-measures they compute are defined in the publications cited in README.md.
+The packages in rust/, python/ and r/ contain no code copied, ported or modified from other
+software. The measures they compute are defined in the publications cited in README.md. The
+compiled Python and R packages also contain the Rust crates AVA's engine is built with, each used
+under the MIT licence; their notices are in python/THIRD-PARTY-NOTICES and
+r/inst/THIRD-PARTY-NOTICES. r/inst/COPYRIGHTS lists, with their authors and licences, the crates
+whose source the R package carries for CRAN.
 
-The desktop program, in app/, contains tables that come from other software, adjusted for AVA. Their
-authors hold the copyright in them; app/NOTICE names them.
+The desktop program, in app/, contains tables that come from other software, adjusted for AVA.
+Their authors hold the copyright in them; app/NOTICE names them.
 
 Names and logo
 --------------

@@ -1,0 +1,177 @@
+name: Wheels
+
+# Builds the Python package for every platform (the wheels) and its source distribution, and
+# tests each wheel on its own system against the Python reference. Runs by hand (Actions, "Run
+# workflow") and on a release tag (v*). The macOS wheels are built only for a release tag or when
+# the input "macos" is ticked. The repository is public, so these runs cost nothing; the rule is
+# kept anyway, as in every AVA repository.
+#
+# Publishing happens only for a release tag, and only after every wheel has passed its tests and
+# Sam has approved the run: the two publish jobs at the end use the GitHub environment "release",
+# whose required reviewer is Sam. They publish by trusted publishing: no token is stored anywhere.
+# PyPI and crates.io accept the upload because their settings for applyverbalautopsy name this
+# repository, this workflow (wheels.yml) and the environment "release". A run started by hand
+# never publishes. The wheels and the source distribution are also kept as the run's artifacts for
+# 14 days.
+#
+# Old computers: Linux wheels are manylinux2014 (glibc 2.17, 2012 onwards); Intel Macs from macOS
+# 10.12; Apple Silicon from macOS 11; Windows x64. One wheel per platform serves Python 3.10 and
+# every later version (the stable ABI).
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      macos:
+        description: "Also build and test the macOS wheels"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sdist:
+    name: Source distribution
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b  # v1.51.0
+        with:
+          command: sdist
+          working-directory: python
+          args: --out dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: sdist
+          path: python/dist/*.tar.gz
+          retention-days: 14
+
+  wheels:
+    name: Wheel (${{ matrix.name }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Linux x86_64, runner: ubuntu-latest, target: x86_64, manylinux: "2014" }
+          - { name: Linux arm64, runner: ubuntu-24.04-arm, target: aarch64, manylinux: "2014" }
+          - { name: Windows x64, runner: windows-latest, target: x64, manylinux: "off" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b  # v1.51.0
+        with:
+          command: build
+          working-directory: python
+          target: ${{ matrix.target }}
+          manylinux: ${{ matrix.manylinux }}
+          args: --release --locked --out dist
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
+      - name: Test the wheel (Python 3.10, the oldest supported)
+        shell: bash
+        run: |
+          uv venv --python 3.10 .venv-test
+          py=.venv-test/bin/python
+          [ -x "$py" ] || py=.venv-test/Scripts/python.exe
+          uv pip install --python "$py" python/dist/*.whl ./reference/ava-metrics pytest numpy
+          cd python && "../$py" -m pytest tests -q
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: wheel-${{ matrix.runner }}-${{ matrix.target }}
+          path: python/dist/*.whl
+          retention-days: 14
+
+  wheels-macos:
+    name: Wheel (${{ matrix.name }})
+    # Only for a release tag, or when the run was started with "macos" ticked.
+    if: ${{ startsWith(github.ref, 'refs/tags/v') || inputs.macos }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: macOS arm64, runner: macos-15, target: aarch64, manylinux: "off", deployment: "11.0" }
+          - { name: macOS x86_64, runner: macos-15-intel, target: x86_64, manylinux: "off", deployment: "10.12" }
+    env:
+      MACOSX_DEPLOYMENT_TARGET: ${{ matrix.deployment }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b  # v1.51.0
+        with:
+          command: build
+          working-directory: python
+          target: ${{ matrix.target }}
+          manylinux: ${{ matrix.manylinux }}
+          args: --release --locked --out dist
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
+      - name: Test the wheel (Python 3.10, the oldest supported)
+        shell: bash
+        run: |
+          uv venv --python 3.10 .venv-test
+          py=.venv-test/bin/python
+          [ -x "$py" ] || py=.venv-test/Scripts/python.exe
+          uv pip install --python "$py" python/dist/*.whl ./reference/ava-metrics pytest numpy
+          cd python && "../$py" -m pytest tests -q
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: wheel-${{ matrix.runner }}-${{ matrix.target }}
+          path: python/dist/*.whl
+          retention-days: 14
+
+  pypi:
+    name: Publish to PyPI
+    needs: [sdist, wheels, wheels-macos]
+    if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: release
+      url: https://pypi.org/project/applyverbalautopsy/
+    permissions:
+      id-token: write  # trusted publishing; this job only
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Five wheels and the source distribution, all of this tag's version
+        shell: bash
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          ls -l dist
+          test -f "dist/applyverbalautopsy-$v.tar.gz"
+          test "$(find dist -name "applyverbalautopsy-$v-*.whl" | wc -l)" -eq 5
+          test "$(find dist -type f | wc -l)" -eq 6
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086  # v1.14.3
+
+  crates-io:
+    name: Publish to crates.io
+    needs: [sdist, wheels, wheels-macos]
+    if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: release
+      url: https://crates.io/crates/applyverbalautopsy
+    permissions:
+      contents: read
+      id-token: write  # trusted publishing; this job only
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: The crate is this tag's version
+        shell: bash
+        run: grep -qx "version = \"${GITHUB_REF_NAME#v}\"" rust/Cargo.toml
+      - uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9  # v1.0.6
+        id: auth
+      - name: Publish
+        run: cargo publish -p applyverbalautopsy --locked
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}

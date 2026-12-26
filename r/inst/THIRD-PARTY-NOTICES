@@ -1,0 +1,182 @@
+Third-party notices for the applyverbalautopsy R package
+========================================================
+
+The compiled R package contains AVA's Rust engine, compiled with the crates below. AVA's
+own code is licensed under GPL-3.0-or-later (NOTICE). Each crate below is used under the
+MIT licence, one of the licences it offers; its copyright notice is given with it, and
+the MIT licence text follows the list. This file is written by
+tools/third_party_notices.py.
+
+
+block-buffer 0.10.4 (MIT OR Apache-2.0; used under MIT)
+https://github.com/RustCrypto/utils
+Copyright (c) 2018-2019 The RustCrypto Project Developers
+
+cfg-if 1.0.5 (MIT OR Apache-2.0; used under MIT)
+https://github.com/rust-lang/cfg-if
+Copyright (c) 2014 Alex Crichton
+
+cpufeatures 0.2.17 (MIT OR Apache-2.0; used under MIT)
+https://github.com/RustCrypto/utils
+Copyright (c) 2020-2025 The RustCrypto Project Developers
+
+crossbeam-deque 0.8.8 (MIT OR Apache-2.0; used under MIT)
+https://github.com/crossbeam-rs/crossbeam
+Copyright (c) 2019 The Crossbeam Project Developers
+
+crossbeam-epoch 0.9.21 (MIT OR Apache-2.0; used under MIT)
+https://github.com/crossbeam-rs/crossbeam
+Copyright (c) 2019 The Crossbeam Project Developers
+
+crossbeam-utils 0.8.23 (MIT OR Apache-2.0; used under MIT)
+https://github.com/crossbeam-rs/crossbeam
+Copyright (c) 2019 The Crossbeam Project Developers
+
+crypto-common 0.1.7 (MIT OR Apache-2.0; used under MIT)
+https://github.com/RustCrypto/traits
+Copyright (c) 2021 RustCrypto Developers
+
+digest 0.10.7 (MIT OR Apache-2.0; used under MIT)
+https://github.com/RustCrypto/traits
+Copyright (c) 2017 Artyom Pavlov
+
+either 1.19.0 (MIT OR Apache-2.0; used under MIT)
+https://github.com/rayon-rs/either
+Copyright (c) 2015
+
+extendr-api 0.9.0 (MIT; used under MIT)
+https://github.com/extendr/extendr
+Copyright (c) 2020 extendr authors
+
+extendr-ffi 0.9.0 (MIT; used under MIT)
+https://github.com/extendr/extendr
+Copyright (c) 2020 extendr authors
+
+generic-array 0.14.7 (MIT; used under MIT)
+https://github.com/fizyk20/generic-array.git
+Copyright (c) 2015 Bartłomiej Kamiński
+
+itoa 1.0.19 (MIT OR Apache-2.0; used under MIT)
+https://github.com/dtolnay/itoa
+Copyright (c) David Tolnay
+
+libc 0.2.191 (MIT OR Apache-2.0; used under MIT)
+https://github.com/rust-lang/libc
+Copyright (c) The Rust Project Developers
+
+libm 0.2.16 (MIT; used under MIT)
+https://github.com/rust-lang/compiler-builtins
+This Rust library contains the following copyrights:
+
+    Copyright (c) 2018 Jorge Aparicio
+
+Portions of this software are derived from third-party works licensed under
+terms compatible with the above MIT license:
+
+* musl libc https://www.musl-libc.org/. This library contains the following
+  copyright:
+
+      Copyright © 2005-2020 Rich Felker, et al.
+
+* The CORE-MATH project https://core-math.gitlabpages.inria.fr/. CORE-MATH
+  routines are available under the MIT license on a per-file basis.
+
+The musl libc COPYRIGHT file also includes the following notice relevant to
+math portions of the library:
+
+------------------------------------------------------------------------------
+Much of the math library code (src/math/* and src/complex/*) is
+Copyright © 1993,2004 Sun Microsystems or
+Copyright © 2003-2011 David Schultz or
+Copyright © 2003-2009 Steven G. Kargl or
+Copyright © 2003-2009 Bruce D. Evans or
+Copyright © 2008 Stephen L. Moshier or
+Copyright © 2017-2018 Arm Limited
+and labelled as such in comments in the individual source files. All
+have been licensed under extremely permissive terms.
+------------------------------------------------------------------------------
+
+Copyright notices are retained in src/* files where relevant.
+
+memchr 2.8.4 (Unlicense OR MIT; used under MIT)
+https://github.com/BurntSushi/memchr
+Copyright (c) 2015 Andrew Gallant
+
+once_cell 1.21.4 (MIT OR Apache-2.0; used under MIT)
+https://github.com/matklad/once_cell
+Copyright (c) Aleksey Kladov
+
+ppv-lite86 0.2.21 (MIT OR Apache-2.0; used under MIT)
+https://github.com/cryptocorrosion/cryptocorrosion
+Copyright (c) 2019 The CryptoCorrosion Contributors
+
+rand_chacha 0.9.0 (MIT OR Apache-2.0; used under MIT)
+https://github.com/rust-random/rand
+Copyright 2018 Developers of the Rand project
+Copyright (c) 2014 The Rust Project Developers
+
+rand_core 0.9.5 (MIT OR Apache-2.0; used under MIT)
+https://github.com/rust-random/rand
+Copyright 2018 Developers of the Rand project
+Copyright (c) 2014 The Rust Project Developers
+
+rayon 1.12.0 (MIT OR Apache-2.0; used under MIT)
+https://github.com/rayon-rs/rayon
+Copyright (c) 2010 The Rust Project Developers
+
+rayon-core 1.13.0 (MIT OR Apache-2.0; used under MIT)
+https://github.com/rayon-rs/rayon
+Copyright (c) 2010 The Rust Project Developers
+
+serde 1.0.230 (MIT OR Apache-2.0; used under MIT)
+https://github.com/serde-rs/serde
+Copyright (c) Erick Tryzelaar, David Tolnay
+
+serde_core 1.0.230 (MIT OR Apache-2.0; used under MIT)
+https://github.com/serde-rs/serde
+Copyright (c) Erick Tryzelaar, David Tolnay
+
+serde_json 1.0.157 (MIT OR Apache-2.0; used under MIT)
+https://github.com/serde-rs/json
+Copyright (c) the serde_json authors
+
+sha2 0.10.9 (MIT OR Apache-2.0; used under MIT)
+https://github.com/RustCrypto/hashes
+Copyright (c) 2006-2009 Graydon Hoare
+Copyright (c) 2009-2013 Mozilla Foundation
+Copyright (c) 2016 Artyom Pavlov
+
+thiserror 2.0.21 (MIT OR Apache-2.0; used under MIT)
+https://github.com/dtolnay/thiserror
+Copyright (c) David Tolnay
+
+typenum 1.20.1 (MIT OR Apache-2.0; used under MIT)
+https://github.com/paholg/typenum
+Copyright (c) 2014 Paho Lurie-Gregg
+
+zerocopy 0.8.66 (BSD-2-Clause OR Apache-2.0 OR MIT; used under MIT)
+https://github.com/google/zerocopy
+Copyright 2023 The Fuchsia Authors
+
+zmij 1.0.23 (MIT; used under MIT)
+https://github.com/dtolnay/zmij
+Copyright (c) David Tolnay
+
+
+The MIT licence
+---------------
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge, publish, distribute,
+sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT
+OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

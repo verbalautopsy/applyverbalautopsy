@@ -1,13 +1,15 @@
 //! # applyverbalautopsy
 //!
 //! AVA ("apply verbal autopsy") assigns causes of death from verbal autopsy (VA) interviews. It is
-//! in development at <https://verbalautopsy.org>. This first, small release provides the two
-//! accuracy measures in standard use for VA methods (Murray et al. 2011):
+//! in development at <https://verbalautopsy.org>. This early release provides AVA's metric set
+//! (the module [`metrics`]) and the two accuracy measures in standard use for VA methods (Murray
+//! et al. 2011):
 //!
 //! - [`csmf_accuracy`] compares an estimated cause-specific mortality fraction (CSMF) with the
-//!   true one;
+//!   true one.
 //! - [`concordance`] gives the chance-corrected concordance (CCC) of the cause assigned to each
-//!   death with its true cause, for each cause and as their mean;
+//!   death with its true cause, for each cause, as their mean, and pooled over all deaths.
+//!   [`concordance_top_k`] does the same for each death's top k causes.
 //! - [`csmf`] tallies the causes assigned to deaths into fractions.
 //!
 //! ```
@@ -30,19 +32,41 @@
 //!
 //! ## The cause list
 //!
-//! Both measures depend on the cause list, not only on the deaths: CSMF accuracy through the
-//! smallest true fraction, and concordance through the chance level 1/J for J causes. The plain
-//! functions take the cause list to be every cause that appears in either input. When the study's
-//! cause list has causes that appear in neither, use [`csmf_accuracy_with_causes`] or
+//! Both measures depend on the cause list as well as on the deaths. CSMF accuracy depends on it
+//! through the smallest true fraction, and concordance through the chance level 1/J for J causes.
+//! The plain functions take the cause list to be every cause that appears in either input. When
+//! the study's cause list has causes that appear in neither, use [`csmf_accuracy_with_causes`] or
 //! [`concordance_with_causes`].
+//!
+//! ## By cause-list position
+//!
+//! The module [`standard`] has the same two measures for causes given as indices into one cause
+//! list, with stricter checks. Each CSMF must be a distribution, so a CSMF that leaves a fraction
+//! of the deaths indeterminate is refused, and no ranking may repeat a cause. The functions above
+//! compute through it. Every sum is exactly rounded, so no value depends on the order of the
+//! causes or the deaths.
+//!
+//! ## AVA's metric set
+//!
+//! The module [`metrics`] holds AVA's metric set, versions `ava-metrics/1` and `ava-metrics/2`.
+//! Version 1 covers joint gain from one death to the whole population, the individual and
+//! population scores beside it, comparisons between methods, and these legacy measures as
+//! published. Version 2 adds three axes (individual accuracy, and population accuracy at any CSMF
+//! and at realistic CSMFs), a summary, bands, a grade and a standard graphic.
+
+pub mod metrics;
+pub mod standard;
+mod sum;
 
 use std::collections::{BTreeMap, BTreeSet};
-use std::fmt::{self, Debug};
+use std::fmt::Debug;
 
-/// Why a measure could not be computed.
-#[derive(Debug, Clone, PartialEq)]
+/// Why a standard measure could not be computed (the functions at the crate's root and in
+/// [`standard`]). The metric set has its own error type, [`metrics::MetricsError`].
+#[derive(Debug, Clone, PartialEq, thiserror::Error)]
 pub enum MetricError {
     /// A fraction or count is negative, infinite or not a number.
+    #[error("cause {cause}: {value} is not a non-negative, finite fraction or count")]
     InvalidValue {
         /// The cause, as written by `Debug`.
         cause: String,
@@ -50,16 +74,21 @@ pub enum MetricError {
         value: f64,
     },
     /// An input's fractions or counts add up to zero, or to more than a float can hold.
+    #[error("the {input} fractions or counts must add up to a positive, finite total")]
     BadTotal {
         /// Which input: `"truth"` or `"estimate"`.
         input: &'static str,
     },
     /// The measure needs at least two causes in the cause list.
+    #[error("the cause list has {causes} cause(s); the measure needs at least two")]
     TooFewCauses {
         /// How many causes the cause list has.
         causes: usize,
     },
     /// The true and the assigned causes are lists of different lengths.
+    #[error(
+        "{truth} true causes but {assigned} assigned causes; there must be one of each per death"
+    )]
     LengthMismatch {
         /// Number of true causes.
         truth: usize,
@@ -67,40 +96,76 @@ pub enum MetricError {
         assigned: usize,
     },
     /// No deaths were given.
+    #[error("no deaths were given")]
     NoDeaths,
     /// A cause in the input is not in the cause list given.
+    #[error("cause {cause} is not in the cause list")]
     UnknownCause {
         /// The cause, as written by `Debug`.
         cause: String,
     },
+    /// A CSMF sums to less than 1 ([`standard::csmf_accuracy`]). The rest is the fraction of
+    /// deaths left indeterminate, which must first be redistributed or made a cause of its own.
+    #[error(
+        "the {input} CSMF has an indeterminate fraction of {share}; redistribute it, or add it to \
+         the cause list, first"
+    )]
+    IndeterminateShare {
+        /// Which input: `"truth"` or `"estimate"`.
+        input: &'static str,
+        /// 1 minus the CSMF's total.
+        share: f64,
+    },
+    /// A CSMF sums to more than 1 ([`standard::csmf_accuracy`]).
+    #[error("the {input} CSMF sums to {total}, not 1")]
+    NotADistribution {
+        /// Which input: `"truth"` or `"estimate"`.
+        input: &'static str,
+        /// The CSMF's total.
+        total: f64,
+    },
+    /// The true and the estimated CSMFs have different numbers of causes.
+    #[error(
+        "the true CSMF has {truth} causes but the estimate has {estimate}; both must use the \
+         same cause list"
+    )]
+    CsmfLengths {
+        /// Causes in the true CSMF.
+        truth: usize,
+        /// Causes in the estimated CSMF.
+        estimate: usize,
+    },
+    /// The k of top k is 0, or not below the number of causes in the cause list.
+    #[error("top k needs 1 <= k < J; got k = {k} with J = {causes} causes")]
+    InvalidK {
+        /// The k given.
+        k: usize,
+        /// J, the number of causes in the cause list.
+        causes: usize,
+    },
+    /// A death's ranking names the same cause twice.
+    #[error("the ranking of death {death} (counting from 0) names cause {cause} more than once")]
+    RepeatedCause {
+        /// The death's position in the input, from 0.
+        death: usize,
+        /// The cause, as written by `Debug`.
+        cause: String,
+    },
+    /// A cause index is not below the number of causes in the cause list
+    /// ([`standard::concordance`]).
+    #[error(
+        "death {death} (counting from 0): cause index {index} is outside the cause list of \
+         {causes}"
+    )]
+    CauseIndex {
+        /// The death's position in the input, from 0.
+        death: usize,
+        /// The index given.
+        index: usize,
+        /// J, the number of causes in the cause list.
+        causes: usize,
+    },
 }
-
-impl fmt::Display for MetricError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::InvalidValue { cause, value } => write!(
-                f,
-                "cause {cause}: {value} is not a non-negative, finite fraction or count"
-            ),
-            Self::BadTotal { input } => write!(
-                f,
-                "the {input} fractions or counts must add up to a positive, finite total"
-            ),
-            Self::TooFewCauses { causes } => write!(
-                f,
-                "the cause list has {causes} cause(s); the measure needs at least two"
-            ),
-            Self::LengthMismatch { truth, assigned } => write!(
-                f,
-                "{truth} true causes but {assigned} assigned causes; there must be one of each per death"
-            ),
-            Self::NoDeaths => write!(f, "no deaths were given"),
-            Self::UnknownCause { cause } => write!(f, "cause {cause} is not in the cause list"),
-        }
-    }
-}
-
-impl std::error::Error for MetricError {}
 
 /// The fraction of deaths assigned to each cause.
 ///
@@ -123,7 +188,7 @@ pub fn csmf<K: Ord + Clone>(causes: &[K]) -> BTreeMap<K, f64> {
 ///
 /// where `j` runs over the cause list. The denominator is the largest possible error: every
 /// death put on the cause with the smallest true fraction. The result runs from 0 (that worst
-/// case) to 1 (a perfect estimate).
+/// case) to 1 (a perfect estimate). The sum is exactly rounded, and the result is kept in [0, 1].
 ///
 /// Each input may hold fractions or death counts; each is divided by its own total. A cause
 /// missing from one input counts as zero there. The cause list is every cause in either input.
@@ -167,17 +232,13 @@ fn accuracy_over<K: Ord + Clone + Debug>(
             causes: causes.len(),
         });
     }
-    let mut error = 0.0;
-    let mut smallest = f64::INFINITY;
-    for cause in causes {
-        let t = truth.get(cause).copied().unwrap_or(0.0);
-        let e = estimate.get(cause).copied().unwrap_or(0.0);
-        error += (e - t).abs();
-        smallest = smallest.min(t);
-    }
-    // With two or more causes the smallest true fraction is at most 1/2, so the denominator is
-    // at least 1.
-    Ok(1.0 - error / (2.0 * (1.0 - smallest)))
+    let over = |m: &BTreeMap<K, f64>| -> Vec<f64> {
+        causes
+            .iter()
+            .map(|c| m.get(c).copied().unwrap_or(0.0))
+            .collect()
+    };
+    Ok(standard::accuracy(&over(&truth), &over(&estimate)))
 }
 
 fn fractions<K: Ord + Clone + Debug>(
@@ -206,12 +267,19 @@ fn fractions<K: Ord + Clone + Debug>(
 /// Chance-corrected concordance, for each cause and overall.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Concordance<K> {
-    /// CCC for each cause with at least one true death: `(s_j - 1/J) / (1 - 1/J)`, where `s_j`
-    /// is the share of cause `j`'s deaths that were assigned to `j`.
+    /// CCC for each cause with at least one true death: `(s_j - k/J) / (1 - k/J)`, where `s_j`
+    /// is the proportion of cause `j`'s deaths whose true cause is in their top k (for
+    /// [`concordance`], the proportion assigned to `j`).
     pub by_cause: BTreeMap<K, f64>,
     /// The mean of `by_cause`, each cause weighted equally (Murray et al. 2011, p. 6).
     pub mean: f64,
-    /// J, the number of causes in the cause list. Assigning causes at random scores 1/J.
+    /// The pooled value, `(C - k/J) / (1 - k/J)`, where C is the proportion of all deaths whose
+    /// true cause is in their top k. It is the same formula applied to all deaths at once.
+    pub pooled: f64,
+    /// The k of top k (1 for [`concordance`]).
+    pub k: usize,
+    /// J, the number of causes in the cause list. Causes assigned at random put the true cause
+    /// in the top k for a proportion k/J of deaths.
     pub causes: usize,
 }
 
@@ -220,13 +288,14 @@ pub struct Concordance<K> {
 ///
 /// `truth[i]` and `assigned[i]` are the true and assigned causes of death `i`. CCC is 1 when
 /// every death of the cause is assigned correctly, 0 at the level of random assignment, and at
-/// least `-1/(J-1)`. The cause list is every cause in either input.
+/// least `-1/(J-1)`. The cause list is every cause in either input. For deaths left without a
+/// cause, or for the top k causes, use [`concordance_top_k`].
 pub fn concordance<K: Ord + Clone + Debug>(
     truth: &[K],
     assigned: &[K],
 ) -> Result<Concordance<K>, MetricError> {
     let list: BTreeSet<K> = truth.iter().chain(assigned).cloned().collect();
-    concordance_over(truth, assigned, list.len())
+    concordance_over(truth, &one_each(assigned), 1, &list)
 }
 
 /// Chance-corrected concordance over a given cause list, which must contain every cause in
@@ -242,48 +311,103 @@ pub fn concordance_with_causes<K: Ord + Clone + Debug>(
             cause: format!("{cause:?}"),
         });
     }
-    concordance_over(truth, assigned, list.len())
+    concordance_over(truth, &one_each(assigned), 1, &list)
 }
 
-fn concordance_over<K: Ord + Clone>(
+/// Chance-corrected concordance for each death's top `k` causes: `CCC_j(k) = (s_j(k) - k/J) /
+/// (1 - k/J)`, where `s_j(k)` is the proportion of cause `j`'s deaths whose true cause is among
+/// their first `k` ranked causes.
+///
+/// `ranked[i]` lists death `i`'s causes, most likely first. A ranking may have any length; it is
+/// empty for a death left without a cause, which is never concordant. No ranking may name a
+/// cause twice, and k must satisfy `1 <= k < J`. The cause list is every cause in either input.
+pub fn concordance_top_k<K: Ord + Clone + Debug, R: AsRef<[K]>>(
     truth: &[K],
-    assigned: &[K],
-    causes: usize,
+    ranked: &[R],
+    k: usize,
 ) -> Result<Concordance<K>, MetricError> {
-    if truth.len() != assigned.len() {
+    let list: BTreeSet<K> = truth
+        .iter()
+        .chain(ranked.iter().flat_map(|r| r.as_ref()))
+        .cloned()
+        .collect();
+    concordance_over(truth, ranked, k, &list)
+}
+
+/// [`concordance_top_k`] over a given cause list, which must contain every cause in either
+/// input.
+pub fn concordance_top_k_with_causes<K: Ord + Clone + Debug, R: AsRef<[K]>>(
+    truth: &[K],
+    ranked: &[R],
+    k: usize,
+    causes: &[K],
+) -> Result<Concordance<K>, MetricError> {
+    let list: BTreeSet<K> = causes.iter().cloned().collect();
+    if let Some(cause) = truth
+        .iter()
+        .chain(ranked.iter().flat_map(|r| r.as_ref()))
+        .find(|c| !list.contains(*c))
+    {
+        return Err(MetricError::UnknownCause {
+            cause: format!("{cause:?}"),
+        });
+    }
+    concordance_over(truth, ranked, k, &list)
+}
+
+/// Each assigned cause as a ranking of one.
+fn one_each<K>(assigned: &[K]) -> Vec<&[K]> {
+    assigned.iter().map(std::slice::from_ref).collect()
+}
+
+/// Codes the causes by their place in `list` (which holds every one of them) and computes through
+/// [`standard::concordance`].
+fn concordance_over<K: Ord + Clone + Debug, R: AsRef<[K]>>(
+    truth: &[K],
+    ranked: &[R],
+    k: usize,
+    list: &BTreeSet<K>,
+) -> Result<Concordance<K>, MetricError> {
+    if truth.len() != ranked.len() {
         return Err(MetricError::LengthMismatch {
             truth: truth.len(),
-            assigned: assigned.len(),
+            assigned: ranked.len(),
         });
     }
     if truth.is_empty() {
         return Err(MetricError::NoDeaths);
     }
-    if causes < 2 {
-        return Err(MetricError::TooFewCauses { causes });
-    }
-    // For each true cause: (its deaths, those assigned to it).
-    let mut tally: BTreeMap<&K, (usize, usize)> = BTreeMap::new();
-    for (t, a) in truth.iter().zip(assigned) {
-        let entry = tally.entry(t).or_insert((0, 0));
-        entry.0 += 1;
-        if t == a {
-            entry.1 += 1;
-        }
-    }
-    let chance = 1.0 / causes as f64;
-    let by_cause: BTreeMap<K, f64> = tally
-        .into_iter()
-        .map(|(cause, (deaths, correct))| {
-            let share = correct as f64 / deaths as f64;
-            (cause.clone(), (share - chance) / (1.0 - chance))
-        })
+    let causes: Vec<&K> = list.iter().collect();
+    let index: BTreeMap<&K, usize> = causes.iter().enumerate().map(|(i, c)| (*c, i)).collect();
+    let t: Vec<usize> = truth.iter().map(|c| index[c]).collect();
+    let r: Vec<Vec<usize>> = ranked
+        .iter()
+        .map(|r| r.as_ref().iter().map(|c| index[c]).collect())
         .collect();
-    let mean = by_cause.values().sum::<f64>() / by_cause.len() as f64;
+    let c = standard::concordance(causes.len(), &t, &r, k).map_err(|e| match e {
+        // Name the cause, not its index.
+        MetricError::RepeatedCause { death, cause } => MetricError::RepeatedCause {
+            death,
+            cause: cause
+                .parse::<usize>()
+                .ok()
+                .and_then(|i| causes.get(i))
+                .map_or(cause, |c| format!("{c:?}")),
+        },
+        other => other,
+    })?;
+    let by_cause = c
+        .per_cause
+        .iter()
+        .zip(&causes)
+        .filter_map(|(v, cause)| v.map(|v| ((*cause).clone(), v)))
+        .collect();
     Ok(Concordance {
         by_cause,
-        mean,
-        causes,
+        mean: c.mean,
+        pooled: c.pooled,
+        k,
+        causes: causes.len(),
     })
 }
 
@@ -407,6 +531,166 @@ mod tests {
         // A longer list lowers the chance level: J = 4 gives (1/2 - 1/4) / (3/4) = 1/3.
         let c = concordance_with_causes(&["a", "a"], &["a", "b"], &["a", "b", "c", "d"]).unwrap();
         assert!(close(c.mean, 1.0 / 3.0));
+    }
+
+    #[test]
+    fn concordance_pooled_and_k() {
+        // Shares: a 1/2, b 2/2, c 1/2; C = 4/6 of all deaths correct; J = 3.
+        let c = concordance(
+            &["a", "a", "b", "b", "c", "c"],
+            &["a", "b", "b", "b", "c", "a"],
+        )
+        .unwrap();
+        assert_eq!(c.k, 1);
+        assert!(close(c.pooled, (4.0 / 6.0 - 1.0 / 3.0) / (2.0 / 3.0)));
+    }
+
+    #[test]
+    fn top_k_by_hand() {
+        // J = 4 (a, b, c, d), k = 2. a's deaths: hit, miss (no cause); b's: hit.
+        let truth = ["a", "a", "b"];
+        let ranked: [&[&str]; 3] = [&["b", "a", "c"], &[], &["b", "d"]];
+        let c = concordance_top_k(&truth, &ranked, 2).unwrap();
+        assert_eq!((c.k, c.causes), (2, 4));
+        assert!(close(c.by_cause["a"], (0.5 - 0.5) / 0.5));
+        assert!(close(c.by_cause["b"], 1.0));
+        assert!(close(c.mean, 0.5));
+        assert!(close(c.pooled, (2.0 / 3.0 - 0.5) / 0.5));
+        // Top 1 equals concordance where every death has a cause.
+        let one: [&[&str]; 2] = [&["a"], &["b"]];
+        assert_eq!(
+            concordance_top_k(&["a", "a"], &one, 1).unwrap(),
+            concordance(&["a", "a"], &["a", "b"]).unwrap()
+        );
+        // k beyond 3, over a longer list.
+        let long: [&[&str]; 1] = [&["e", "d", "c", "b", "a"]];
+        let c = concordance_top_k_with_causes(&["a"], &long, 5, &["a", "b", "c", "d", "e", "f"])
+            .unwrap();
+        assert!(close(c.mean, 1.0));
+    }
+
+    #[test]
+    fn top_k_errors() {
+        let ranked: [&[&str]; 1] = [&["a", "a"]];
+        assert_eq!(
+            concordance_top_k(&["a"], &ranked, 1),
+            Err(MetricError::TooFewCauses { causes: 1 })
+        );
+        let ranked: [&[&str]; 1] = [&["b", "b"]];
+        assert_eq!(
+            concordance_top_k(&["a"], &ranked, 1),
+            Err(MetricError::RepeatedCause {
+                death: 0,
+                cause: "\"b\"".into()
+            })
+        );
+        let ranked: [&[&str]; 1] = [&["b"]];
+        assert_eq!(
+            concordance_top_k(&["a"], &ranked, 2),
+            Err(MetricError::InvalidK { k: 2, causes: 2 })
+        );
+        assert!(matches!(
+            concordance_top_k_with_causes(&["a"], &ranked, 1, &["a", "c"]),
+            Err(MetricError::UnknownCause { .. })
+        ));
+    }
+
+    #[test]
+    fn accuracy_is_exact_and_clamped() {
+        // The worst estimate is exactly 0, never a rounding step below.
+        let truth = map(&[("a", 0.7), ("b", 0.2), ("c", 0.1)]);
+        assert_eq!(csmf_accuracy(&truth, &map(&[("c", 1.0)])).unwrap(), 0.0);
+        // Cause order (here, the keys' names) does not change the bits.
+        let t2 = map(&[("z", 0.7), ("b", 0.2), ("c", 0.1)]);
+        let e1 = map(&[("a", 0.3), ("b", 0.3), ("c", 0.4)]);
+        let e2 = map(&[("z", 0.3), ("b", 0.3), ("c", 0.4)]);
+        assert_eq!(
+            csmf_accuracy(&truth, &e1).unwrap().to_bits(),
+            csmf_accuracy(&t2, &e2).unwrap().to_bits()
+        );
+    }
+
+    /// Every message, word for word: the Python and R packages show them as they are, and their
+    /// tests compare some of them exactly.
+    #[test]
+    fn every_message_word_for_word() {
+        let cases = [
+            (
+                MetricError::InvalidValue {
+                    cause: "\"a\"".into(),
+                    value: -0.5,
+                },
+                "cause \"a\": -0.5 is not a non-negative, finite fraction or count",
+            ),
+            (
+                MetricError::BadTotal { input: "truth" },
+                "the truth fractions or counts must add up to a positive, finite total",
+            ),
+            (
+                MetricError::TooFewCauses { causes: 1 },
+                "the cause list has 1 cause(s); the measure needs at least two",
+            ),
+            (
+                MetricError::LengthMismatch {
+                    truth: 2,
+                    assigned: 3,
+                },
+                "2 true causes but 3 assigned causes; there must be one of each per death",
+            ),
+            (MetricError::NoDeaths, "no deaths were given"),
+            (
+                MetricError::UnknownCause {
+                    cause: "\"z\"".into(),
+                },
+                "cause \"z\" is not in the cause list",
+            ),
+            (
+                MetricError::IndeterminateShare {
+                    input: "estimate",
+                    share: 0.25,
+                },
+                "the estimate CSMF has an indeterminate fraction of 0.25; redistribute it, or add \
+                 it to the cause list, first",
+            ),
+            (
+                MetricError::NotADistribution {
+                    input: "truth",
+                    total: 1.5,
+                },
+                "the truth CSMF sums to 1.5, not 1",
+            ),
+            (
+                MetricError::CsmfLengths {
+                    truth: 2,
+                    estimate: 3,
+                },
+                "the true CSMF has 2 causes but the estimate has 3; both must use the same cause \
+                 list",
+            ),
+            (
+                MetricError::InvalidK { k: 3, causes: 3 },
+                "top k needs 1 <= k < J; got k = 3 with J = 3 causes",
+            ),
+            (
+                MetricError::RepeatedCause {
+                    death: 4,
+                    cause: "\"b\"".into(),
+                },
+                "the ranking of death 4 (counting from 0) names cause \"b\" more than once",
+            ),
+            (
+                MetricError::CauseIndex {
+                    death: 1,
+                    index: 7,
+                    causes: 3,
+                },
+                "death 1 (counting from 0): cause index 7 is outside the cause list of 3",
+            ),
+        ];
+        for (error, message) in cases {
+            assert_eq!(error.to_string(), message);
+            let _: &dyn std::error::Error = &error;
+        }
     }
 
     #[test]

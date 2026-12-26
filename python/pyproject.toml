@@ -1,22 +1,39 @@
+# The Python package `applyverbalautopsy`: thin bindings of the Rust crate (../rust), built by
+# maturin from ./bindings into one wheel per platform for every Python from 3.10 (the stable ABI).
+# Every computation is the crate's; the Python code here only imports and documents.
+#
+# Environment: venv-setup python  ->  ~/.venvs/ava-python (builds the package editable, with the
+#   test group: pytest, numpy and the Python reference in ../reference/ava-metrics).
+# Tests: ~/.venvs/ava-python/bin/python -m pytest python
+# Licences: maturin MIT OR Apache-2.0 (build only); pytest MIT and numpy BSD-3-Clause (tests only).
+
 [build-system]
-requires = ["hatchling>=1.27"]
-build-backend = "hatchling.build"
+requires = ["maturin>=1.16,<2"]
+build-backend = "maturin"
 
 [project]
 name = "applyverbalautopsy"
-version = "0.0.1"
-description = "AVA (apply verbal autopsy): accuracy measures for verbal autopsy cause-of-death methods (CSMF accuracy, chance-corrected concordance). The full program is coming in 2027, at verbalautopsy.org."
+version = "0.0.3"
+description = "AVA (apply verbal autopsy): scores how well verbal autopsy methods assign causes of death, with AVA's metric set and the standard measures, CSMF accuracy and chance-corrected concordance. AVA's home is verbalautopsy.org."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "GPL-3.0-or-later"
-license-files = ["LICENSE", "NOTICE"]
+license-files = ["LICENSE", "NOTICE", "THIRD-PARTY-NOTICES"]
 authors = [{ name = "Samuel J. Clark", email = "work@samclark.net" }]
 maintainers = [{ name = "Samuel J. Clark", email = "work@samclark.net" }]
-keywords = ["verbal autopsy", "cause of death", "CSMF accuracy", "mortality", "epidemiology"]
+keywords = [
+    "verbal autopsy",
+    "cause of death",
+    "CSMF accuracy",
+    "gain score",
+    "mortality",
+    "epidemiology",
+]
 classifiers = [
-    "Development Status :: 2 - Pre-Alpha",
+    "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Rust",
     "Topic :: Scientific/Engineering :: Medical Science Apps.",
     "Typing :: Typed",
 ]
@@ -26,8 +43,27 @@ dependencies = []
 Homepage = "https://verbalautopsy.org"
 Source = "https://github.com/verbalautopsy/applyverbalautopsy"
 
-[tool.hatch.build.targets.sdist]
-include = ["src/", "tests/", "README.md", "LICENSE", "NOTICE"]
+[dependency-groups]
+test = ["pytest>=8", "numpy>=1.26", "ava-metrics"]
+
+[tool.uv.sources]
+ava-metrics = { path = "../reference/ava-metrics", editable = true }
+
+[tool.maturin]
+manifest-path = "bindings/Cargo.toml"
+python-source = "src"
+module-name = "applyverbalautopsy._engine"
+profile = "release"
+include = [{ path = "tests/*.py", format = "sdist" }]
+exclude = ["**/__pycache__/**", "**/*.pyc", "**/*.so", "**/*.pyd"]
+
+[tool.venv-setup]
+name = "ava-python"
+python = "3.13"
+groups = ["test"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100

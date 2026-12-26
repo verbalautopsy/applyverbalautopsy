@@ -1,9 +1,9 @@
 [package]
 name = "applyverbalautopsy"
-version = "0.0.1"
+version = "0.0.3"
 edition = "2024"
 rust-version = "1.85"
-description = "AVA (apply verbal autopsy): accuracy measures for verbal autopsy cause-of-death methods (CSMF accuracy, chance-corrected concordance). The full program is coming in 2027, at verbalautopsy.org."
+description = "AVA (apply verbal autopsy): scores how well verbal autopsy methods assign causes of death, with AVA's metric set and the standard measures, CSMF accuracy and chance-corrected concordance. AVA's home is verbalautopsy.org."
 authors = ["Samuel J. Clark <work@samclark.net>"]
 license = "GPL-3.0-or-later"
 homepage = "https://verbalautopsy.org"
@@ -13,5 +13,27 @@ keywords = ["verbal-autopsy", "cause-of-death", "mortality", "epidemiology", "cs
 categories = ["science"]
 include = ["src/**", "Cargo.toml", "README.md", "LICENSE", "NOTICE"]
 
-# A workspace of its own, so that cargo does not look for one in a parent folder.
-[workspace]
+# Each dependency's licence and purpose is in DEPENDENCIES.md (all GPL-3-compatible).
+[dependencies]
+# The random streams of the metric set: ChaCha20, with no operating-system randomness.
+rand_chacha = { version = "0.9", default-features = false }
+# The key of each stream: SHA-256 of a prefix, the seed and the split; and the data checksum.
+sha2 = { version = "0.10", default-features = false }
+# Maths functions that give the same results on every platform (and ln Γ, which std lacks).
+libm = "0.2"
+# Results as JSON; every f64 reads back bit for bit.
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+# Typed errors.
+thiserror = "2"
+# The simulated draws in parallel (feature `parallel`, on by default). Every draw has its own
+# random stream, so results are the same with any number of threads, or none.
+rayon = { version = "1.12", optional = true }
+
+[features]
+default = ["parallel"]
+# Run the simulated draws on every core. Turn off for targets without threads (WebAssembly).
+parallel = ["dep:rayon"]
+
+[lints]
+workspace = true

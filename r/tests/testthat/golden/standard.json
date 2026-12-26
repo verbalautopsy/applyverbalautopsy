@@ -1,0 +1,686 @@
+{
+  "about": "Cases of the module `standard` (causes as positions in one cause list, counted from 0), with the engine's value or refusal. Written by `AVA_GOLDEN=write cargo test -p applyverbalautopsy --test golden`.",
+  "concordance": [
+    {
+      "k": 1,
+      "n_causes": 3,
+      "name": "by hand, top 1",
+      "ranked": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "truth": [
+        0,
+        0,
+        1,
+        1,
+        2
+      ],
+      "value": {
+        "k": 1,
+        "mean": 0.25,
+        "n_causes": 3,
+        "per_cause": [
+          0.25,
+          1.0,
+          -0.49999999999999994
+        ],
+        "pooled": 0.39999999999999997
+      }
+    },
+    {
+      "k": 2,
+      "n_causes": 4,
+      "name": "by hand, top 2",
+      "ranked": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "truth": [
+        0,
+        1
+      ],
+      "value": {
+        "k": 2,
+        "mean": 0.0,
+        "n_causes": 4,
+        "per_cause": [
+          1.0,
+          -1.0,
+          null,
+          null
+        ],
+        "pooled": 0.0
+      }
+    },
+    {
+      "k": 4,
+      "n_causes": 6,
+      "name": "top 4 of 6, with a death left without a cause",
+      "ranked": [
+        [
+          5,
+          4,
+          3,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        []
+      ],
+      "truth": [
+        0,
+        0,
+        0
+      ],
+      "value": {
+        "k": 4,
+        "mean": -0.9999999999999999,
+        "n_causes": 6,
+        "per_cause": [
+          -0.9999999999999999,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "pooled": -0.9999999999999999
+      }
+    },
+    {
+      "k": 1,
+      "n_causes": 5,
+      "name": "one cause with true deaths",
+      "ranked": [
+        [
+          2
+        ],
+        [
+          0
+        ]
+      ],
+      "truth": [
+        2,
+        2
+      ],
+      "value": {
+        "k": 1,
+        "mean": 0.37499999999999994,
+        "n_causes": 5,
+        "per_cause": [
+          null,
+          null,
+          0.37499999999999994,
+          null,
+          null
+        ],
+        "pooled": 0.37499999999999994
+      }
+    },
+    {
+      "k": 2,
+      "n_causes": 8,
+      "name": "40 deaths, 8 causes, top 2",
+      "ranked": [
+        [
+          7,
+          3,
+          5
+        ],
+        [
+          1
+        ],
+        [],
+        [
+          3,
+          0,
+          2,
+          7
+        ],
+        [
+          1
+        ],
+        [
+          6,
+          5,
+          7,
+          4
+        ],
+        [
+          7,
+          0,
+          3
+        ],
+        [],
+        [
+          0
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2
+        ],
+        [],
+        [
+          6,
+          3,
+          0
+        ],
+        [],
+        [
+          7,
+          6
+        ],
+        [
+          4,
+          3,
+          2
+        ],
+        [
+          0
+        ],
+        [
+          3
+        ],
+        [],
+        [
+          5,
+          0,
+          1
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          2
+        ],
+        [
+          1,
+          0,
+          6,
+          4
+        ],
+        [
+          4
+        ],
+        [
+          5,
+          2,
+          0
+        ],
+        [
+          2
+        ],
+        [
+          6
+        ],
+        [
+          7,
+          5
+        ],
+        [],
+        [],
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          2,
+          0,
+          4
+        ],
+        [
+          6
+        ],
+        [],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          1,
+          5
+        ],
+        [
+          6,
+          7,
+          3
+        ],
+        [
+          1,
+          4,
+          2,
+          5
+        ],
+        [
+          4,
+          6,
+          0,
+          5
+        ],
+        [
+          2
+        ]
+      ],
+      "truth": [
+        7,
+        0,
+        6,
+        5,
+        4,
+        0,
+        7,
+        0,
+        7,
+        0,
+        7,
+        0,
+        7,
+        1,
+        7,
+        0,
+        5,
+        3,
+        3,
+        3,
+        4,
+        3,
+        2,
+        0,
+        5,
+        3,
+        5,
+        4,
+        7,
+        4,
+        5,
+        4,
+        7,
+        7,
+        0,
+        4,
+        5,
+        3,
+        3,
+        3
+      ],
+      "value": {
+        "k": 2,
+        "mean": -0.22916666666666666,
+        "n_causes": 8,
+        "per_cause": [
+          -0.3333333333333333,
+          -0.3333333333333333,
+          -0.3333333333333333,
+          -0.16666666666666666,
+          -0.3333333333333333,
+          -0.11111111111111112,
+          -0.3333333333333333,
+          0.11111111111111109
+        ],
+        "pooled": -0.16666666666666666
+      }
+    },
+    {
+      "error": {
+        "kind": "TooFewCauses",
+        "message": "the cause list has 1 cause(s); the measure needs at least two"
+      },
+      "k": 1,
+      "n_causes": 1,
+      "name": "refused: too few causes",
+      "ranked": [
+        [
+          0
+        ]
+      ],
+      "truth": [
+        0
+      ]
+    },
+    {
+      "error": {
+        "kind": "InvalidK",
+        "message": "top k needs 1 <= k < J; got k = 0 with J = 3 causes"
+      },
+      "k": 0,
+      "n_causes": 3,
+      "name": "refused: k of 0",
+      "ranked": [
+        [
+          0
+        ]
+      ],
+      "truth": [
+        0
+      ]
+    },
+    {
+      "error": {
+        "kind": "InvalidK",
+        "message": "top k needs 1 <= k < J; got k = 3 with J = 3 causes"
+      },
+      "k": 3,
+      "n_causes": 3,
+      "name": "refused: k as large as the list",
+      "ranked": [
+        [
+          0
+        ]
+      ],
+      "truth": [
+        0
+      ]
+    },
+    {
+      "error": {
+        "kind": "NoDeaths",
+        "message": "no deaths were given"
+      },
+      "k": 1,
+      "n_causes": 3,
+      "name": "refused: no deaths",
+      "ranked": [],
+      "truth": []
+    },
+    {
+      "error": {
+        "kind": "LengthMismatch",
+        "message": "2 true causes but 1 assigned causes; there must be one of each per death"
+      },
+      "k": 1,
+      "n_causes": 3,
+      "name": "refused: different numbers of deaths",
+      "ranked": [
+        [
+          0
+        ]
+      ],
+      "truth": [
+        0,
+        1
+      ]
+    },
+    {
+      "error": {
+        "kind": "CauseIndex",
+        "message": "death 1 (counting from 0): cause index 5 is outside the cause list of 3"
+      },
+      "k": 1,
+      "n_causes": 3,
+      "name": "refused: a true cause outside the list",
+      "ranked": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "truth": [
+        0,
+        5
+      ]
+    },
+    {
+      "error": {
+        "kind": "CauseIndex",
+        "message": "death 0 (counting from 0): cause index 7 is outside the cause list of 3"
+      },
+      "k": 1,
+      "n_causes": 3,
+      "name": "refused: a ranked cause outside the list",
+      "ranked": [
+        [
+          0,
+          7
+        ]
+      ],
+      "truth": [
+        0
+      ]
+    },
+    {
+      "error": {
+        "kind": "RepeatedCause",
+        "message": "the ranking of death 1 (counting from 0) names cause 1 more than once"
+      },
+      "k": 1,
+      "n_causes": 3,
+      "name": "refused: a ranking that repeats a cause",
+      "ranked": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          1
+        ]
+      ],
+      "truth": [
+        0,
+        1
+      ]
+    }
+  ],
+  "csmf_accuracy": [
+    {
+      "estimate": [
+        0.4,
+        0.4,
+        0.2
+      ],
+      "name": "by hand",
+      "truth": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "value": 0.875
+    },
+    {
+      "estimate": [
+        0.25,
+        0.25,
+        0.5
+      ],
+      "name": "a cause with no true deaths",
+      "truth": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "value": 0.5
+    },
+    {
+      "estimate": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "name": "the worst estimate",
+      "truth": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "value": 0.0
+    },
+    {
+      "estimate": [
+        0.1,
+        0.2,
+        0.3,
+        0.4
+      ],
+      "name": "a perfect estimate",
+      "truth": [
+        0.1,
+        0.2,
+        0.3,
+        0.4
+      ],
+      "value": 1.0
+    },
+    {
+      "estimate": [
+        0.0625,
+        0.0546875,
+        0.0556640625,
+        0.0673828125,
+        0.064453125,
+        0.0556640625,
+        0.0615234375,
+        0.05859375,
+        0.05859375,
+        0.052734375,
+        0.0615234375,
+        0.05859375,
+        0.0634765625,
+        0.0556640625,
+        0.05859375,
+        0.048828125,
+        0.0615234375
+      ],
+      "name": "17 causes",
+      "truth": [
+        0.0556640625,
+        0.0751953125,
+        0.0556640625,
+        0.041015625,
+        0.0625,
+        0.06640625,
+        0.06640625,
+        0.0546875,
+        0.041015625,
+        0.0634765625,
+        0.0537109375,
+        0.0546875,
+        0.0673828125,
+        0.060546875,
+        0.0615234375,
+        0.052734375,
+        0.0673828125
+      ],
+      "value": 0.9287169042769857
+    },
+    {
+      "error": {
+        "kind": "IndeterminateShare",
+        "message": "the estimate CSMF has an indeterminate fraction of 0.19999999999999996; redistribute it, or add it to the cause list, first"
+      },
+      "estimate": [
+        0.4,
+        0.4
+      ],
+      "name": "refused: an indeterminate fraction",
+      "truth": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "error": {
+        "kind": "IndeterminateShare",
+        "message": "the truth CSMF has an indeterminate fraction of 0.19999999999999996; redistribute it, or add it to the cause list, first"
+      },
+      "estimate": [
+        0.5,
+        0.5
+      ],
+      "name": "refused: the truth has an indeterminate fraction",
+      "truth": [
+        0.4,
+        0.4
+      ]
+    },
+    {
+      "error": {
+        "kind": "NotADistribution",
+        "message": "the estimate CSMF sums to 1.4, not 1"
+      },
+      "estimate": [
+        0.7,
+        0.7
+      ],
+      "name": "refused: not a distribution",
+      "truth": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "error": {
+        "kind": "CsmfLengths",
+        "message": "the true CSMF has 2 causes but the estimate has 3; both must use the same cause list"
+      },
+      "estimate": [
+        0.2,
+        0.3,
+        0.5
+      ],
+      "name": "refused: different cause lists",
+      "truth": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "error": {
+        "kind": "TooFewCauses",
+        "message": "the cause list has 1 cause(s); the measure needs at least two"
+      },
+      "estimate": [
+        1.0
+      ],
+      "name": "refused: too few causes",
+      "truth": [
+        1.0
+      ]
+    },
+    {
+      "error": {
+        "kind": "InvalidValue",
+        "message": "cause 1: -0.5 is not a non-negative, finite fraction or count"
+      },
+      "estimate": [
+        1.5,
+        -0.5
+      ],
+      "name": "refused: a negative share",
+      "truth": [
+        0.5,
+        0.5
+      ]
+    }
+  ],
+  "sum_tolerance": 1e-9
+}

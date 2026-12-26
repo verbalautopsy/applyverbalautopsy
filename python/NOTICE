@@ -6,7 +6,9 @@ Licensed under the GNU General Public License, version 3 or (at your option) any
 (SPDX: GPL-3.0-or-later); see LICENSE. Contact for licences: work@samclark.net.
 
 This release contains no code copied, ported or modified from other software. The measures it
-computes are defined in the publications cited in README.md.
+computes are defined in the publications cited in README.md. The Python wheels (the compiled
+packages on PyPI) also contain the Rust crates AVA's engine is built with, each used under the MIT
+licence; their notices are in THIRD-PARTY-NOTICES.
 
 Names and logo
 --------------

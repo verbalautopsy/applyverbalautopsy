@@ -1,0 +1,30 @@
+# The Python extension `applyverbalautopsy._engine`: the Rust crate's functions for Python.
+# Built by maturin into the `applyverbalautopsy` wheels (python/pyproject.toml); never published
+# as a crate. It converts arguments and results; every computation is the crate's.
+[package]
+name = "ava-python"
+version = "0.0.3"
+edition = "2024"
+rust-version = "1.85"
+description = "Python bindings of applyverbalautopsy (built by maturin; not published as a crate)"
+authors = ["Samuel J. Clark <work@samclark.net>"]
+license = "GPL-3.0-or-later"
+repository = "https://github.com/verbalautopsy/applyverbalautopsy"
+publish = false
+
+[lib]
+name = "_engine"
+crate-type = ["cdylib"]
+
+# Each dependency's licence and purpose is in DEPENDENCIES.md (all GPL-3-compatible).
+[dependencies]
+applyverbalautopsy = { path = "../../rust" }
+# One wheel per platform for every Python from 3.10 (the stable ABI).
+pyo3 = { version = "0.30", features = ["abi3-py310"] }
+# Results (Rust values that serialise) as Python dicts and lists, NaN kept as float('nan').
+pythonize = "0.30"
+serde = "1"
+serde_json = "1"
+
+[lints]
+workspace = true

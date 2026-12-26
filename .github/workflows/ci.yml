@@ -1,0 +1,112 @@
+name: CI
+
+# The Rust crate, the Python package and the R package, on Linux only. Runs on a push to main and by hand
+# (Actions, "Run workflow"), never on other branches or pull requests. Every check here has
+# already run on the Mac before the push. Commits that change only notes or documents carry
+# [skip ci]; a push that touches only the paths below starts no run either.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "brand/**"
+      - "CITATION.cff"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust:
+    name: Rust (fmt, clippy, tests, docs, Rust 1.85)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0  # v2.9.3
+      - name: Format
+        run: cargo fmt --all --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Tests
+        run: cargo test -p applyverbalautopsy --release --locked
+      - name: Tests without the parallel feature
+        run: cargo test -p applyverbalautopsy --release --locked --no-default-features
+      - name: Documentation
+        run: cargo doc -p applyverbalautopsy --no-deps --locked
+        env:
+          RUSTDOCFLAGS: -D warnings
+      - name: Rust 1.85 (the minimum version)
+        run: |
+          rustup toolchain install 1.85.0 --profile minimal
+          cargo +1.85.0 test -p applyverbalautopsy --release --locked
+
+  python:
+    name: Python (the package, the reference, parity)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0  # v2.9.3
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
+      - name: Environment (Python 3.10, the oldest supported)
+        run: |
+          uv venv --python 3.10 .venv-ci
+          uv pip install --python .venv-ci ./python ./reference/ava-metrics pytest numpy ruff
+      - name: Lint
+        run: .venv-ci/bin/ruff check --line-length 100 python tools reference
+      - name: Third-party notices are current (the wheels, the R package)
+        run: .venv-ci/bin/python tools/third_party_notices.py --check
+      - name: Tests (the package against the reference)
+        working-directory: python
+        run: ../.venv-ci/bin/python -m pytest tests -q
+      - name: Tests (the reference)
+        run: .venv-ci/bin/python -m pytest reference/ava-metrics -q
+
+  r:
+    name: R (the package, R CMD check)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NOT_CRAN: "true"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0  # v2.9.3
+        with:
+          workspaces: r/src/rust
+      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05  # v2.14.0
+        with:
+          use-public-rspm: true
+      - name: Packages for the tests
+        run: Rscript -e 'install.packages(c("testthat", "jsonlite"))'
+      - name: The Rust glue (format, clippy)
+        working-directory: r/src/rust
+        run: |
+          cargo fmt --check
+          cargo clippy --all-targets --locked -- -D warnings
+      # A debug build stops the process if a Rust slice is ever made on an empty R vector's data,
+      # which is why every vector goes through the glue's own converters.
+      - name: Tests on a debug build
+        run: |
+          DEBUG=true R CMD INSTALL r
+          Rscript -e 'testthat::test_dir("r/tests/testthat", package = "applyverbalautopsy", load_package = "installed", stop_on_failure = TRUE, stop_on_warning = TRUE)'
+      # A built R package takes the engine from crates.io at its own version, which is published
+      # only at a release. Here it is checked against the engine in this repository: cargo reads
+      # the configuration of every folder above the one it builds in.
+      - name: R CMD check on the built package
+        run: |
+          mkdir -p target/r-check/.cargo
+          printf '[patch.crates-io]\napplyverbalautopsy = { path = "%s/rust" }\n' "$GITHUB_WORKSPACE" \
+            > target/r-check/.cargo/config.toml
+          cd target/r-check
+          R CMD build ../../r
+          R CMD check --no-manual applyverbalautopsy_*.tar.gz
+          grep -qx 'Status: OK' applyverbalautopsy.Rcheck/00check.log

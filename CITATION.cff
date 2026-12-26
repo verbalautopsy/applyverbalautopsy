@@ -6,6 +6,7 @@ message: >-
 title: "AVA (apply verbal autopsy)"
 type: software
 version: 0.0.0
+date-released: "2026-12-26"
 doi: 10.5281/zenodo.25070919
 license: GPL-3.0-or-later
 url: "https://verbalautopsy.org"
@@ -87,3 +88,79 @@ references:
     authors:
       - name: "The openVA Team"
     version: "1.01"
+  - type: article
+    title: >-
+      Measuring causes of death in populations: a new metric that corrects cause-specific mortality
+      fractions for chance
+    authors:
+      - family-names: Flaxman
+        given-names: Abraham D.
+      - family-names: Serina
+        given-names: Peter T.
+      - family-names: Hernandez
+        given-names: Bernardo
+      - family-names: Murray
+        given-names: Christopher J. L.
+      - family-names: Riley
+        given-names: Ian
+      - family-names: Lopez
+        given-names: Alan D.
+    journal: Population Health Metrics
+    volume: 13
+    issue: 28
+    year: 2015
+    doi: 10.1186/s12963-015-0061-1
+  - type: article
+    title: "Strictly proper scoring rules, prediction, and estimation"
+    authors:
+      - family-names: Gneiting
+        given-names: Tilmann
+      - family-names: Raftery
+        given-names: Adrian E.
+    journal: Journal of the American Statistical Association
+    volume: 102
+    issue: 477
+    start: 359
+    end: 378
+    year: 2007
+    doi: 10.1198/016214506000001437
+  - type: article
+    title: >-
+      Robust metrics for assessing the performance of different verbal autopsy cause assignment
+      methods in validation studies
+    authors:
+      - family-names: Murray
+        given-names: Christopher J. L.
+      - family-names: Lozano
+        given-names: Rafael
+      - family-names: Flaxman
+        given-names: Abraham D.
+      - family-names: Vahdatpour
+        given-names: Alireza
+      - family-names: Lopez
+        given-names: Alan D.
+    journal: Population Health Metrics
+    volume: 9
+    issue: 28
+    year: 2011
+    doi: 10.1186/1478-7954-9-28
+  - type: article
+    title: >-
+      Erratum to: Robust metrics for assessing the performance of different verbal autopsy cause
+      assignment methods in validation studies
+    authors:
+      - family-names: Murray
+        given-names: Christopher J. L.
+      - family-names: Lozano
+        given-names: Rafael
+      - family-names: Flaxman
+        given-names: Abraham D.
+      - family-names: Vahdatpour
+        given-names: Alireza
+      - family-names: Lopez
+        given-names: Alan D.
+    journal: Population Health Metrics
+    volume: 12
+    issue: 7
+    year: 2014
+    doi: 10.1186/1478-7954-12-7

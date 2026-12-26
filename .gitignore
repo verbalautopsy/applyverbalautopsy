@@ -6,3 +6,6 @@ __pycache__/
 .venv/
 *.zip
 stickers/
+*.so
+*.pyd
+.DS_Store

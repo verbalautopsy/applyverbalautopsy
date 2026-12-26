@@ -1,0 +1,48 @@
+# ava-metrics: the Python reference implementation of AVA's metric set ava-metrics/1 (and the
+# realistic design of ava-metrics/2). AVA computes the metrics in Rust (the crate's module
+# `metrics`, and the Python package `applyverbalautopsy`);
+# this package is the reference its parity tests compare against, and source for readers. It is
+# not published as a package.
+# Environment: installed editable into the Python package's environment (python/pyproject.toml,
+#   ~/.venvs/ava-python). Tests: ~/.venvs/ava-python/bin/python -m pytest reference/ava-metrics
+# Licences: numpy BSD-3-Clause; pytest MIT (tests only); hatchling MIT (build only).
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ava-metrics"
+version = "0.1.0.dev0"
+description = "The Python reference implementation of AVA's metric set for verbal autopsy methods (ava-metrics/1, and the realistic design of ava-metrics/2), against which the engine is checked"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Samuel J. Clark", email = "work@samclark.net" }]
+maintainers = [{ name = "Samuel J. Clark", email = "work@samclark.net" }]
+keywords = ["verbal autopsy", "cause of death", "validation", "CSMF"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    # PyPI refuses any "Private ::" classifier: this package is never uploaded.
+    "Private :: Do Not Upload",
+]
+dependencies = ["numpy>=1.26"]
+
+[dependency-groups]
+test = ["pytest>=8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ava_metrics"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY", "RUF"]

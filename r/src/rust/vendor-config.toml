@@ -1,0 +1,8 @@
+# Cargo's configuration for building from the bundled crates (src/rust/vendor.tar.xz), offline.
+# src/Makevars copies it to src/.cargo/config.toml when the bundle is there, so that every crate,
+# the engine included, comes from the bundle and nothing from the network.
+[source.crates-io]
+replace-with = "vendored-sources"
+
+[source.vendored-sources]
+directory = "vendor"

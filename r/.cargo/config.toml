@@ -1,0 +1,5 @@
+# In the source repository, the R package builds against the engine beside it (`rust/`), not the
+# copy on crates.io. This file is left out of the built R package (`.Rbuildignore`), which
+# therefore takes the engine from crates.io, at exactly the version `src/rust/Cargo.toml` names.
+[patch.crates-io]
+applyverbalautopsy = { path = "../rust" }
