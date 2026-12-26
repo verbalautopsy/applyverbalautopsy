@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="600" viewBox="0 0 520 600" role="img">
+<title>AVA (apply verbal autopsy) hex sticker, mono-reversed, without text</title>
+<polygon points="260.0,0.0 520.0,150.0 520.0,450.0 260.0,600.0 0.0,450.0 0.0,150.0" fill="#0B2E83"/>
+<polygon points="260.0,18.5 504.0,159.2 504.0,440.8 260.0,581.5 16.0,440.8 16.0,159.2" fill="#0B2E83"/>
+<g transform="translate(46.4 151.8) scale(1.56)">
+<circle cx="8.2" cy="137.5" r="12.5" fill="#FFFFFF"/>
+<circle cx="40.2" cy="137.5" r="10.75" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
+<circle cx="72.2" cy="137.5" r="12.5" fill="#FFFFFF"/>
+<circle cx="104.2" cy="137.5" r="12.5" fill="#FFFFFF"/>
+<circle cx="24.2" cy="109.8" r="12.5" fill="#FFFFFF"/>
+<circle cx="56.2" cy="109.8" r="12.5" fill="#FFFFFF"/>
+<circle cx="88.2" cy="109.8" r="10.75" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
+<circle cx="40.2" cy="82.1" r="10.75" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
+<circle cx="72.2" cy="82.1" r="12.5" fill="#FFFFFF"/>
+<circle cx="56.2" cy="54.4" r="12.5" fill="#FFFFFF"/>
+<polygon points="80.2,43.0 196.8,43.0 138.5,144.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+<path d="M97.5 60.5 H115 M106 77.5 H115" fill="none" stroke="#0B2E83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M141 69 H156 V97 L138.5 114.5 V120.5" fill="none" stroke="#0B2E83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="138.5" cy="124.4" r="3.6" fill="#0B2E83"/>
+<circle cx="97.5" cy="60.5" r="3.4" fill="#0B2E83"/>
+<circle cx="106.0" cy="77.5" r="3.4" fill="#0B2E83"/>
+<path d="M113 52 H124 A17 17 0 0 1 124 86 H113 Z" fill="#0B2E83"/>
+<polygon points="216.2,43.0 236.2,79.0 196.2,79.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="188.9,90.0 243.5,90.0 257.9,114.0 174.5,114.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="169.7,125.0 262.7,125.0 276.2,148.0 156.2,148.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+</g>
+</svg>
