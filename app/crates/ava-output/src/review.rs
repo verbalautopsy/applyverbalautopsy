@@ -38,7 +38,7 @@ impl Status {
         match self {
             Status::LeftOut => "Gets no cause of death as it is. The note says what is missing.",
             Status::Check => {
-                "Is analysed, but something looks wrong. Compare it with the interview, and correct it if you can."
+                "Is analysed, but something looks wrong. Compare it with the original VA interview data, and correct it if you can."
             }
             Status::Note | Status::Ok => {
                 "Is analysed, and there is nothing to correct. A note may say what AVA did with some answers."
@@ -241,9 +241,7 @@ impl Maker<'_> {
             let place = column.map_or_else(String::new, |c| format!(" ({})", self.name(c)));
             n.say(
                 Status::LeftOut,
-                format!(
-                    "Left out: no consent is recorded{place}. AVA never uses such an interview."
-                ),
+                format!("Left out: no consent is recorded{place}. AVA never uses such a record."),
             );
             n.mark(column, Status::LeftOut);
         }
@@ -359,7 +357,7 @@ impl Maker<'_> {
         n.say(
             Status::Check,
             format!(
-                "An abortion is recorded, but neither method can give it as the cause: in InterVA5's table the heavy bleeding ({}) rules it out. AVA keeps the table as published. Read this death's cause with care; there is nothing to correct in the interview.",
+                "An abortion is recorded, but neither method can give it as the cause: in InterVA5's table the heavy bleeding ({}) rules it out. AVA keeps the table as published. Read this death's cause with care; there is nothing to correct in the VA data.",
                 self.values(row, &from)
             ),
         );
@@ -449,7 +447,7 @@ impl Maker<'_> {
             }
             if !parts.is_empty() {
                 let what = if backed {
-                    "Contradicts the rest of the interview, counted as missing"
+                    "Contradicts the rest of the record, counted as missing"
                 } else {
                     "Set aside by InterVA5's own rules, nothing to correct"
                 };

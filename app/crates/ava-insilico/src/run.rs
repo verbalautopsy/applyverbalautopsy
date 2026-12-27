@@ -78,9 +78,20 @@ pub struct Run {
     /// Whether the shares agree with the deaths' own probabilities ([`APART`]).
     pub agrees: bool,
     /// The grades that were set halfway between their neighbours, not drawn, from the least likely
-    /// up, and in what share of the kept iterations (F-164).
-    pub held: Vec<(&'static str, f64)>,
+    /// up (F-164).
+    pub held: Vec<Held>,
     pub intervals: Intervals,
+}
+
+/// A grade that was set halfway between its neighbours in some of the kept iterations.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Held {
+    pub grade: &'static str,
+    /// In what share of the kept iterations.
+    pub part: f64,
+    /// In what share because of the deaths' answers. In the others the prior alone asks for it, and
+    /// it says nothing about how well the deaths fit the experts' order.
+    pub by_data: f64,
 }
 
 /// How sure the deaths' own probabilities are.
@@ -287,11 +298,10 @@ pub fn run(
         let kept_iterations = kept.shares.len() as f64;
         held = (0..LEVELS)
             .filter(|l| chain.held[*l] > 0)
-            .map(|l| {
-                (
-                    GRADES[LEVELS - 1 - l].0,
-                    chain.held[l] as f64 / kept_iterations,
-                )
+            .map(|l| Held {
+                grade: GRADES[LEVELS - 1 - l].0,
+                part: chain.held[l] as f64 / kept_iterations,
+                by_data: (chain.held[l] - chain.expected[l]) as f64 / kept_iterations,
             })
             .collect();
         intervals = chain.intervals(LEVEL);

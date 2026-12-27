@@ -4,8 +4,8 @@ use std::collections::{BTreeSet, HashMap, HashSet};
 use std::io::Write;
 
 use ava_core::{Coding, RecordSet, Response, VaRecord};
-use ava_intake::answers::{Said, said};
-use ava_intake::instrument::Instrument;
+use ava_intake::answers::{Said, Tick, said, tick};
+use ava_intake::instrument::{Field, Instrument};
 use ava_intake::{
     Corrections, Finding, Level, Report, Role, Sheet, Sure, consents, good, interviews, plural,
     thousands,
@@ -21,7 +21,7 @@ pub enum ConvertError {
     NoInstrument,
     #[error("AVA cannot convert {0} data")]
     NotSupported(&'static str),
-    #[error("no interview in the file can be used: none has consent recorded")]
+    #[error("no record in the file can be used: none has consent")]
     NoInterviews,
     #[error(transparent)]
     Records(#[from] ava_core::Error),
@@ -371,8 +371,8 @@ impl<'a> Converter<'a> {
         out.extend(
             q.choices
                 .iter()
-                .map(|c| c.0)
-                .filter(|&c| chosen(self.sheet.cell(row, c))),
+                .filter(|&&(c, bit)| tick(self.sheet.cell(row, c), code(field, bit)) == Tick::Yes)
+                .map(|c| c.0),
         );
         out
     }
@@ -383,12 +383,9 @@ impl<'a> Converter<'a> {
     }
 }
 
-/// A column that holds one choice says whether it was chosen.
-fn chosen(value: &str) -> bool {
-    let value = value.trim();
-    ["1", "yes", "y", "true"]
-        .iter()
-        .any(|y| value.eq_ignore_ascii_case(y))
+/// The choice that `bit` stands for.
+fn code(field: &Field, bit: u64) -> &'static str {
+    field.codes[bit.trailing_zeros() as usize]
 }
 
 fn atoms(branches: &[Branch]) -> impl Iterator<Item = &Atom> {
@@ -521,13 +518,27 @@ impl Converter<'_> {
         }
         for &(c, bit) in &q.choices {
             for row in start..end {
-                if chosen(self.sheet.cell(row, c)) && self.consented(row) {
-                    tally.answers += 1;
-                    let had = match out[row - start] {
-                        Cell::Codes(m) => m,
-                        _ => 0,
-                    };
-                    out[row - start] = Cell::Codes(had | bit);
+                if !self.consented(row) {
+                    continue;
+                }
+                match tick(self.sheet.cell(row, c), code(field, bit)) {
+                    Tick::Blank | Tick::No => {}
+                    Tick::Yes => {
+                        tally.answers += 1;
+                        let had = match out[row - start] {
+                            Cell::Codes(m) => m,
+                            _ => 0,
+                        };
+                        out[row - start] = Cell::Codes(had | bit);
+                    }
+                    Tick::Strange => {
+                        tally.strange += 1;
+                        unread.push(Unread {
+                            row,
+                            column: c,
+                            negative: false,
+                        });
+                    }
                 }
             }
         }

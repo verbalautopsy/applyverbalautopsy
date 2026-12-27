@@ -56,8 +56,8 @@ pub fn findings(before: &RecordSet, done: &Checked) -> Vec<Finding> {
             rule: "contradictions",
             level: if many { Level::Ask } else { Level::Note },
             title: match clash {
-                1 => "1 “yes” contradicts the rest of its interview".into(),
-                n => format!("{} “yes” answers contradict the rest of their interviews", thousands(n)),
+                1 => "1 “yes” contradicts the rest of its record".into(),
+                n => format!("{} “yes” answers contradict the rest of their records", thousands(n)),
             },
             detail: format!("They answer questions these deaths could not have been asked, and now count as missing.{worry}"),
             examples: commonest(told.iter().filter(|c| c.was_yes && c.backed)), rows: Vec::new(),
@@ -138,7 +138,7 @@ pub fn findings(before: &RecordSet, done: &Checked) -> Vec<Finding> {
                     thousands(n)
                 ),
             },
-            detail: "The interview records an abortion, and heavy bleeding after it. InterVA5's table takes that bleeding for bleeding after a delivery, so it rules out abortion and ectopic pregnancy. Both methods use this table, and AVA keeps it as published, so read the causes of these deaths with care. There is nothing to correct in the file.".into(),
+            detail: "The VA data record an abortion, and heavy bleeding after it. InterVA5's table takes that bleeding for bleeding after a delivery, so it rules out abortion and ectopic pregnancy. Both methods use this table, and AVA keeps it as published, so read the causes of these deaths with care. There is nothing to correct in the file.".into(),
             examples: names(&done.bleeding),
             rows: Vec::new(),
         });

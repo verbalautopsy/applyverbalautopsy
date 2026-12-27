@@ -1,20 +1,22 @@
 # The AVA desktop program
 
-AVA ("apply verbal autopsy") turns verbal autopsy interviews into causes of death, with the InterVA5 and InSilicoVA
+AVA ("apply verbal autopsy") turns verbal autopsy (VA) data into causes of death, with the InterVA5 and InSilicoVA
 methods. This folder holds the program's source. To use AVA, download it from [verbalautopsy.org](https://verbalautopsy.org) or from this repository's
 [releases](https://github.com/verbalautopsy/applyverbalautopsy/releases). [`packaging/READ-ME.txt`](packaging/READ-ME.txt)
 says how to install it.
 
 ## What it does
 
-1. Opens a CSV, text or Excel file of interviews and works out which questionnaire it came from: WHO 2016, WHO 2012, or a file already
+1. Opens a CSV, text or Excel file of VA data and works out which questionnaire it came from: WHO 2016, WHO 2012, or a file already
    converted to the methods' own indicators.
 2. Checks the file, says what is wrong with it, and lets you correct it in the program.
-3. Converts and checks the answers, and lists every answer it removes and every interview it leaves out, with the
+3. Converts and checks the answers, and lists every answer it removes and every record it leaves out, with the
    reason.
 4. Runs InterVA5 or InSilicoVA.
 5. Shows and saves the results: the cause-specific mortality fractions (CSMFs) as a plot and a table, for all deaths or by age and sex; each
    death's causes; and your own file with notes and causes added.
+
+AVA is a pre-release, for testing and refinement on the way to version 1.0.0. Until then, please don't rely on AVA alone for results you will publish or act on.
 
 AVA is one program, written in Rust. It needs no R, Java or Python and no internet connection. Your data stay on your computer.
 
@@ -77,5 +79,6 @@ decision is the author's, and the author reviewed everything it produced.
 
 ## Licence
 
-© 2026 Samuel J. Clark. GPL-3.0-or-later; see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). The AVA name and logo are not covered
+© 2026 Samuel J. Clark. GPL-3.0-or-later for AVA's own code. The tables from InterVA5 are under GPL-3, so the program as a whole can be passed on
+under version 3; see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). The AVA name and logo are not covered
 by the GPL.

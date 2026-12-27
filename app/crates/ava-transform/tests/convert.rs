@@ -138,6 +138,32 @@ fn many_answers_in_one_cell_or_one_column_each() {
     }
 }
 
+/// Some programs write the ticks of such columns as 1.0 and 0.0, because of the empty cells between
+/// them. What is neither a tick nor its absence is missing, and reported.
+#[test]
+fn a_choice_with_its_own_column_is_read_like_any_yes_or_no() {
+    let ticks = |yes: &str, no: &str| {
+        let text = format!(
+            "ID,Id10235/face,Id10235/trunk,Id10235/extremities,Id10235/everywhere\n\
+             a,{yes},{yes},{no},{no}\nb,{no},{no},{yes},{no}\nc,,,,\n"
+        );
+        file("who2016", "1.5.1", &text)
+    };
+    let want = ticks("1", "0");
+    for (yes, no) in [("1.0", "0.0"), ("Yes", "No"), ("TRUE", "FALSE"), ("y", "")] {
+        let done = ticks(yes, no);
+        for i in ["i235a", "i235b", "i235c", "i235d"] {
+            assert_eq!(letters(&done, i), letters(&want, i), "{i} {yes}");
+        }
+        assert!(done.unread.is_empty(), "{yes}");
+    }
+    assert_eq!(letters(&want, "i235a"), "yn.");
+    let done = ticks("X", "0");
+    assert_eq!(letters(&done, "i235a"), "...");
+    assert_eq!(done.unread.len(), 3);
+    assert!(done.findings.iter().any(|f| f.rule == "left-out"));
+}
+
 #[test]
 fn who_2012_questions_asked_in_the_negative() {
     // F-237: 3D460 asks whether she did NOT get the vaccine; i393o is having had it.

@@ -295,7 +295,7 @@ fn verdict(ui: &mut Ui, sheet: &Sheet, report: &Report) {
             ui.label(format!(
                 "{}: {}, {}",
                 sheet.name,
-                plural(sheet.rows.len(), "interview", "interviews"),
+                plural(sheet.rows.len(), "record", "records"),
                 plural(sheet.headers.len(), "column", "columns")
             ));
             for why in &v.reasons {
@@ -355,7 +355,7 @@ fn choices(ui: &mut Ui, sheet: &Sheet, report: &Report, user: &mut Corrections) 
         }
         ui.add_space(12.0);
         versions(ui, report, user);
-        let label = ui.label("Interview IDs");
+        let label = ui.label("Record IDs");
         let name = |c: Option<usize>| c.map_or("Row numbers".into(), |c| named(sheet, c));
         let list = ComboBox::from_id_salt("ids")
             .selected_text(name(user.id_column.unwrap_or(report.id_column)))
@@ -369,7 +369,7 @@ fn choices(ui: &mut Ui, sheet: &Sheet, report: &Report, user: &mut Corrections) 
             })
             .response
             .labelled_by(label.id);
-        help(list, "Interview IDs");
+        help(list, "Record IDs");
     });
     ui.add_space(4.0);
 }

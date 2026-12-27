@@ -3,7 +3,8 @@ AVA ("apply verbal autopsy"), the desktop program
 Copyright (c) 2026 Samuel J. Clark (https://samclark.net; ORCID 0000-0002-4929-6231)
 
 Licensed under the GNU General Public License, version 3 or (at your option) any later version
-(SPDX: GPL-3.0-or-later); see LICENSE. Contact for licences: work@samclark.net.
+(SPDX: GPL-3.0-or-later); see LICENSE. The tables that come from InterVA5 are under version 3 only, so the program as
+a whole, with these tables, can be passed on under version 3. Contact for licences: work@samclark.net.
 
 Work of others in AVA
 ---------------------
@@ -17,8 +18,9 @@ copyright in them. Apart from Samuel J. Clark, none of them is involved in AVA.
 - pyCrossVA (Python package, GPL-3.0-or-later): the tables that turn the WHO questionnaires into the methods' questions,
   from which data/conversion was written. Authors: ekarpinskiMITRE, pkmitre, owentrigueros, Peter Choi, Yue Chu, Jason
   Thomas; maintained by the openVA Team.
-- pyOpenVA (Python program, GPL-3): the built-in example of made-up interviews, crates/ava-app/assets/example-who2016.csv.
-  Changed on 22 December 2026: the four name fields were emptied. The openVA Team.
+- pyOpenVA (Python program, GPL-3): the built-in example of made-up VA data, crates/ava-app/assets/example-who2016.csv.
+  Changed on 22 December 2026: the four name fields were emptied. Authors: Jason
+  Thomas, with Sherry Zhao and Eungang (Peter) Choi, for the openVA Team. AVA's functions are modelled on this program.
 - The World Health Organization's verbal autopsy questionnaires: AVA uses the question numbers and answer codes. It does not
   contain the questionnaires. The experts' table of InterVA5 has a short text for each of its questions, and many of
   those texts are worded as WHO's questions are.

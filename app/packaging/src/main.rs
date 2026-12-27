@@ -48,12 +48,23 @@ impl Job {
     }
 
     /// The texts every download carries: how to install, the licence, the notices.
-    pub fn texts(&self) -> [(PathBuf, &'static str); 3] {
+    pub fn texts(&self) -> [(PathBuf, &'static str); 4] {
         [
+            (self.notice(), "NOTICE.txt"),
             (self.root.join("packaging/READ-ME.txt"), "READ-ME.txt"),
             (self.root.join("LICENSE"), "LICENCE.txt"),
             (self.root.join(notices::FILE), "THIRD-PARTY-NOTICES.txt"),
         ]
+    }
+
+    /// Whose work AVA builds on. In the public repository it is in the program's own folder.
+    fn notice(&self) -> PathBuf {
+        let public = self.root.join("NOTICE");
+        if public.exists() {
+            public
+        } else {
+            self.root.join("release/app/NOTICE")
+        }
     }
 
     pub fn put_texts(&self, folder: &Path) -> Outcome<()> {

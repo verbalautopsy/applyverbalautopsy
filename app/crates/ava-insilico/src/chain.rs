@@ -64,6 +64,8 @@ pub struct Chain<'a> {
     tally: Tally,
     /// For each level, the kept iterations that set it halfway between its neighbours.
     pub held: [usize; LEVELS],
+    /// Those of [`Chain::held`] that the prior alone asks for, whatever the answers are.
+    pub expected: [usize; LEVELS],
     /// Draws every level, to measure what that would change (F-164).
     #[cfg(test)]
     pub draw_all: bool,
@@ -98,6 +100,7 @@ impl<'a> Chain<'a> {
             draws: Vec::new(),
             tally: Tally::empty(),
             held: [0; LEVELS],
+            expected: [0; LEVELS],
             #[cfg(test)]
             draw_all: false,
         };
@@ -139,6 +142,7 @@ impl<'a> Chain<'a> {
     pub fn clear(&mut self) {
         self.total.fill(0.0);
         self.held.fill(0);
+        self.expected.fill(0);
         self.draws.clear();
     }
 
@@ -207,14 +211,18 @@ impl<'a> Chain<'a> {
             total: self.total,
             draws: self.draws,
             held: self.held,
+            expected: self.expected,
             draw_all: self.draw_all,
         }
     }
 
     /// Draws each level between its neighbours. Where the data want it far beyond one of them, it is
-    /// set halfway instead. This is the existing software's rule, and a sign that the experts' order
-    /// does not fit the data. AVA keeps it, because on real deaths drawing gives worse shares
-    /// (DR-056), and counts how often it happens.
+    /// set halfway instead. This is the existing software's rule. AVA keeps it, because on real deaths
+    /// drawing gives worse shares (DR-056), and counts how often it happens.
+    ///
+    /// It is a sign that the experts' order does not fit the data only where the prior alone would
+    /// have left room to draw. For "never" it does not from a few hundred deaths up: [`LOWEST`] lies
+    /// above the experts' value, and the prior is stronger the more deaths there are.
     fn levels(&mut self, keep: bool) {
         let m = self.data.strength;
         for l in 0..LEVELS {
@@ -236,7 +244,15 @@ impl<'a> Chain<'a> {
             if halfway {
                 let p = 0.5 * (t.lo + t.hi);
                 (self.logs[l], self.logs[l + LEVELS]) = (libm::log(p), libm::log1p(-p));
-                self.held[l] += usize::from(keep);
+                if keep {
+                    let prior = RestrictedBeta {
+                        a: first,
+                        b: m - first,
+                        ..t
+                    };
+                    self.held[l] += 1;
+                    self.expected[l] += usize::from(prior.holds_less_than(NOTHING));
+                }
                 continue;
             }
             let mut s = self.seed.at(self.iteration, Purpose::Level, l as u64);

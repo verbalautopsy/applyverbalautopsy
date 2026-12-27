@@ -10,10 +10,29 @@ use eframe::egui::ViewportBuilder;
 /// Set by AVA when it restarts itself to draw with OpenGL.
 const GRAPHICS: &str = "AVA_GRAPHICS";
 
+const HELP: &str = "\
+AVA turns verbal autopsy data into causes of death. Start it without options to open its window.
+
+  --example            open the window with the built-in example
+  --self-test [FILE]   check without a window that this copy works, and write the answer to FILE
+  --version            say which version this is
+  --help               say this
+
+https://verbalautopsy.org";
+
 fn main() -> ExitCode {
     let started = Instant::now();
-    if std::env::args().nth(1).as_deref() == Some("--self-test") {
-        return self_test();
+    match std::env::args().nth(1).as_deref() {
+        Some("--self-test") => return self_test(),
+        Some("--version" | "-V") => {
+            println!("AVA {}", env!("CARGO_PKG_VERSION"));
+            return ExitCode::SUCCESS;
+        }
+        Some("--help" | "-h") => {
+            println!("{HELP}");
+            return ExitCode::SUCCESS;
+        }
+        _ => {}
     }
     let gl = std::env::var(GRAPHICS).is_ok_and(|v| v == "gl");
     match run(gl, started) {

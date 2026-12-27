@@ -387,3 +387,30 @@ fn new_answers_and_the_chain_keep_the_prior() {
     }
     compare(&all);
 }
+
+/// Which levels are set halfway, and whether the answers or the prior alone ask for it.
+#[test]
+fn a_level_set_halfway_by_the_prior_alone_is_not_put_down_to_the_answers() {
+    // Every question has the level D for every cause; no death was asked anything, or all said yes.
+    let deep = (0..LEVELS).find(|l| value(*l) == 5e-4).unwrap();
+    let table = vec![vec![deep; 3]; 40];
+    let held = |answer: Option<bool>, strength: f64| {
+        let deaths = vec![(0b111, vec![answer; 40]); 50];
+        let data = data(&table, 3, strength, &deaths);
+        let mut chain = Chain::new(&data, 1);
+        for _ in 0..200 {
+            chain.next(false, true);
+        }
+        (chain.held, chain.expected)
+    };
+    // A weak prior leaves room for every level. A strong one leaves none for "never", because the
+    // experts' value lies below the lowest a level can be.
+    assert_eq!(held(None, 50.0), ([0; LEVELS], [0; LEVELS]));
+    let (all, expected) = held(None, 1e6);
+    assert_eq!(all[0], 200);
+    assert_eq!(all, expected);
+    // The same prior as the first, and answers that a level so low cannot explain.
+    let (all, expected) = held(Some(true), 50.0);
+    assert!(all[deep] > 150, "{all:?}");
+    assert_eq!(expected, [0; LEVELS]);
+}

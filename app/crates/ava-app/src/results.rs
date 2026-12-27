@@ -701,7 +701,7 @@ fn each(ui: &mut Ui, deaths: &mut Deaths) {
             view.refresh(&deaths.sheet);
         }
         ui.weak(format!(
-            "{} of {} interviews",
+            "{} of {} records",
             thousands(view.shown().0),
             thousands(deaths.sheet.rows.len())
         ));

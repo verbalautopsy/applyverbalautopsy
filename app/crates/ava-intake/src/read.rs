@@ -767,7 +767,7 @@ fn assemble(name: &str, mut table: Table, mut notes: Vec<String>) -> Result<Shee
         let shown = again[..again.len().min(8)].join(", ");
         let more = if again.len() > 8 { ", and others" } else { "" };
         notes.push(format!(
-            "Some rows hold column names or the questions' texts, not interviews. AVA left them out: {shown}{more}."
+            "Some rows hold column names or the questions' texts, not records. AVA left them out: {shown}{more}."
         ));
     }
     let wide = headers.len();

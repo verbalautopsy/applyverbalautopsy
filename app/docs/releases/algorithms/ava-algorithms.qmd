@@ -1,8 +1,8 @@
 ---
 title: "How AVA works"
-subtitle: "The algorithms in AVA 0.0.5, from the data file to the causes of death"
+subtitle: "The algorithms in AVA 0.0.6, from the data file to the causes of death"
 author: "Samuel J. Clark"
-date: 2026-12-23
+date: 2026-12-27
 bibliography: references.bib
 link-citations: true
 lang: en-GB
@@ -18,7 +18,7 @@ format:
     css: style.css
 ---
 
-AVA reads verbal autopsy interviews collected with the WHO 2016 questionnaire [@nichols2018] or the WHO 2012
+AVA reads verbal autopsy (VA) data collected with the WHO 2016 questionnaire [@nichols2018] or the WHO 2012
 questionnaire [@leitao2013], and files already converted to the methods' own yes/no indicators. It
 estimates causes of death with two published methods: InterVA5 [@byass2019] and InSilicoVA
 [@mccormick2016]. This page states what it computes, and what the existing software computes in the
@@ -104,7 +104,7 @@ No other expert grade is changed. Some rules of the data check are revised too (
 One question, on heavy bleeding after a delivery or an abortion (`i329o`), is graded as if it were about deliveries only, and AVA keeps
 those grades as published. A "yes" rules out abortion and ectopic pregnancy as the cause in InterVA5, and all but rules them out in InSilicoVA. One of
 InterVA5's own rules sets the answer aside if the woman did not die during labour or delivery (`i312o` "no"), and AVA does the same where an
-abortion is recorded, as it does for three more questions about a delivery with such grades. AVA marks every other death whose interview records an abortion with such bleeding.
+abortion is recorded, as it does for three more questions about a delivery (`i328o`, `i331o` and `i332a`). AVA marks every other death whose VA data record an abortion with such bleeding.
 
 The rest of what a program needs is in tables, each a plain text file:
 
@@ -157,7 +157,7 @@ enough, whatever $S_v$ is.
 | read the file: its encoding, separator, header row, and any repeated or empty columns
 | compute $R_v$, $S_v$ and $V_v$ for every known version; choose the questionnaire, then the version
 | look for problems of structure:
-|     no usable column for sex, age, ID or consent; repeated IDs or rows; interviews with no answers
+|     no usable column for sex, age, ID or consent; repeated IDs or rows; records with no answers
 |     columns that are empty, hold one value throughout, or hold another column's values
 |     answers that are labels or translations instead of codes; more than one version in one file
 | verdict: *identified*, *probably*, or *not identified*, with the evidence for it
@@ -178,7 +178,7 @@ The file itself is never changed. Corrections are kept separately and saved with
 The same report is made after conversion and after the data check: what was done, how many answers it touched, and
 whether anything is seriously wrong. The user can stop at each point. The methods run only after the last one.
 
-No method could use a file from a questionnaire AVA does not analyse, or one with no interviews, no consent, no death
+No method could use a file from a questionnaire AVA does not analyse, or one with no VA data, no consent, no death
 with both a sex and an age, or answers that are not in line with their questions. AVA recognises some questionnaires that
 it does not analyse, such as WHO 2022, and says so.
 
@@ -199,7 +199,7 @@ answered). *And* is false if one part is false, *or* is true if one part is true
 only if every part is; if not, it is unknown if any part is unknown, and blank if none is.
 
 ::: {.algorithm #box-convert}
-**Algorithm 2.** Convert one interview (only if consent was given)
+**Algorithm 2.** Convert the VA data of one death (only if consent was given)
 
 | **read each answer**: a choice however it is written; a number; or unknown, which includes
 |     the numbers the questionnaire keeps for "don't know" and "refused" (99, 88 or 999, by version and question)
@@ -230,7 +230,7 @@ and the other counts.
 $d = \sum_i p_i u_i$ over the parts given, compared once. A year is 365.25 days and a month a twelfth of a year. Bands
 do not overlap: "one week, but less than two" is $7 \le d < 14$ days.
 
-**The age** is the first that the interview has, in this order:
+**The age** is the first that the VA data have, in this order:
 
 - WHO 2016: the days between the dates; the age given for the stated age group (newborn, child or adult); any other
   age given, in the form's own years or months too; and last the age group itself: under 28 days, 28 days to 11 years, or 12 years and over.
@@ -297,7 +297,7 @@ the respondent said:
 
 # Data check {#sec-check}
 
-An interview can hold answers that cannot all be true, or answers to questions that do not apply. The
+VA data can hold answers that cannot all be true, or answers to questions that do not apply. The
 probbase carries rules about this, in columns beside the grades: for each indicator up to eight of the first kind, and
 one of each of the others. There are three kinds:
 
@@ -309,7 +309,7 @@ AVA's check marks questions as *not applicable*, then sets their answers to miss
 groups in the place of $k$.
 
 ::: {.algorithm #box-check}
-**Algorithm 3.** Check one interview
+**Algorithm 3.** Check the VA data of one death
 
 | **if** consent was asked for and not given **then** leave the record out, and list it
 | $Z \leftarrow \varnothing$, the set of questions that do not apply
@@ -341,10 +341,10 @@ A person of 5 to 14 needs both `d-` and `d+`. If the age is unknown, only `all` 
 ## What the existing software does
 
 The rules are InterVA5's, published with the probbase. Both methods apply them with one compact function,
-`DataCheck5` of InterVA5 1.1.4. It works on one interview, and changes the answers as it goes.
+`DataCheck5` of InterVA5 1.1.4. It works on one death at a time, and changes the answers as it goes.
 
 ::: {.algorithm #box-check-existing}
-**Algorithm 3E.** The existing check of one interview (`DataCheck5`)
+**Algorithm 3E.** The existing check of the VA data of one death (`DataCheck5`)
 
 | **repeat twice:**
 |     **for** each indicator $j$, in the order of the probbase, **if** $x_j$ is not missing:
@@ -362,7 +362,7 @@ Three things follow from this:
   table, and the second pass can change what the first made.
 - The *ask only if* rule writes the screening answer. It fills in a missing one. It also replaces one that
   contradicts the follow-up, when $v$ is the answer graded for $j$: in the usual case, a "no" becomes "yes"
-  because a follow-up said "yes". The rule appears to be designed to complete the interview, so that the answers
+  because a follow-up said "yes". The rule appears to be designed to complete the data, so that the answers
   agree.
 - Sex and age enter as indicators that *don't ask* rules refer to. There is no separate step for who the person
   was.
@@ -387,7 +387,7 @@ Most of the difference between AVA's results and the existing software's comes f
 
 ## Known limits of the rules themselves {#sec-rule-limits}
 
-InterVA5's published rule set has 1,317 rules. AVA 0.0.5 takes it over with these changes, which make 1,316:
+InterVA5's published rule set has 1,317 rules. AVA 0.0.6 takes it over with these changes, which make 1,316:
 
 - Six rules are left out. Five remove a question about the delivery, such as "died after
   delivering a baby", if the woman did not die during labour or delivery. The sixth asks about heavy bleeding after a
@@ -416,7 +416,7 @@ are part of the published method, but they can remove answers the questionnaire 
 | 25 | Agree with the questionnaire at some ages, not at all | "Did she ever have a period?" is removed for all girls aged 5 to 14, though the questionnaire asks it from age 12 |
 | 23 | Treat two choices of one question as exclusive when both can be true | A rash on the face *and* on the trunk |
 
-: Rules kept in 0.0.5 that the questionnaire does not fully support {#tbl-rule-limits tbl-colwidths="[8,42,50]"}
+: Rules kept in 0.0.6 that the questionnaire does not fully support {#tbl-rule-limits tbl-colwidths="[8,42,50]"}
 
 # InterVA5 {#sec-interva}
 
@@ -508,9 +508,9 @@ The R function `InterVA5` (1.1.4) takes each death in turn:
 
 The CSMFs (`CSMF5` with InterVA's rule) are @eq-interva-csmf with one difference. A death's causes are kept if
 they reach both half of its first cause and its third largest probability. So a fourth cause that equals the third
-is kept too, beside the three reported. pyOpenVA's own functions differ here in the other direction: a second
-or third cause at exactly half of the first is usually left out of the CSMFs, though the list of each death shows it, and its
-share goes to undetermined.
+is kept too, beside the three reported. pyOpenVA's own functions differ here in the other direction: a third
+cause, and a second cause at exactly half of the first, is usually left out of the CSMFs, though the list of each death shows it, and its
+probability goes to undetermined.
 
 ## Where AVA differs, and why
 
@@ -704,13 +704,15 @@ grade, N, differently: R draws its level and AVA does the same, while in pyOpenV
 N for a cause rules the cause out; in R and AVA it makes the cause very unlikely.
 
 **Levels set to a midpoint.** In the levels' update, when less than $10^{-8}$ of a level's unrestricted distribution lies between
-its neighbours, the existing software sets the level to the midpoint between them, and gives no message. This is a sign
-that the data do not follow the experts' order. With real deaths it happens to several of the low grades in nearly every
+its neighbours, the existing software sets the level to the midpoint between them, and gives no message. For N,
+and sometimes E, this usually happens in files of several hundred deaths, whether or not the answers follow the experts' order: the lower bound, $10^{-4}$, is
+above the grade's prior mean, and the prior is stronger the more deaths there are. It has almost no effect on the results. For a grade whose prior mean is above
+the bound, such as D, it is a sign that the data do not follow the experts' order. With real deaths it happens to several of the low grades in nearly every
 iteration. We compared it with drawing every level, on two collections of deaths whose causes are known from
 elsewhere (hospital diagnoses and physicians' reviews). Single deaths were assigned about equally
 well. With every level drawn, the CSMFs were further from the hospital diagnoses, because the low grades then run together, and about as far from the physicians' causes. So the midpoint serves the method well. What lies behind it is a feature of the model: each grade has one probability, and the
 probabilities are held in the experts' order, which these answers do not follow. AVA
-follows the existing software, and says on the Results page and in the log which levels were set this way.
+follows the existing software, and says which levels were set this way: on the Results page those that the data led to, and in the log all of them, with the reason.
 
 ### Where AVA differs, and why
 
@@ -730,7 +732,7 @@ follows the existing software, and says on the Results page and in the log which
 
 **The first cause in the list.** These last three points act together, and concern above all whichever possible cause
 is listed first; with some seeds a cause further down was held near zero too. For most files that is sepsis. For 4,100 real deaths in a national sample, the existing sampler gave
-sepsis at most 0.03% of the deaths in each of five runs, though its own probabilities for those deaths support 0.7%. AVA held no cause near zero there. We tested the reason on 150 made-up deaths, 9% of them from sepsis. With sepsis first, the existing
+sepsis at most 0.03% of the deaths in each of five runs, though its own probabilities for those deaths support 0.7% of the deaths not from injury. AVA held no cause near zero there. We tested the reason on 150 made-up deaths, 9% of them from sepsis. With sepsis first, the existing
 sampler gave it 0.05%. With diarrhoeal diseases put first and nothing else changed, sepsis had 8.7%, and diarrhoeal diseases went
 from 25% to 3%. The test of convergence looks only at causes above 2%, so it often does not show this.
 
@@ -829,7 +831,7 @@ $$ {#eq-group}
 
 The interval of a cause that is not external runs between the 2.5% and 97.5% quantiles of these. An external cause has the
 same CSMF in every draw, $\frac{1}{|H|} \sum_{i \in H} w_{ic}$ over the group's injury deaths, and so no interval. This is the Bayesian bootstrap [@rubin1981]. It allows for
-both kinds of uncertainty: which cause each death had, and which deaths happened to be interviewed. So a group's
+both kinds of uncertainty: which cause each death had, and which deaths happened to be in the data. So a group's
 interval means the same as the interval for all the deaths, and is wider the fewer deaths the group has.
 
 # How far the results are from the existing software's {#sec-sizes}
@@ -839,8 +841,8 @@ are not the same. How far they move depends on the data. In the first three rows
 
 | Data | Method | Deaths with another most probable cause | Distance between the CSMFs |
 |:---|:---|---:|---:|
-| About 1,000 made-up interviews, tidy answers | InterVA5 | under 1% | 0.002 |
-| The built-in example, 103 made-up interviews, against pyOpenVA | InterVA5 | 4% | 0.04 |
+| Made-up VA data for about 1,000 deaths, tidy answers | InterVA5 | under 1% | 0.002 |
+| The built-in example, made-up VA data for 103 deaths, against pyOpenVA | InterVA5 | 4% | 0.04 |
 | The same example, against pyOpenVA | InSilicoVA | 10 to 12% | 0.09 to 0.11 |
 | 7,700 hospital deaths of adults, same indicators | InterVA5 | 12% | 0.07 |
 | The same | InSilicoVA | 13% | 0.09 |
@@ -858,7 +860,7 @@ are not the same. How far they move depends on the data. In the first three rows
 # How close the results are to known causes {#sec-known}
 
 The two collections of real deaths in @tbl-sizes have causes assigned by others: from hospital records, and by
-physicians who read the interview. @tbl-known compares both programs with them, over the deaths that both give a result. The website's page
+physicians who read the VA interview data. @tbl-known compares both programs with them, over the deaths that both give a result. The website's page
 [AVA compared with the R versions](https://verbalautopsy.org/comparison.html) explains the measures, and describes and credits the data.
 
 | Deaths | Method | Most probable cause right | Mean CCC | CSMF accuracy |
@@ -876,19 +878,27 @@ perfect. CSMF accuracy is about the population: 1 is perfect.
 For single deaths AVA was somewhat closer to the known causes for the adults in hospital, and there was little difference
 in the national sample. For the CSMFs there was little between the two programs. Nearly all of the difference comes from the data check (@sec-sizes).
 
+AVA's advantage for the hospital deaths is almost all in deaths from injury, 15% of them. For the other deaths the two programs were right about equally often. Some causes AVA found less often: suicide in the hospital deaths with InterVA5, and homicide in the national sample. Most of this comes from one rule, about answers on suicide and violence that contradict each other, which we settled after looking at these same deaths. Without it the gain nearly disappears, and R's CSMFs are slightly closer for the hospital deaths. The comparison should be repeated with deaths that played no part in AVA's development.
+
+The hospital data came with their collection's own questionnaire. We matched its questions to WHO 2016's ourselves, and the matching covers 176 of the 353 indicators. Both programs started
+from the same matched answers. InSilicoVA ran with its usual settings on both sides: 4,000 iterations, and more when a run has not settled.
+
 The adults in hospital come from the collection that InterVA5's authors used for part of the probbase [@byass2019]. Both methods use the probbase,
 so the scores for these deaths may be somewhat better than they would be with new data. This affects the existing software and AVA alike.
 
 Some of these numbers can be set beside published ones. CCC can be compared where the lists of causes are alike. CSMF accuracy depends on the causes of death in the collection, so it can be compared only between
   studies that score in the same way. @tbl-known scores each collection once, as it is. Studies of hospital deaths usually take the median over
   many test sets whose CSMFs are drawn at random [@murray2011]. Scored so, over 500 such sets, the adults in hospital give 0.61 with the existing InterVA5 and 0.63 with AVA's, and 0.61 and
-  0.64 with InSilicoVA. A published evaluation of InterVA-4 on adults from the same collection found a median of 0.625, and of 0.238 for CCC, when the interviews included what the family knew from health care, and 0.611 and 0.234 when they did not [@murray2014]. It used another, shorter list of causes than the collection's own, so the comparison is rough.
+  0.64 with InSilicoVA. A published evaluation of InterVA-4 on adults from the same collection found a median of 0.625, and of 0.238 for CCC, when the VA data included what the family knew from health care, and 0.611 and 0.234 when they did not [@murray2014]. It used another, shorter list of causes than the collection's own, so the comparison is rough.
+
+How well InSilicoVA does on this collection has been debated. One evaluation found it less accurate than Tariff 2.0 [@flaxman2018], and InSilicoVA's authors, among them the author of AVA, could not reproduce
+those results [@li2020]. A review of the collection calls it a valuable reference that has to be interpreted with care, because the hospitals' and the families' accounts are
+sometimes inconsistent, and because deaths in large hospitals differ from deaths in the community [@byass2014].
 
 For scale, if every cause were given the same CSMF, the CSMF accuracy would be about 0.72 for the adults in hospital and 0.48 for
   the national sample.
 
-Deaths in another place may give another answer. While AVA was being developed, these same deaths helped to decide some of its details. That may make AVA
-look a little better here than it would with new data, so the comparison should be repeated with deaths that played no part in its development. With either program the most probable cause was the known one for 30 to 50% of the deaths.
+Deaths in another place may give another answer. With either program the most probable cause was the known one for 30 to 50% of the deaths.
 
 # What the results do not tell you {#sec-limits}
 

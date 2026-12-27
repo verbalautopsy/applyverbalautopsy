@@ -1,8 +1,11 @@
-AVA 0.0.5 (apply verbal autopsy)
+AVA 0.0.6 (apply verbal autopsy), a pre-release for testing
 https://verbalautopsy.org
 
-AVA turns verbal autopsy interviews into causes of death, with the InterVA5 and InSilicoVA methods. It needs nothing
+AVA turns verbal autopsy (VA) data into causes of death, with the InterVA5 and InSilicoVA methods. It needs nothing
 else on your computer and no internet connection. Your data stay on your computer.
+
+This is a pre-release, on the way to version 1.0.0. Please try it and tell us what you find. Until 1.0.0, please don't rely
+on AVA alone for results you will publish or act on.
 
 
 INSTALL
@@ -49,8 +52,8 @@ the system's temporary folder (on Linux, in your Downloads folder).
 HELP
 
 The Guide inside AVA describes every page and has worked examples. Questions: help@verbalautopsy.org. Problems:
-issue@verbalautopsy.org; please say which version of AVA you use and what happened.
+issue@verbalautopsy.org; please say which version of AVA you use and what happened, and do not send real VA data.
 
-AVA is made by Samuel J. Clark. It is free software under the GNU General Public License, version 3 or later, with no
-warranty. Its source is at https://github.com/verbalautopsy/applyverbalautopsy, in the folder "app"; the tag
-ava-v0.0.5 is this version. Causes of death from verbal autopsy are estimates for populations, not a diagnosis of a person.
+AVA is made by Samuel J. Clark. It is free software under the GNU General Public License, with no warranty. NOTICE.txt
+names the people whose work it builds on and gives the licences. Its source is at https://github.com/verbalautopsy/applyverbalautopsy, in the folder "app"; the tag
+ava-v0.0.6 is this version. Causes of death from verbal autopsy are estimates for populations, not a diagnosis of a person.

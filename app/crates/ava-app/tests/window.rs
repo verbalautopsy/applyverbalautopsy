@@ -49,14 +49,14 @@ fn the_example_opens_and_a_search_narrows_it() {
     h.get_by_label("WHO 2016, version 1.5 or 1.5.1");
     h.state_mut().page = Page::Data;
     h.run();
-    h.get_by_label("111 of 111 interviews, 529 of 529 columns");
+    h.get_by_label("111 of 111 records, 529 of 529 columns");
     h.get_by_role_and_label(Role::TextInput, "Find a column")
         .click();
     h.run();
     h.get_by_role_and_label(Role::TextInput, "Find a column")
         .type_text("Id10019");
     h.run();
-    h.get_by_label("111 of 111 interviews, 1 of 529 columns");
+    h.get_by_label("111 of 111 records, 1 of 529 columns");
 }
 
 #[test]
@@ -237,7 +237,7 @@ fn the_example_converts_and_saves_but_never_over_the_users_file() {
     wait(&mut h);
     assert_eq!(h.state().page, Page::Answers);
     h.get_by_label("104 deaths ready to analyse, 7 left out");
-    h.get_by_label_contains("3 interviews were left out");
+    h.get_by_label_contains("3 records were left out");
 
     let ctx = h.ctx.clone();
     h.state_mut().save_to(&ctx, What::Checked, &source);
@@ -296,7 +296,7 @@ fn a_messy_file_stops_until_it_is_corrected() {
     h.state_mut().take(read_bytes("messy.csv", &messy()));
     h.run();
     assert!(!h.state().report().unwrap().can_go_on());
-    h.get_by_label("No interview has a sex that AVA can read");
+    h.get_by_label("No record has a sex that AVA can read");
     for label in ["Match columns to questions (", "Use “consented"] {
         h.get_by_label_contains(label).scroll_to_me();
         h.run();

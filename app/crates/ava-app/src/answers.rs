@@ -163,7 +163,7 @@ pub fn show(
     match saved {
         Some(Ok(path)) => ui.label(format!("Saved as {}", path.display())),
         Some(Err(why)) => ui.label(format!("Not saved. {why}")),
-        None => ui.weak("Your file with notes says what is wrong with each interview, and where. You can correct it and open it again."),
+        None => ui.weak("Your file with notes says what is wrong with each record, and where. You can correct it and open it again."),
     };
     wish
 }

@@ -19,7 +19,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let done = convert(&sheet, &report, &user)?;
     let time = start.elapsed();
     println!(
-        "{} | {} of {} interviews | {:.1} ms",
+        "{} | {} of {} records | {:.1} ms",
         report.verdict.candidates[0].title(),
         done.records.len(),
         sheet.rows.len(),

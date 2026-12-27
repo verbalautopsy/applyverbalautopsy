@@ -122,7 +122,7 @@ fn what_is_wrong_is_said_and_marked() {
     assert_eq!(r.status, Status::LeftOut);
     assert_eq!(
         r.note(Status::Note),
-        "Left out: no consent is recorded (Id10013). AVA never uses such an interview."
+        "Left out: no consent is recorded (Id10013). AVA never uses such a record."
     );
     assert_eq!(r.marks[0].column, column(sheet, "Id10013"));
 }
@@ -141,7 +141,7 @@ fn a_contradiction_names_the_answer_and_the_reason() {
     assert_eq!(r.status, Status::Check);
     let note = r.note(Status::Check);
     assert!(
-        note.starts_with("Contradicts the rest of the interview") && note.contains("Id10305 = yes"),
+        note.starts_with("Contradicts the rest of the record") && note.contains("Id10305 = yes"),
         "{note}"
     );
     assert!(note.contains("not asked of men"), "{note}");

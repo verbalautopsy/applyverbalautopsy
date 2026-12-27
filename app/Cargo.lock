@@ -404,7 +404,7 @@ checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
 
 [[package]]
 name = "ava-app"
-version = "0.0.5"
+version = "0.0.6"
 dependencies = [
  "ava-check",
  "ava-core",
@@ -426,7 +426,7 @@ dependencies = [
 
 [[package]]
 name = "ava-check"
-version = "0.0.5"
+version = "0.0.6"
 dependencies = [
  "ava-core",
  "ava-intake",
@@ -438,7 +438,7 @@ dependencies = [
 
 [[package]]
 name = "ava-core"
-version = "0.0.5"
+version = "0.0.6"
 dependencies = [
  "serde",
  "serde_json",
@@ -447,7 +447,7 @@ dependencies = [
 
 [[package]]
 name = "ava-data"
-version = "0.0.5"
+version = "0.0.6"
 dependencies = [
  "ava-core",
  "csv",
@@ -456,7 +456,7 @@ dependencies = [
 
 [[package]]
 name = "ava-insilico"
-version = "0.0.5"
+version = "0.0.6"
 dependencies = [
  "ava-core",
  "ava-data",
@@ -469,7 +469,7 @@ dependencies = [
 
 [[package]]
 name = "ava-intake"
-version = "0.0.5"
+version = "0.0.6"
 dependencies = [
  "calamine",
  "csv",
@@ -482,7 +482,7 @@ dependencies = [
 
 [[package]]
 name = "ava-interva"
-version = "0.0.5"
+version = "0.0.6"
 dependencies = [
  "ava-core",
  "ava-data",
@@ -493,7 +493,7 @@ dependencies = [
 
 [[package]]
 name = "ava-output"
-version = "0.0.5"
+version = "0.0.6"
 dependencies = [
  "ava-check",
  "ava-core",
@@ -510,21 +510,21 @@ dependencies = [
 
 [[package]]
 name = "ava-package"
-version = "0.0.5"
+version = "0.0.6"
 dependencies = [
  "sha2",
 ]
 
 [[package]]
 name = "ava-stats"
-version = "0.0.5"
+version = "0.0.6"
 dependencies = [
  "libm",
 ]
 
 [[package]]
 name = "ava-transform"
-version = "0.0.5"
+version = "0.0.6"
 dependencies = [
  "ava-core",
  "ava-intake",

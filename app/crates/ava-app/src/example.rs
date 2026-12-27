@@ -128,7 +128,7 @@ pub const EXAMPLES: [Example; 4] = [
                     let ask = f.report.findings.iter().filter(|x| x.level == Level::Ask);
                     Some(format!(
                         "The file has {} and {} columns. AVA found that it comes from {title}, from the names of the columns and the answers in them. The page lists {}. Read what it says, then go on. With your own file this is the moment to correct things.",
-                        plural(f.sheet.rows.len(), "interview", "interviews"),
+                        plural(f.sheet.rows.len(), "record", "records"),
                         thousands(f.sheet.headers.len()),
                         plural(ask.count(), "thing to look at", "things to look at"),
                     ))
@@ -142,11 +142,11 @@ pub const EXAMPLES: [Example; 4] = [
                 text: |f| {
                     let a = f.answers?;
                     Some(format!(
-                        "AVA turned the answers into 353 facts about each death and compared them with each other. {} can be analysed. {} left out, for example because no consent was recorded; the page says why. You can save your own file here with a note on every interview that needs a look.",
+                        "AVA turned the answers into 353 facts about each death and compared them with each other. {} can be analysed. {} left out, for example because no consent was recorded; the page says why. You can save your own file here with a note on every record that needs a look.",
                         plural(a.ready(), "death", "deaths"),
                         match a.review.count(Status::LeftOut) {
-                            1 => "1 interview is".to_owned(),
-                            n => format!("{} interviews are", thousands(n)),
+                            1 => "1 record is".to_owned(),
+                            n => format!("{} records are", thousands(n)),
                         },
                     ))
                 },
@@ -182,7 +182,7 @@ pub const EXAMPLES: [Example; 4] = [
                     let given = records.iter().filter_map(|r| r.assignment());
                     let none = given.filter(|a| a.causes().is_empty()).count();
                     Some(format!(
-                        "One row for each interview, with up to three causes and their probabilities. {} The last column says why an interview has no cause. A single death's cause is far less certain than the CSMFs of all the deaths.",
+                        "One row for each record, with up to three causes and their probabilities. {} The last column says why a record has no cause. A single death's cause is far less certain than the CSMFs of all the deaths.",
                         match none {
                             0 => "Here one cause stood out in every death.".to_owned(),
                             1 => "1 death is undetermined: no cause stood out.".to_owned(),
@@ -203,7 +203,7 @@ pub const EXAMPLES: [Example; 4] = [
                     let run = f.interva?;
                     Some(format!(
                         "“Save results…” has the table, the plot, each death's causes and the log. “Save your file with causes…” gives back all {} with their status, notes and causes in front. The log says that they were made by InterVA5 with {}.",
-                        plural(f.sheet.rows.len(), "interview", "interviews"),
+                        plural(f.sheet.rows.len(), "record", "records"),
                         run.causes.settings(),
                     ))
                 },
@@ -317,7 +317,7 @@ pub const EXAMPLES: [Example; 4] = [
                 text: |f| {
                     let stop = f.report.findings.iter().find(|x| x.level == Level::Stop)?;
                     Some(format!(
-                        "This is the built-in example, damaged on purpose. The column with the sex is called “gender”, and holds 1 and 2. One interview is in the file twice. In red AVA says: “{}”. Until that is put right, the button to go on is off.",
+                        "This is the built-in example, damaged on purpose. The column with the sex is called “gender”, and holds 1 and 2. One record is in the file twice. In red AVA says: “{}”. Until that is put right, the button to go on is off.",
                         stop.title,
                     ))
                 },
@@ -363,9 +363,9 @@ pub const EXAMPLES: [Example; 4] = [
                     let a = f.answers?;
                     let twice = a.review.rows.last()?;
                     Some(format!(
-                        "{} can be analysed, and {} should be looked at. The interview that is there twice has this note: “{}” AVA leaves that decision to you.",
+                        "{} can be analysed, and {} should be looked at. The record that is there twice has this note: “{}” AVA leaves that decision to you.",
                         plural(a.ready(), "death", "deaths"),
-                        plural(a.review.count(Status::Check), "interview", "interviews"),
+                        plural(a.review.count(Status::Check), "record", "records"),
                         twice.note(Status::Check),
                     ))
                 },
@@ -378,7 +378,7 @@ pub const EXAMPLES: [Example; 4] = [
                 text: |f| {
                     let a = f.answers?;
                     Some(format!(
-                        "To correct many interviews, save the file with notes from the Check answers page: in Excel, {} orange and {} red, with the cells coloured, and AVA opens the corrected file again. To change a few cells, click one twice here, and save an edited copy.",
+                        "To correct many records, save the file with notes from the Check answers page: in Excel, {} orange and {} red, with the cells coloured, and AVA opens the corrected file again. To change a few cells, click one twice here, and save an edited copy.",
                         match a.review.count(Status::Check) {
                             1 => "1 is".to_owned(),
                             n => format!("{} are", thousands(n)),

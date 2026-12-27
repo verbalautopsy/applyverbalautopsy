@@ -7,7 +7,7 @@ use std::sync::{Arc, Mutex, PoisonError};
 use ava_core::numeric::exact_sum;
 use ava_core::{CsmfEstimate, Outcome, RecordSet, Response, VaResult};
 use ava_data::{CIRCUMSTANCES, PREGNANCY, probbase};
-use ava_insilico::{Convergence, GroupDraws, Intervals};
+use ava_insilico::{Convergence, GroupDraws, Held, Intervals};
 use ava_interva::{Circumstances, Details, Pregnancy};
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]
@@ -179,8 +179,8 @@ pub struct Sampled {
     pub settled: bool,
     /// Whether the shares agree with the deaths' own causes.
     pub agrees: bool,
-    /// The grades set halfway between their neighbours, and in what share of the kept iterations.
-    pub held: Vec<(&'static str, f64)>,
+    /// The grades set halfway between their neighbours.
+    pub held: Vec<Held>,
     intervals: Intervals,
 }
 
@@ -193,10 +193,11 @@ impl Sampled {
 }
 
 impl Sampled {
-    /// The grades that were set, not drawn, in most of the kept iterations: `E, D and C`.
+    /// The grades that the deaths' answers had set, not drawn, in most of the kept iterations:
+    /// `E, D and C`.
     pub fn mostly_held(&self) -> Option<String> {
-        let most = self.held.iter().filter(|h| h.1 > 0.5);
-        let names: Vec<&str> = most.map(|h| h.0).collect();
+        let most = self.held.iter().filter(|h| h.by_data > 0.5);
+        let names: Vec<&str> = most.map(|h| h.grade).collect();
         let (last, first) = names.split_last()?;
         Some(match first.is_empty() {
             true => (*last).to_owned(),

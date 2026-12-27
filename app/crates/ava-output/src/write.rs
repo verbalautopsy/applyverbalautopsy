@@ -20,7 +20,7 @@ pub enum WriteError {
     #[error("The Excel file could not be written: {}.", why(.0))]
     Excel(#[from] XlsxError),
     #[error(
-        "Excel cannot hold a file of {rows} interviews and {columns} columns. Please save it as CSV."
+        "Excel cannot hold a file of {rows} records and {columns} columns. Please save it as CSV."
     )]
     TooLarge { rows: usize, columns: usize },
 }
@@ -293,7 +293,7 @@ fn to_look_at(w: &mut Worksheet, review: &Review, looks: &Looks) -> Result<(), W
         w.write_string_with_format(at, 3, clip(&row.note(Status::Check)), &looks.wrap)?;
     }
     if list.is_empty() {
-        w.write_string(1, 0, "Nothing: every interview can be analysed.")?;
+        w.write_string(1, 0, "Nothing: every record can be analysed.")?;
     } else {
         w.autofilter(0, 0, list.len() as u32, 3)?;
     }
@@ -326,7 +326,7 @@ fn key(
         }
     );
     w.write_string(1, 0, about)?;
-    for (c, name) in (0u16..).zip(["ava_status", "interviews", "meaning"]) {
+    for (c, name) in (0u16..).zip(["ava_status", "records", "meaning"]) {
         w.write_string_with_format(3, c, name, &looks.head)?;
     }
     let mut at = 4;
@@ -411,12 +411,12 @@ fn key(
 
 /// What AVA's columns hold, in their order. The last three are each method's own.
 const MEANINGS: [&str; 9] = {
-    let cause = "The cause the method gives. “undetermined” is a death it gives no cause for, because none is probable enough. “none” is an interview without a result, and ava_note says why.";
+    let cause = "The cause the method gives. “undetermined” is a death it gives no cause for, because none is probable enough. “none” is a record without a result, and ava_note says why.";
     let probability = "The probability of that cause, from 0 to 1, rounded to four decimals. It is empty without a cause.";
     let causes = "The most probable causes, three at most, each with its probability. Those under 0.01 are left out.";
     [
-        "The ID AVA uses for this interview in every file it writes.",
-        "How the interview stands: see the colours above.",
+        "The ID AVA uses for this record in every file it writes.",
+        "How the record stands: see the colours above.",
         "What is wrong, and what AVA did about it, the most urgent first. It is empty when there is nothing to say.",
         cause,
         probability,

@@ -1,5 +1,8 @@
 # Licences of the data
 
+GPL-3 below means version 3 only, as the package InterVA5 states it. AVA's own code is GPL-3.0-or-later. A copy of the whole
+program, with these tables, can therefore be passed on under version 3.
+
 | Files | Source | Licence | Authors |
 |---|---|---|---|
 | `interva5/probbase_v19.csv`, `causetext.csv` | R package InterVA5 1.1.4, `verbal-autopsy-software/InterVA5` @ `d984367` (`probbaseV5_19`, `causetextV5`) | GPL-3 | Zehang Li, Jason Thomas, Peter Byass, Tyler McCormick, Matthew Boyas, Sam Clark. The values are from Peter Byass's InterVA-5 model. Its short texts for the questions (`qdesc`) come with the package; many are worded as WHO's questions are |

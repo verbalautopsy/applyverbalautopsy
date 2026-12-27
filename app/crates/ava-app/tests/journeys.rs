@@ -656,7 +656,7 @@ fn messages_say_what_is_missing_and_offer_what_there_is() {
         )
     };
     let h = open(&without("Id10019"), "no sex.csv");
-    h.get_by_label("No interview has a sex that AVA can read");
+    h.get_by_label("No record has a sex that AVA can read");
     assert!(h.query_by_label_contains("an age").is_none());
 
     let spoilt = |end: &str, value: &str| {

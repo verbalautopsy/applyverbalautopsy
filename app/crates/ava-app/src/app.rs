@@ -618,7 +618,7 @@ impl Ava {
 
     fn open_page(&mut self, ui: &mut Ui) {
         ui.heading("Open your data");
-        ui.label("AVA reads a file of verbal autopsy interviews. The file stays on this computer and is never changed.");
+        ui.label("AVA reads a file of verbal autopsy (VA) data. The file stays on this computer and is never changed.");
         ui.add_space(8.0);
         let busy = self.loading.is_some();
         ui.horizontal(|ui| {
@@ -923,7 +923,7 @@ impl Ava {
             }
             let (rows, columns) = view.shown();
             let counts = format!(
-                "{} of {} interviews, {columns} of {} columns",
+                "{} of {} records, {columns} of {} columns",
                 thousands(rows),
                 thousands(sheet.rows.len()),
                 sheet.headers.len()
@@ -1608,7 +1608,7 @@ impl eframe::App for Ava {
             [path] => self.go(&ui.ctx().clone(), Then::Read(path.clone())),
             several => {
                 self.problem = Some(format!(
-                    "You dropped {} files. AVA reads one at a time. To analyse them together, copy the interviews into one file first.",
+                    "You dropped {} files. AVA reads one at a time. To analyse them together, copy the records into one file first.",
                     several.len()
                 ));
                 self.page = Page::Open;

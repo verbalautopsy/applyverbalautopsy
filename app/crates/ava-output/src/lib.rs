@@ -1,4 +1,4 @@
-//! The files AVA writes for people (AVA 0.0.5, plan section 2c).
+//! The files AVA writes for people (AVA, plan section 2c).
 //!
 //! [`Review`] says of each row of the user's file whether AVA can use it, what is wrong with it,
 //! and in which cells. [`write_xlsx`] and [`write_csv`] write the file as AVA received it, with

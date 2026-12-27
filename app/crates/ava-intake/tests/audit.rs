@@ -30,7 +30,7 @@ fn a_quotation_mark_that_is_never_closed_is_noticed() {
     let report = look(&sheet);
     let f = found(&report, "swallowed").unwrap();
     assert_eq!((f.level, f.rows.as_slice()), (Level::Ask, &[9][..]));
-    assert!(f.title.contains("10 interviews"), "{}", f.title);
+    assert!(f.title.contains("10 records"), "{}", f.title);
 }
 
 #[test]

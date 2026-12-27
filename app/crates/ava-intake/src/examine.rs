@@ -192,8 +192,8 @@ fn is_ours(headers: &[String]) -> bool {
 fn not_known(headers: &[String]) -> Finding {
     let (title, detail) = if is_ours(headers) {
         (
-            "This file holds results that AVA made, not interviews",
-            "Open the file with the interviews themselves.",
+            "This file holds results that AVA made, not VA data",
+            "Open the file with the VA data themselves.",
         )
     } else {
         (
@@ -590,7 +590,7 @@ impl Look<'_> {
             out.push(Finding {
                 rule: "no-rows",
                 level: Level::Stop,
-                title: "The file has column names but no interviews".into(),
+                title: "The file has column names but no records".into(),
                 detail: String::new(),
                 examples: Vec::new(),
                 rows: Vec::new(),
@@ -718,7 +718,7 @@ impl Look<'_> {
                         "The column “{}” has {}. In English M is male. In Spanish and Portuguese M is a woman (mujer, mulher). Under “Say what unknown answers mean”, say what each stands for.",
                         self.sheet.headers[c],
                         match other.as_str() {
-                            "" => "“M” in every interview".to_owned(),
+                            "" => "“M” in every record".to_owned(),
                             other => format!("both “M” and “{}”", short(other)),
                         },
                     ),
@@ -760,7 +760,7 @@ impl Look<'_> {
                     interviews(apart.len(), "has", "have")
                 ),
                 detail: format!(
-                    "In row {} the age is {} days and {} years. AVA uses the days. Compare a few with the original interviews: a point or comma between the thousands, or a date that was changed, may be the reason.",
+                    "In row {} the age is {} days and {} years. AVA uses the days. Compare a few with the original VA interview data: a point or comma between the thousands, or a date that was changed, may be the reason.",
                     self.sheet.number(first),
                     self.sheet.cell(first, days).trim(),
                     self.sheet.cell(first, years).trim(),
@@ -799,10 +799,10 @@ impl Look<'_> {
         if both == 0 {
             let first = |fields: &[usize]| self.names(&fields[..1.min(fields.len())]);
             let (title, examples) = match without.each_ref().map(|list| list.len() == n) {
-                [true, false] => ("No interview has a sex that AVA can read", first(&i.sex)),
-                [false, true] => ("No interview has an age that AVA can read", first(&i.ages)),
+                [true, false] => ("No record has a sex that AVA can read", first(&i.sex)),
+                [false, true] => ("No record has an age that AVA can read", first(&i.ages)),
                 _ => (
-                    "No interview has both a sex and an age",
+                    "No record has both a sex and an age",
                     [first(&i.sex), first(&i.ages)].concat(),
                 ),
             };
@@ -826,7 +826,7 @@ impl Look<'_> {
             if list.is_empty() {
                 out.push(good(
                     "sex-age",
-                    format!("Every interview has the {what} of the person who died"),
+                    format!("Every record has the {what} of the person who died"),
                 ));
             } else {
                 out.push(Finding {
@@ -854,7 +854,7 @@ impl Look<'_> {
                 rule: "consent",
                 level: Level::Note,
                 title: "This kind of file does not record consent".into(),
-                detail: "Please be sure that consent was given for every interview in it.".into(),
+                detail: "Please be sure that consent was given for every record in it.".into(),
                 examples: Vec::new(),
                 rows: Vec::new(),
             });
@@ -870,7 +870,7 @@ impl Look<'_> {
                 rule: "consent",
                 level: Level::Ask,
                 title: "The consent question is not in the file".into(),
-                detail: "AVA uses only interviews with consent, and cannot check it here. Go on only if you know that consent was given for every interview.".into(),
+                detail: "AVA uses only records with consent, and cannot check it here. Go on only if you know that consent was given for every record.".into(),
                 examples: self.names(&[asked]), rows: Vec::new(),
             });
             return 0;
@@ -882,7 +882,7 @@ impl Look<'_> {
         let none: Vec<usize> = (0..given.len()).filter(|&r| !given[r]).collect();
         let unread = self.unread(&[asked]);
         if none.is_empty() {
-            out.push(good("consent", "Every interview has consent".into()));
+            out.push(good("consent", "Every record has consent".into()));
         } else {
             out.push(Finding {
                 rule: "consent",
@@ -897,7 +897,7 @@ impl Look<'_> {
                     "{} no consent recorded",
                     interviews(none.len(), "has", "have")
                 ),
-                detail: "AVA never uses an interview without consent.".to_owned()
+                detail: "AVA never uses a record without consent.".to_owned()
                     + &unread.map_or(String::new(), |value| {
                         format!(" It does not know the answer “{value}”. If that means yes, say so under “Say what unknown answers mean”.")
                     }),
@@ -933,7 +933,7 @@ impl Look<'_> {
         if self.user.id_column == Some(None) {
             out.push(good(
                 "id",
-                "Every interview goes by its row number, as you chose".into(),
+                "Every record goes by its row number, as you chose".into(),
             ));
             return None;
         }
@@ -958,8 +958,8 @@ impl Look<'_> {
             out.push(Finding {
                 rule: "id",
                 level: Level::Note,
-                title: "AVA found no column of interview IDs".into(),
-                detail: "It will use the row numbers. If a column holds the IDs, choose it beside “Interview IDs”."
+                title: "AVA found no column of record IDs".into(),
+                detail: "It will use the row numbers. If a column holds the IDs, choose it beside “Record IDs”."
                     .into(),
                 examples: Vec::new(),
                 rows: Vec::new(),
@@ -980,7 +980,7 @@ impl Look<'_> {
             out.push(Finding {
                 rule: "id",
                 level: Level::Ask,
-                title: format!("AVA takes the interview IDs from “{}”", s.headers[c]),
+                title: format!("AVA takes the record IDs from “{}”", s.headers[c]),
                 detail: "This is a guess: every value in it is different. The IDs appear in every file AVA saves. If they are not IDs, or could tell who somebody is, choose another column or “Row numbers” above.".into(),
                 examples: Vec::new(),
                 rows: Vec::new(),
@@ -988,15 +988,15 @@ impl Look<'_> {
         } else if twice.is_empty() && blank.is_empty() {
             out.push(good(
                 "id",
-                format!("Every interview has its own ID, in “{}”", s.headers[c]),
+                format!("Every record has its own ID, in “{}”", s.headers[c]),
             ));
         }
         if !twice.is_empty() {
             out.push(Finding {
                 rule: "id",
                 level: Level::Ask,
-                title: format!("{} an ID that another interview has", interviews(twice.len(), "repeats", "repeat")),
-                detail: format!("The IDs are in “{}”. The same death may be in the file twice, and would be counted twice. If these are not the interviews' own IDs, choose another column above.", s.headers[c]),
+                title: format!("{} an ID that another record has", interviews(twice.len(), "repeats", "repeat")),
+                detail: format!("The IDs are in “{}”. The same death may be in the file twice, and would be counted twice. If these are not the records' own IDs, choose another column above.", s.headers[c]),
                 examples: self.sheet.rows_named(&twice), rows: twice.to_vec(),
             });
         }
@@ -1027,9 +1027,9 @@ impl Look<'_> {
             level: if alike { Level::Ask } else { Level::Note },
             title: format!("AVA reads only the sheet “{part}” of this workbook"),
             detail: if alike {
-                "Another sheet holds interviews too. They are not in the results. To analyse them together, copy them into one sheet, below one row of column names. To read another sheet, choose it beside “Sheet”."
+                "Another sheet holds VA data too. They are not in the results. To analyse them together, copy them into one sheet, below one row of column names. To read another sheet, choose it beside “Sheet”."
             } else {
-                "The others do not look like interviews."
+                "The others do not look like VA data."
             }
             .into(),
             examples: s.others.iter().take(8).map(named).collect(),
@@ -1195,7 +1195,7 @@ impl Look<'_> {
                     "{} the same dates and the same answers as another",
                     interviews(twice.len(), "has", "have")
                 ),
-                detail: "The IDs or other columns differ, but the same interview may have been sent twice. Each would be counted as a death. If they are the same, delete one of them in a copy of the file and open that.".into(),
+                detail: "The IDs or other columns differ, but the same record may have been sent twice. Each would be counted as a death. If they are the same, delete one of them in a copy of the file and open that.".into(),
                 examples: s.rows_named(&twice),
                 rows: twice,
             });
@@ -1269,10 +1269,10 @@ impl Look<'_> {
                 rule: "constant",
                 level: Level::Ask,
                 title: format!(
-                    "{constant} of {} questions have the same answer in every interview",
+                    "{constant} of {} questions have the same answer in every record",
                     filled.len()
                 ),
-                detail: "Real interviews differ. The file may be a test file, or may have been filled in by a program.".into(),
+                detail: "Real VA data differ from death to death. The file may be a test file, or may have been filled in by a program.".into(),
                 examples: Vec::new(), rows: Vec::new(),
             });
         }
@@ -1455,7 +1455,7 @@ impl Look<'_> {
                 rule: "shifted-rows",
                 level: Level::Ask,
                 title: format!("{} many answers their questions do not allow", interviews(out_of_line.len(), "has", "have")),
-                detail: "In these rows the answers may have moved under the wrong questions. Compare them with the original interviews.".into(),
+                detail: "In these rows the answers may have moved under the wrong questions. Compare them with the original VA interview data.".into(),
                 examples: self.sheet.rows_named(&out_of_line), rows: out_of_line.to_vec(),
             });
         }
@@ -1493,7 +1493,7 @@ impl Look<'_> {
             level: Level::Ask,
             title: format!("{} two sexes or two age groups", interviews(clash.len(), "has", "have")),
             detail: if many {
-                "So many of them suggest that the answers have moved under the wrong questions. Compare a few with the original interviews."
+                "So many of them suggest that the answers have moved under the wrong questions. Compare a few with the original VA interview data."
             } else {
                 "Please correct them if you can."
             }
@@ -1557,7 +1557,7 @@ impl Look<'_> {
                 rule: "order",
                 level: Level::Note,
                 title: "The columns are in another order than the questionnaire's".into(),
-                detail: "That is harmless if each name still stands over its own answers. If the names were moved by hand, check a few interviews: AVA cannot tell one yes-or-no question from another by its answers.".into(),
+                detail: "That is harmless if each name still stands over its own answers. If the names were moved by hand, check a few records: AVA cannot tell one yes-or-no question from another by its answers.".into(),
                 examples: Vec::new(), rows: Vec::new(),
             });
         }
@@ -1679,7 +1679,7 @@ pub fn plural(n: usize, one: &str, many: &str) -> String {
 
 /// "1 interview has", "12 interviews have".
 pub fn interviews(n: usize, one: &str, many: &str) -> String {
-    let (one, many) = (format!("interview {one}"), format!("interviews {many}"));
+    let (one, many) = (format!("record {one}"), format!("records {many}"));
     plural(n, &one, &many)
 }
 

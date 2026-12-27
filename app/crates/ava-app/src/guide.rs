@@ -193,8 +193,8 @@ pub const WRITTEN: [&str; 3] = [
 
 /// How AVA compares with the existing software on deaths with known causes.
 pub const COMPARED: [&str; 2] = [
-    "We compared AVA with the existing software on two collections of deaths whose causes are known from hospitals or from physicians. For single deaths AVA was somewhat closer to the hospitals' causes, and there was little difference for the physicians'. For the CSMFs there was little between the two.",
-    "Deaths in another place may give another answer, and some of AVA's choices were made after looking at these same deaths, so other deaths are needed to confirm this. With either program, many single deaths get another cause than the known one.",
+    "We compared AVA with the existing software on two collections of deaths whose causes are known from hospitals or from physicians. For single deaths AVA was somewhat closer to the hospitals' causes, and there was little difference for the physicians'. For the CSMFs there was little between the two. Almost all of the gain was in deaths from injury, and most of it comes from one rule of the check, about answers on suicide and violence that contradict each other.",
+    "We settled that rule, and some other details, after looking at these same deaths. The comparison should be repeated with deaths that played no part in AVA's development, and deaths in another place may give another answer. With either program, many single deaths get another cause than the known one.",
 ];
 
 /// The work of others that AVA builds on. None of them is involved in AVA.
@@ -217,7 +217,7 @@ const BUILDS_ON: [(&str, &str); 6] = [
     ),
     (
         "pyOpenVA",
-        "The program whose functions AVA 0.0.5 offers, and the source of the built-in example, in which AVA leaves the name fields empty. The openVA Team, which Samuel J. Clark leads. GPL-3.",
+        "The program whose functions AVA 0.0.6 offers, and the source of the built-in example, in which AVA leaves the name fields empty. Jason Thomas, with Sherry Zhao and Eungang (Peter) Choi, for the openVA Team, which Samuel J. Clark leads. GPL-3.",
     ),
     (
         "The WHO verbal autopsy questionnaires",
@@ -256,7 +256,7 @@ const CITE: [(&str, &str, &str); 4] = [
 fn about(ui: &mut Ui) -> Option<Wish> {
     let mut wish = None;
     ui.heading(concat!("AVA ", env!("CARGO_PKG_VERSION")));
-    ui.label("Apply verbal autopsy: from interviews about deaths to causes of death.");
+    ui.label("Apply verbal autopsy: from verbal autopsy (VA) data to causes of death.");
     ui.hyperlink_to("verbalautopsy.org", "https://verbalautopsy.org");
     ui.add_space(8.0);
     ui.label(RichText::new(NAME).family(look::strong()));
@@ -290,7 +290,7 @@ fn about(ui: &mut Ui) -> Option<Wish> {
         "AVA's source code",
         "https://github.com/verbalautopsy/applyverbalautopsy",
     );
-    ui.label("GNU General Public License, version 3 or later. AVA comes with no warranty. Causes of death from verbal autopsy are estimates for populations, and should not be used as a diagnosis of one person.");
+    ui.label("GNU General Public License. AVA's own code is under version 3 or later. The tables from InterVA5 are under version 3, so the program as a whole can be passed on under version 3. AVA comes with no warranty. Causes of death from verbal autopsy are estimates for populations, and should not be used as a diagnosis of one person.");
     ui.horizontal_wrapped(|ui| {
         for (label, document) in [
             ("Open the licence", Document::Licence),
@@ -319,11 +319,11 @@ fn about(ui: &mut Ui) -> Option<Wish> {
 
 pub const FIRST: Page = Page {
     title: "Your first session",
-    about: "AVA takes a file of verbal autopsy interviews and gives the causes of death, in five steps. The pages on the left are in that order.",
+    about: "AVA takes a file of verbal autopsy (VA) data and gives the causes of death, in five steps. The pages on the left are in that order.",
     parts: &[
         (
             "1. Open",
-            "Choose your data file, or the built-in example of 111 made-up interviews.",
+            "Choose your data file, or the built-in example, made-up VA data with 111 records.",
         ),
         (
             "2. Check file",
@@ -331,7 +331,7 @@ pub const FIRST: Page = Page {
         ),
         (
             "3. Check answers",
-            "AVA turns the answers into the questions the methods use, and removes answers that contradict each other. It says which interviews are left out, and why.",
+            "AVA turns the answers into the questions the methods use, and removes answers that contradict each other. It says which records are left out, and why.",
         ),
         ("4. Run", "Choose InterVA5 or InSilicoVA, and run it."),
         (
@@ -359,7 +359,7 @@ pub const RUN: Page = Page {
     parts: &[
         (
             "InterVA5",
-            "Starts from how common each cause is thought to be, and changes that with every “yes” in the interview. For 22 questions, such as “Did the baby ever cry?”, it is the “no” that counts. InterVA5 reports up to three causes for a death, or “undetermined” if none reaches 40%.",
+            "Starts from how common each cause is thought to be, and changes that with every “yes” in the VA data. For 22 questions, such as “Did the baby ever cry?”, it is the “no” that counts. InterVA5 reports up to three causes for a death, or “undetermined” if none reaches 40%.",
         ),
         (
             "HIV and malaria",
@@ -379,11 +379,11 @@ pub const RUN: Page = Page {
         ),
         (
             "The order of the grades",
-            "InSilicoVA learns how often each grade means “yes”, but holds the grades in the experts' order. Real answers often do not follow that order, above all among the low grades. When a grade's probability cannot be drawn between its neighbours, InSilicoVA sets it halfway. AVA does the same, and says so on the Results page and in the log. This seems to serve the model well: when we tested drawing it anyway, on real deaths with known causes, the CSMFs came out less close, because the low grades then run together.",
+            "InSilicoVA learns how often each grade means “yes”, but holds the grades in the experts' order. Real answers often do not follow that order, above all among the low grades. When a grade's probability cannot be drawn between its neighbours, InSilicoVA sets it halfway. AVA does the same, and says so on the Results page and in the log. For the lowest grade, N, this usually happens in files of several hundred deaths, whether or not the answers follow the order, and it has almost no effect on the results. For the other grades it seems to serve the model well: when we tested drawing it anyway, on real deaths with known causes, the CSMFs came out less close, because the low grades then run together.",
         ),
         (
             "Results can differ from R's",
-            "AVA finds the CSMFs in another way than InSilicoVA in R, for the same model. Mostly the two agree. With some data the R program can leave a cause near zero although the deaths' answers seem to support more. This happens most often to the possible cause that comes first in the list, whichever it is, because the R program uses that cause as its fixed reference. For example, in 4,100 real deaths the first cause was sepsis: the R program gave it at most 0.03%, though its own probabilities for those deaths support 0.7%.",
+            "AVA finds the CSMFs in another way than InSilicoVA in R, for the same model. Mostly the two agree. With some data the R program can leave a cause near zero although the deaths' answers seem to support more. This happens most often to the possible cause that comes first in the list, whichever it is, because the R program uses that cause as its fixed reference. For example, in 4,100 real deaths the first cause was sepsis: the R program gave it at most 0.03%, though its own probabilities for those deaths support 0.7% of the deaths not from injury.",
         ),
         (
             "The seed",
@@ -414,7 +414,7 @@ pub const RESULTS: Page = Page {
         ),
         (
             "What the intervals leave out",
-            "They do not cover wrong answers, interviews that were never made, or experts who were wrong. The true uncertainty is larger.",
+            "They do not cover wrong answers, deaths that were never recorded, or experts who were wrong. The true uncertainty is larger.",
         ),
         (
             "By age and sex",
@@ -484,7 +484,7 @@ pub const FILES: Page = Page {
         ),
         (
             "Each death's causes",
-            "One row for each interview: sex, age group, up to three causes, and for InterVA5 the pregnancy status and the circumstances. You choose whether to add the probabilities (with InSilicoVA's 95% intervals, in the columns lower1_95 and upper1_95 for cause1, and so on), and the answers the method read. CSV.",
+            "One row for each record: sex, age group, up to three causes, and for InterVA5 the pregnancy status and the circumstances. You choose whether to add the probabilities (with InSilicoVA's 95% intervals, in the columns lower1_95 and upper1_95 for cause1, and so on), and the answers the method read. CSV.",
         ),
         (
             "Every probability of every death",
@@ -492,7 +492,7 @@ pub const FILES: Page = Page {
         ),
         (
             "The log",
-            "What was run, on what, with which settings; how many deaths, and how long it took; whether it settled; what you corrected in AVA; and every interview that was left out or has every cause ruled out, with the reason. Text.",
+            "What was run, on what, with which settings; how many deaths, and how long it took; whether it settled; what you corrected in AVA; and every record that was left out or has every cause ruled out, with the reason. Text.",
         ),
         (
             "The answers and the list of changes",
@@ -519,7 +519,7 @@ pub const HOW: Page = Page {
         ),
         (
             "2. Convert",
-            "Each interview becomes 353 facts, each yes, no or missing. Durations and ages are cut into the bands the methods use. Missing stays missing.",
+            "Each record becomes 353 facts, each yes, no or missing. Durations and ages are cut into the bands the methods use. Missing stays missing.",
         ),
         (
             "3. Check",
@@ -588,7 +588,7 @@ pub const CONTROLS: &[Control] = &[
     c(
         "Open",
         "Use the built-in example",
-        "Opens 111 made-up interviews from the WHO 2016 questionnaire.",
+        "Opens made-up VA data, 111 records, from the WHO 2016 questionnaire.",
     ),
     c(
         "Open",
@@ -638,8 +638,8 @@ pub const CONTROLS: &[Control] = &[
     ),
     c(
         "Check file",
-        "Interview IDs",
-        "The column that names each interview. The IDs appear in every file AVA saves, so do not choose people's names. Without a column, AVA uses the row numbers.",
+        "Record IDs",
+        "The column that names each record. The IDs appear in every file AVA saves, so do not choose people's names. Without a column, AVA uses the row numbers.",
     ),
     c(
         "Check file",
@@ -703,12 +703,12 @@ pub const CONTROLS: &[Control] = &[
     c(
         "Check answers",
         "Save your file with notes…",
-        "Saves your own file with the status of each interview and what is wrong with it.",
+        "Saves your own file with the status of each record and what is wrong with it.",
     ),
     c(
         "Check answers",
         "For Excel, in colour",
-        "A workbook with red, orange and green interviews, a list of those to look at, and a key.",
+        "A workbook with red, orange and green records, a list of those to look at, and a key.",
     ),
     c(
         "Check answers",
@@ -758,7 +758,7 @@ pub const CONTROLS: &[Control] = &[
     c(
         "Data",
         "Find in rows",
-        "Shows only the interviews with this text in some answer. It finds the cells as you changed them.",
+        "Shows only the records with this text in some answer. It finds the cells as you changed them.",
     ),
     c(
         "Data",
@@ -848,7 +848,7 @@ pub const CONTROLS: &[Control] = &[
     c(
         "Results",
         "Each death",
-        "Every interview with its causes, or why it has none.",
+        "Every record with its causes, or why it has none.",
     ),
     c("Results", "Who died", "The deaths by sex and age group."),
     c(
@@ -887,7 +887,7 @@ pub const CONTROLS: &[Control] = &[
     c(
         "Results",
         "Find a death",
-        "Shows only the interviews with this text, such as an ID or a cause.",
+        "Shows only the records with this text, such as an ID or a cause.",
     ),
     c("Results", "Deaths", "How many deaths are in each cell."),
     c(
@@ -919,7 +919,7 @@ pub const CONTROLS: &[Control] = &[
     c(
         "Results",
         "Each death's causes (CSV)",
-        "One row for each interview, with its causes or why it has none.",
+        "One row for each record, with its causes or why it has none.",
     ),
     c(
         "Results",
@@ -939,12 +939,12 @@ pub const CONTROLS: &[Control] = &[
     c(
         "Results",
         "The log of the run (text)",
-        "Deaths, time, settings, what you corrected and accepted, and every interview without a result.",
+        "Deaths, time, settings, what you corrected and accepted, and every record without a result.",
     ),
     c(
         "Results",
         "Save your file with causes…",
-        "Your own file with the status, notes and causes of each interview in front.",
+        "Your own file with the status, notes and causes of each record in front.",
     ),
     c(
         "Results",
@@ -1042,7 +1042,7 @@ pub const CHECK: Page = Page {
         ),
         (
             "Workbooks with several sheets",
-            "AVA reads one sheet, the one that looks most like interviews, and tells you if another holds interviews too. To analyse them together, copy them into one sheet, below one row of column names.",
+            "AVA reads one sheet, the one that looks most like VA data, and tells you if another holds VA data too. To analyse them together, copy them into one sheet, below one row of column names.",
         ),
         (
             "What this check cannot see",
@@ -1061,11 +1061,11 @@ pub const DATA: Page = Page {
         ),
         (
             "Find in rows",
-            "Type any text. Only the interviews with that text in at least one answer stay. Capital letters do not matter.",
+            "Type any text. Only the records with that text in at least one answer stay. Capital letters do not matter.",
         ),
         (
             "The table",
-            "Each row is one interview and each column one question. The row numbers and the headings stay in place as you scroll. Point at a heading or a cell to see all of it. Click a heading to sort: smallest first, largest first, then as in the file.",
+            "Each row is one record and each column one question. The row numbers and the headings stay in place as you scroll. Point at a heading or a cell to see all of it. Click a heading to sort: smallest first, largest first, then as in the file.",
         ),
         (
             "Changing a cell",
@@ -1084,7 +1084,7 @@ pub const ANSWERS: Page = Page {
         ),
         (
             "Who is left out",
-            "Where the file has the consent question, only interviews with a recorded “yes” are used. If the question is missing, AVA says so and leaves the decision to you. A death also needs a sex, an age and at least one “yes” about the illness. AVA works out one age for each death: from the dates if they are there, else from the age the respondent gave, else from the age group.",
+            "Where the file has the consent question, only records with a recorded “yes” are used. If the question is missing, AVA says so and leaves the decision to you. A death also needs a sex, an age and at least one “yes” about the illness. AVA works out one age for each death: from the dates if they are there, else from the age the respondent gave, else from the age group.",
         ),
         (
             "Numbers that mean “don't know”",
@@ -1104,11 +1104,11 @@ pub const ANSWERS: Page = Page {
         ),
         (
             "Two rules AVA keeps as published",
-            "This version keeps two rules of the published methods that may deserve another look, and tells you when one affects a death. First, a death whose answers about the illness are all “no” or missing gets no cause from either method, though “no” to everything says something too. Second, InterVA5's table lets heavy bleeding after an abortion rule out the abortion as the cause, unless the interview says that she did not die during labour or delivery. InSilicoVA reads the same table. The deaths are listed on this page and in the file with notes.",
+            "This version keeps two rules of the published methods that may deserve another look, and tells you when one affects a death. First, a death whose answers about the illness are all “no” or missing gets no cause from either method, though “no” to everything says something too. Second, InterVA5's table lets heavy bleeding after an abortion rule out the abortion as the cause, unless the VA data say that she did not die during labour or delivery. InSilicoVA reads the same table. The deaths are listed on this page and in the file with notes.",
         ),
         (
             "Your file with notes",
-            "AVA can save your own file with columns added in front: the ID, a status and a note, and after a run each death's causes. Red, “left out”: the interview gets no cause, and the note says why. Orange, “check”: it is analysed, but something looks wrong. Green, “ok”: nothing to correct. The Excel file has these colours, and also colours the cells each note is about. A blue cell is an answer that InterVA5's own rules set aside, with nothing to correct. Its sheet “To look at” lists the red and orange interviews, and a click goes to each. The CSV file has the same columns for any other program, without the colours. Excel holds 32,767 letters in a cell; the sheet “Key” says if a longer text was cut, and the CSV file has it whole.",
+            "AVA can save your own file with columns added in front: the ID, a status and a note, and after a run each death's causes. Red, “left out”: the record gets no cause, and the note says why. Orange, “check”: it is analysed, but something looks wrong. Green, “ok”: nothing to correct. The Excel file has these colours, and also colours the cells each note is about. A blue cell is an answer that InterVA5's own rules set aside, with nothing to correct. Its sheet “To look at” lists the red and orange records, and a click goes to each. The CSV file has the same columns for any other program, without the colours. Excel holds 32,767 letters in a cell; the sheet “Key” says if a longer text was cut, and the CSV file has it whole.",
         ),
         (
             "Correcting and starting again",

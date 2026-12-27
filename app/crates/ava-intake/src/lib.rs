@@ -1,4 +1,4 @@
-//! What is this file, and is it sound? (AVA 0.0.5, plan section 2a.)
+//! What is this file, and is it sound? (AVA, plan section 2a.)
 //!
 //! 1. [`read`] turns the user's file into a [`Sheet`] of text, whatever its encoding, separator
 //!    or kind.

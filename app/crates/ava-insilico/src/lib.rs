@@ -16,7 +16,8 @@ mod run;
 
 pub use prepare::EXTERNAL;
 pub use run::{
-    Convergence, FEWEST, GroupDraws, Intervals, Progress, Run, RunError, Settings, in_model, run,
+    Convergence, FEWEST, GroupDraws, Held, Intervals, Progress, Run, RunError, Settings, in_model,
+    run,
 };
 
 pub const ALGORITHM: &str = "InSilicoVA";

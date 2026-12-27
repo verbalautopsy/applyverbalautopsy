@@ -3,7 +3,7 @@
 
 use ava_check::check;
 use ava_core::{DataChecksum, RecordSet, Response, VaRecord};
-use ava_insilico::{Settings, run};
+use ava_insilico::{Run, Settings, run};
 
 const DEATHS: &str = include_str!("../../../fixtures/inputs/randomva5.csv");
 const INDEPENDENT: &str = include_str!("../../../fixtures/insilicova/independent.csv");
@@ -29,8 +29,14 @@ fn the_sampler_agrees_with_an_independent_one() {
     let done = run(&checked.records, out, |_| 0, 1, settings, data, |_| true).unwrap();
     // Not `converged`: with so few deaths, one cause of about 2.5% is not known to a tenth of itself.
     assert!(done.agrees);
-    // The grade D is set, not drawn, in every iteration, as in R (F-164).
-    assert_eq!(done.held, [("D", 1.0)]);
+    // The grade D is set, not drawn, in every iteration, as in R (F-164), because of the answers.
+    let held = |done: &Run| -> Vec<(&str, f64, f64)> {
+        done.held
+            .iter()
+            .map(|h| (h.grade, h.part, h.by_data))
+            .collect()
+    };
+    assert_eq!(held(&done), [("D", 1.0, 1.0)]);
     assert_eq!(done.in_model, 188);
 
     let csmf = done.result.csmf();

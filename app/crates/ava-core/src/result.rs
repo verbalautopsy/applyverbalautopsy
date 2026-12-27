@@ -647,7 +647,7 @@ mod tests {
     fn json_is_validated_on_reading() {
         let json = worked_result().to_json().unwrap();
         // Changing one probability breaks its row's sum to 1.
-        let bad = json.replacen("0.6", "0.05", 1);
+        let bad = json.replacen("0.6,", "0.05,", 1);
         assert!(VaResult::from_json(&bad).is_err());
         let bad = json.replace("\"schema_version\": 1", "\"schema_version\": 2");
         assert!(matches!(VaResult::from_json(&bad), Err(Error::Json { .. })));

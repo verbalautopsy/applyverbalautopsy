@@ -201,6 +201,35 @@ pub fn said(value: &str, field: &Field, user: &Corrections) -> Said {
     }
 }
 
+/// What a cell says in a column that holds one choice of a question with many answers.
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub enum Tick {
+    Blank,
+    Yes,
+    No,
+    /// Something AVA cannot read as "chosen" or "not chosen".
+    Strange,
+}
+
+/// Reads one cell of a column that holds one choice, `code`. "Yes" and "no" can be written in every
+/// way they can be elsewhere, "1.0" included; some programs write the choice itself.
+pub fn tick(value: &str, code: &str) -> Tick {
+    let value = value.trim();
+    if is_blank(value) || value == "." {
+        return Tick::Blank;
+    }
+    if plain(value) == plain(code) {
+        return Tick::Yes;
+    }
+    match code_of(value, &["yes", "no"]) {
+        Some("yes") => Tick::Yes,
+        Some("no") => Tick::No,
+        // "Don't know" and "refused" say nothing about this choice.
+        Some(_) => Tick::Blank,
+        None => Tick::Strange,
+    }
+}
+
 fn digits(text: &str) -> bool {
     !text.is_empty() && text.bytes().all(|b| b.is_ascii_digit())
 }
@@ -252,6 +281,23 @@ mod tests {
             judged("id10008", "Family member"),
             Answer::Meant("family_member")
         );
+    }
+
+    #[test]
+    fn a_choice_with_its_own_column() {
+        for yes in ["1", "1.0", "Yes", "TRUE", " y ", "face", "Face"] {
+            assert_eq!(tick(yes, "face"), Tick::Yes, "{yes}");
+        }
+        for no in ["0", "0.0", "no", "False"] {
+            assert_eq!(tick(no, "face"), Tick::No, "{no}");
+        }
+        for nothing in ["", "NaN", ".", "dk"] {
+            assert_eq!(tick(nothing, "face"), Tick::Blank, "{nothing}");
+        }
+        for value in ["X", "2", "trunk", "-1"] {
+            assert_eq!(tick(value, "face"), Tick::Strange, "{value}");
+        }
+        assert_eq!(tick("dk", "dk"), Tick::Yes);
     }
 
     #[test]

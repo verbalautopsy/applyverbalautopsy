@@ -4,6 +4,7 @@ use std::io::Write;
 use std::sync::Arc;
 
 use ava_core::{PROGRAM_VERSION, RecordSet, Response};
+use ava_insilico::Held;
 use ava_intake::Sheet;
 
 use crate::causes::{Age, Causes, Csmf, Group, Sex};
@@ -433,7 +434,7 @@ pub fn log(causes: &Causes, source: &Source, review: &Review, took: std::time::D
     );
     say("Settings", causes.settings());
     say("Time", in_words(took));
-    say("Interviews in the file", review.rows.len().to_string());
+    say("Records in the file", review.rows.len().to_string());
     say(
         "Deaths with a result",
         causes.deaths(Group::default()).to_string(),
@@ -462,16 +463,29 @@ pub fn log(causes: &Causes, source: &Source, review: &Review, took: std::time::D
                 .into(),
             );
         }
-        let held = s.held.iter();
-        let held: Vec<String> = held
-            .map(|(g, p)| format!("{g} (in {:.0}% of the iterations kept)", 100.0 * p))
-            .collect();
-        if !held.is_empty() {
+        let named = |part: &dyn Fn(&Held) -> f64| {
+            let some = s.held.iter().filter(|h| part(h) > 0.0);
+            let each = some.map(|h| {
+                let percent = (100.0 * part(h)).round().max(1.0);
+                format!("{} (in {percent}% of the iterations kept)", h.grade)
+            });
+            each.collect::<Vec<_>>().join(", ")
+        };
+        let by_data = named(&|h| h.by_data);
+        if !by_data.is_empty() {
             say(
                 "Grades set halfway between their neighbours, not drawn from the data",
                 format!(
-                    "{}. The data do not fit the experts' order here, and AVA does what InSilicoVA does",
-                    held.join(", ")
+                    "{by_data}. The data do not fit the experts' order here, and AVA does what InSilicoVA does"
+                ),
+            );
+        }
+        let expected = named(&|h| h.part - h.by_data);
+        if !expected.is_empty() {
+            say(
+                "Grades set halfway between their neighbours whatever the data are",
+                format!(
+                    "{expected}. This is usual with several hundred deaths or more, because InSilicoVA's lower limit, 0.0001, leaves almost no room for the lowest grades. It hardly changes the results"
                 ),
             );
         }
@@ -491,7 +505,7 @@ pub fn log(causes: &Causes, source: &Source, review: &Review, took: std::time::D
         list.iter().for_each(|l| say(what, l.clone()));
     }
     out.push(String::new());
-    out.push("Interviews left out, or with every cause ruled out:".to_owned());
+    out.push("Records left out, or with every cause ruled out:".to_owned());
     let start = out.len();
     let by_id = causes.result.records().iter();
     let mut why: std::collections::HashMap<&str, &str> = by_id

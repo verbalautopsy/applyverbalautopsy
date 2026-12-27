@@ -21,10 +21,15 @@ pub fn package(job: &Job) -> Outcome<Vec<PathBuf>> {
     job.put_texts(&folder)?;
 
     let zip = job.file("windows", ".zip");
-    let pack = "Compress-Archive -Force -Path $env:AVA_FROM -DestinationPath $env:AVA_TO";
-    run(cmd("powershell", ["-NoProfile", "-Command", pack])
-        .env("AVA_FROM", &folder)
-        .env("AVA_TO", &zip))?;
+    // Windows' own tar writes the folders in a `.zip` with "/", as the format asks. PowerShell's
+    // Compress-Archive wrote "\\", which unpacks badly on other systems.
+    let system = env::var_os("SystemRoot").ok_or("Windows has no SystemRoot")?;
+    let tar = PathBuf::from(system).join("System32").join("tar.exe");
+    run(cmd(&tar.to_string_lossy(), ["-a", "-c", "-f"])
+        .arg(&zip)
+        .arg("-C")
+        .arg(&job.work)
+        .arg("AVA"))?;
 
     let setup = job.file("windows", "-setup.exe");
     let name = setup.file_stem().unwrap_or_default().to_string_lossy();

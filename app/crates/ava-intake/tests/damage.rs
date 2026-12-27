@@ -375,7 +375,7 @@ fn damages() -> Vec<Damage> {
             Raised(&["strange", "shifted", "sex-age"]),
         ),
         (
-            "interviews repeated",
+            "records repeated",
             |f, _| {
                 let r = f.rows[3].clone();
                 f.rows.push(r);
@@ -384,7 +384,7 @@ fn damages() -> Vec<Damage> {
             Raised(&["id", "repeated-row"]),
         ),
         (
-            "interviews without answers",
+            "records without answers",
             |f, _| {
                 for r in f.rows.iter_mut().take(12) {
                     for v in r.iter_mut().skip(1) {

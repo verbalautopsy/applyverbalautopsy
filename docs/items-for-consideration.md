@@ -1,12 +1,12 @@
-<!-- Made by make.py from items-for-consideration.qmd, 30b078ecf5da: change that, not this. -->
+<!-- Made by make.py from items-for-consideration.qmd, 639b0ea93117: change that, not this. -->
 
 # Items for consideration in the openVA software
 Samuel J. Clark
-2026-12-24
+2026-12-27
 
-The openVA software turns verbal autopsy interviews into causes of death. Many people around the world rely on it, and I’m one of its authors. In 2026 I wrote a new program, [AVA](https://verbalautopsy.org), that builds on it. To do that I went through the packages closely, reading the code and running tests, with the help of an AI assistant (Claude), and noted things that may deserve another look. They are collected here as **items for consideration (IFC)**, so that anyone who uses the software can see whether an item touches their data, and what they can do.
+The openVA software turns verbal autopsy (VA) data into causes of death. Many people around the world rely on it, and I’m one of its authors. In 2026 I wrote a new program, [AVA](https://verbalautopsy.org), that builds on it. To do that I went through the packages closely, reading the code and running tests, with the help of an AI assistant (Claude), and noted things that may deserve another look. They are collected here as **items for consideration (IFC)**, so that anyone who uses the software can see whether an item touches their data, and what they can do.
 
-Your data may not meet most of these items, and several of them concern my own work. If I have misread something, please tell me. I’m offering the items to the packages’ own repositories on GitHub as issues, and [that’s the best place to discuss them](#comments).
+Your data may not meet most of these items, and several of them concern my own work. If I have misread something, please tell me. I’ll offer the items to the packages’ own repositories on GitHub as issues, and [that’s the best place to discuss them](#comments).
 
 <a id="thanks"></a>
 
@@ -61,7 +61,7 @@ It depends on the version of the questionnaire, on the program that converted th
 | [Delivery answers of women who died after delivery](#f028) | InterVA5’s probbase | the form is v1.4.1, v1.5 or v1.5.1 | A death from bleeding after delivery may be left without a cause |
 | [A level set to a midpoint](#f164) | InSilicoVA | always possible | Drawing it would move the CSMFs of the example deaths by a total of 8 to 9 percentage points |
 | [The CSMF sampler’s steps with many deaths](#f183) | InSilicoVA | you have thousands of deaths | At 10,000 deaths the intervals are best read with care |
-| [The first cause in the list can stay near zero](#f258) | InSilicoVA | the first possible cause in the list has a few percent of the deaths | On 4,096 real deaths in a national sample the first cause gets at most 0.03%, where the deaths’ own probabilities support 0.7% |
+| [The first cause in the list can stay near zero](#f258) | InSilicoVA | the first possible cause in the list has a few percent of the deaths | On about 4,100 real deaths in a national sample the first cause gets at most 0.03%, where the deaths’ own probabilities support 0.7% (of the deaths not from injury) |
 | [The seed](#f062) | pyinsilicova, pyOpenVA | you compare runs with different seeds | Every run is the same chain, whatever seed is chosen |
 | [WHO 2012: some questions the other way round](#f237) | pyCrossVA | the form is WHO 2012 | Short fevers are recorded as long, and mothers without the vaccine as vaccinated |
 
@@ -285,7 +285,7 @@ In v17 to v19, nine indicators (`i313o`–`i316o`, `i328o`–`i331o`, `i332a`) a
 **When it matters:** where a recent abortion (`i334o`) and `i329o` are both “yes” and `i312o` isn’t “no”. That is mostly data from v1.5.2 and v1.5.3.\
 **What you can do:** for these deaths, set `i329o` to missing before the run.\
 **Seen by:** ran. **A possible change:** a new grade, or split the question as the 2022 probbase does. This needs expert judgement.\
-**In AVA:** version 0.0.5 keeps InterVA5’s grades. Where an abortion is recorded and she did not die during labour or delivery, it sets the bleeding aside, as InterVA5’s own rule does, and three more answers about a delivery with it. It marks every other death the grades can affect.
+**In AVA:** version 0.0.6 keeps InterVA5’s grades. Where an abortion is recorded and she did not die during labour or delivery, it sets the bleeding aside, as InterVA5’s own rule does, and three more answers about a delivery with it. It marks every other death the grades can affect.
 
 <a id="one-answer-can-rule-out-nearly-every-cause-for-an-infant-ifc-223"></a>
 
@@ -336,12 +336,12 @@ InSilicoVA models all the deaths together and puts an interval on each CSMF, whi
 
 InSilicoVA learns one probability, or level, for each grade, and keeps them in the experts’ order. When the interval between a level’s neighbours holds less than $`10^{-8}`$ of its distribution, the sampler sets the level to the midpoint (`MathUtil.java:27-33`, where a comment calls it the boundary case), without a message. On the 200 example deaths this happens to grade D in every one of 2,000 iterations: it sits at 0.00066, about a third of what the data support. Drawing it moves the CSMFs by a total variation of 0.077 to 0.086; HIV/AIDS goes from 0.131 to 0.095 (among the 188 deaths not from injury).
 
-- **When it matters:** it depends on the data. It didn’t happen in a set of 1,000 simulated deaths, and it did in two collections of real deaths.
+- **When it matters:** for a grade like D it depends on the answers. D wasn’t set in a set of 1,000 simulated deaths, and it was in two collections of real deaths. For the lowest grade, N, it usually happens in files of several hundred deaths, whether or not the answers follow the order, because the lower bound of 0.0001 is above the grade’s prior mean (IFC-163). That has almost no effect on the results.
 - **What to look at:** the levels themselves. In R, `colMeans(fit$conditional.probs)` gives the average of each. If one is almost exactly halfway between its two neighbours, it has probably been set. On the example deaths D is 0.00066, halfway between D+ (0.00101) and D− (0.00031), and no other level is.
 - **Seen by:** ran, then found in the code. The size comes from my own version of the sampler. A copy of the package with that one change gives about the same: HIV/AIDS goes from 0.13 to 0.10.
 - **A possible change:** a message that names the levels. The midpoint seems to serve the model well, and I’d keep it. I tested drawing instead on two collections of real deaths with known causes. Single deaths were assigned about equally well. The CSMFs were less close in one, and there was little difference in the other.
 - **What may lie behind it:** a feature of the model. Real answers don’t always follow the experts’ order of the low grades. Drawn within that order, D and D+ (and C and C+) become equal. The midpoint keeps them apart.
-- **In AVA:** version 0.0.5 keeps the midpoint, and tells the user when it applies.
+- **In AVA:** version 0.0.6 keeps the midpoint, and tells the user when it applies, and whether the answers are the reason.
 
 <a id="f183"></a>
 
@@ -367,7 +367,7 @@ All the CSMF parameters are proposed together with one fixed scale (`InsilicoSam
 
 The sampler needs one cause as a fixed reference, and takes the first cause in the list that is possible (`InsilicoSampler2.java:288-341`). That cause starts with about 0.1% of the deaths, whatever the data. Its CSMF can rise only when all the others fall together, and with steps of a fixed size this is slow. The scaling in [the next item](#f056) then holds it back further, most of all in files where many causes are ruled out. This comes from how the sampler starts and moves. It isn’t part of the published model.
 
-On 4,096 real deaths in a national sample, InSilicoVA gives sepsis (non-obstetric) at most 0.03% of the deaths in each of five runs with different seeds. Its own probabilities for the same deaths support 0.7% (among the deaths not from injury). My own sampler, given the same answers, holds no cause near zero.
+On about 4,100 real deaths in a national sample, InSilicoVA gives sepsis (non-obstetric) at most 0.03% of the deaths in each of five runs with different seeds. Its own probabilities for the same deaths support 0.7% (among the deaths not from injury). My own sampler, given the same answers, holds no cause near zero.
 
 We then tested it on made-up deaths of which 0.5% to 10% were from sepsis, in files of 200 to 5,000. InSilicoVA reported 0.04% to 0.2% on average over the seeds, and under 0.4% in every run, whatever the true CSMF. With HIV/AIDS first in the list, sepsis came back to about 4% in a file with 5%, and HIV/AIDS became low instead. On the 200 example deaths, where no death points to sepsis, the two samplers agree.
 
@@ -458,13 +458,13 @@ An automatic extension starts a new sampler with the same seed, and with the lev
 
 ## 5. Design choices
 
-These are choices, and several are documented in the packages’ help with their reasons. AVA 0.0.5 keeps nearly all of them, because changing them would change the method. They can matter when you read results.
+These are choices, and several are documented in the packages’ help with their reasons. AVA 0.0.6 keeps nearly all of them, because changing them would change the method. They can matter when you read results.
 
 - The prior on the levels is strong, and grows with the data (IFC-157). Its strength is $`\lfloor 1.5 N \rfloor`$ times the median number of probbase cells per grade: 68,808 for the 200 example deaths. The data therefore move the levels little, however many deaths there are, and the results stay close to the experts’ judgement. The paper describes the levels as learned. The help says that the default was set by experience, and `levels.strength` changes it.
 - The prior means are 0.99 times the published table (IFC-167), and the first of the two Beta parameters is the one reported.
 - The floor of 0.0001 is above the prior means of grades N and E (IFC-163), and just above that of D− (0.99 × 0.0001). It’s the documented default of `trunc.min`.
 - Any injury answer decides the cause (IFC-158). A stroke after an earlier fall is counted as an injury death. The help describes this and recommends it, and `external.sep = FALSE` turns it off.
-- A sub-population’s defining answers still count as symptoms (IFC-156). This concerns groups made from answers in the interview, such as age or sex. Groups by place or year aren’t affected.
+- A sub-population’s defining answers still count as symptoms (IFC-156). This concerns groups made from the answers, such as age or sex. Groups by place or year aren’t affected.
 - About a quarter of the consistency rules go beyond the WHO 2016 form (IFC-230). By my reading, about 315 of the 1,317 ask for more than the form does, and 25 more match the form at some ages only.
 - pyOpenVA asks for at least 100 deaths before it runs InSilicoVA (IFC-127), and says why on the screen. AVA warns below 100 and stops below 20.
 - Some expert grades might be worth revisiting (IFC-150 to IFC-155). These are questions for clinicians, more than for programmers:
@@ -478,7 +478,7 @@ These are choices, and several are documented in the packages’ help with their
 
 ## 6. Items from a last check
 
-These came up from 23 to 25 December 2026, while the items above were being checked once more and the packages were read again. I’ve had less time to think about them. Items about training data, PHMRC files, Tariff and nbc4va aren’t here, because AVA 0.0.5 has none of these. They are offered to the packages as issues.
+These came up from 23 to 25 December 2026, while the items above were being checked once more and the packages were read again. I’ve had less time to think about them. Items about training data, PHMRC files, Tariff and nbc4va aren’t here, because AVA 0.0.6 has none of these. They will be offered to the packages as issues.
 
 | Item | What | What you can do |
 |:---|:---|:---|
@@ -515,7 +515,7 @@ All were run, on made-up answers.
 
 ## Comments and other readings
 
-So far this page is one person’s reading. The place to discuss an item is its package’s own repository on GitHub, where I’m offering the items as issues: [InSilicoVA](https://github.com/verbal-autopsy-software/InSilicoVA/issues), [InterVA5](https://github.com/verbal-autopsy-software/InterVA5/issues), [openVA](https://github.com/verbal-autopsy-software/openVA/issues), [pyCrossVA](https://github.com/verbal-autopsy-software/pyCrossVA/issues), [CrossVA](https://github.com/verbal-autopsy-software/CrossVA/issues), [vacheck](https://github.com/verbal-autopsy-software/vacheck/issues), [interva](https://github.com/verbal-autopsy-software/interva/issues), [pyinsilicova](https://github.com/verbal-autopsy-software/pyinsilicova/issues) and [pyOpenVA](https://github.com/verbal-autopsy-software/pyopenva_GUI/issues). Jason Thomas had already put two of them there, IFC-057 and IFC-234.
+So far this page is one person’s reading. The place to discuss an item is its package’s own repository on GitHub, where I’ll offer the items as issues: [InSilicoVA](https://github.com/verbal-autopsy-software/InSilicoVA/issues), [InterVA5](https://github.com/verbal-autopsy-software/InterVA5/issues), [openVA](https://github.com/verbal-autopsy-software/openVA/issues), [pyCrossVA](https://github.com/verbal-autopsy-software/pyCrossVA/issues), [CrossVA](https://github.com/verbal-autopsy-software/CrossVA/issues), [vacheck](https://github.com/verbal-autopsy-software/vacheck/issues), [interva](https://github.com/verbal-autopsy-software/interva/issues), [pyinsilicova](https://github.com/verbal-autopsy-software/pyinsilicova/issues) and [pyOpenVA](https://github.com/verbal-autopsy-software/pyopenva_GUI/issues). Jason Thomas had already put two of them there, IFC-057 and IFC-234.
 
 If you use, wrote or teach this software, please say there:
 
