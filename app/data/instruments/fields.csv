@@ -1,0 +1,2981 @@
+instrument,field,type,codes,versions,used
+who2016,Id10002,one,high low veryl,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10003,one,high low veryl,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10004,one,wet dry DK,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10007,text,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10008,one,parent child other family_member friend health_worker public_official another_relationship Ref spouse,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10009,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10010,text,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10011,time,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10012,date,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10013,one,yes no,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10017,text,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10018,text,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10019,one,female male undetermined,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10020,one,yes no ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10021,date,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10022,one,yes no ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10023,date,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10024,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,ageInDays,computed,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,ageInYears,computed,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,ageInYearsRemain,computed,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,ageInMonths,computed,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,ageInMonthsRemain,computed,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,isNeonatal1,computed,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,isChild1,computed,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,isAdult1,computed,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,age_group,one,neonate child adult,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,age_neonate_days,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,age_neonate_hours,number,,1.4.1,
+who2016,age_neonate_minutes,number,,1.4.1,
+who2016,age_child_unit,one,days months years DK ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,age_child_days,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,age_child_months,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,age_child_years,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,age_adult,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,isNeonatal2,computed,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,isChild2,computed,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,isAdult2,computed,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,isNeonatal,computed,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,isChild,computed,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,isAdult,computed,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10058,one,hospital other_health_facility home on_route_to_hospital_or_facility other DK Ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10051,one,yes no,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10052,one,citizen_at_birth naturalized_citizen foreign_national dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10053,text,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10054,text,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10055,text,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10056,text,,1.4.1,
+who2016,Id10057,text,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10059,one,single married partner divorced widowed too_young_to_be_married DK Ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10060,date,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10061,text,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10062,text,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10063,one,no_formal_education primary_school secondary_school higher_than_secondary_school DK Ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10064,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10065,one,mainly_unemployed mainly_employed home-maker pensioner student other DK Ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10066,text,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10069,one,yes no,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10070,text,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10071,date,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10072,text,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10073,text,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10077,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10079,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10080,one,pedestrian in_car_or_light_vehicle in_bus_or_heavy_vehicle on_a_motorcycle on_a_pedal_cycle other DK Ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10081,one,pedestrian stationary_object car_or_light_vehicle bus_or_heavy_vehicle motorcycle pedal_cycle other DK Ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10082,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10083,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10084,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10085,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10086,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10087,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10088,one,dog snake insect_or_scorpion other DK Ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10089,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10090,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10091,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10092,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10093,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10094,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10095,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10096,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10097,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10098,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10099,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10100,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10104,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10105,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10106,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10107,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10108,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10109,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10110,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10111,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10112,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10113,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10114,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10115,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10116,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10351,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10408,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10120,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10122,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10121,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10123,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10125,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10126,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10127,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10128,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10129,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10130,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10131,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10132,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10133,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10134,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10135,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10136,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10137,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10138,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10139,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10140,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10141,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10142,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10143,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10144,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10147,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10148,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10149,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10150,one,mild moderate severe DK Ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10151,one,continuous on_and_off nightly DK Ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10152,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10153,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10154,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10155,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10156,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10157,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10158,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10159,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10161,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10162,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10163,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10165,one,continuous on_and_off DK Ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10166,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10167,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10168,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10169,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10170,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10171,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10172,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10173,many,stridor grunting wheezing no dk ref yes,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10174,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10175,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10176,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10178,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10179,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10181,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10182,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10183,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10184,number,,1.4.1,yes
+who2016,Id10185,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10186,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10187,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10188,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10189,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10190,number,,1.4.1,yes
+who2016,Id10191,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10192,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10193,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10194,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10195,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10196,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10197,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10197b,number,,1.4.1,yes
+who2016,Id10198,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10199,one,upper_abdomen lower_abdomen upper_lower_abdomen DK Ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10200,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10201,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10202,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10203,one,rapidly slowly DK Ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10204,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10205,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10206,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10207,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10208,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10209,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10210,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10211,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10212,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10213,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10214,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10215,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10216,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10217,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10218,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10219,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10220,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10221,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10222,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10223,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10224,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10225,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10226,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10227,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10228,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10229,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10230,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10231,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10232,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10233,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10234,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10235,many,face trunk extremities everywhere DK Ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10236,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10237,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10238,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10239,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10240,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10241,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10242,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10243,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10244,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10245,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10246,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10247,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10248,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10249,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10250,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10251,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10252,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10253,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10254,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10255,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10256,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10257,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10258,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10259,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10260,many,right_side left_side lower_part_of_body upper_part_of_body one_leg_only one_arm_only whole_body other DK Ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10261,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10262,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10263,one,solids liquids both DK Ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10264,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10265,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10266,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10267,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10268,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10269,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10270,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10271,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10272,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10273,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10274,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10275,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10276,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10277,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10278,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10279,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10281,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10282,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10283,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10284,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10285,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10286,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10287,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10288,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10289,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10290,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10294,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10295,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10296,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10297,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10298,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10299,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10300,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10301,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10302,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10303,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10304,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10305,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10306,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10307,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10308,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10309,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10310,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10312,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10313,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10314,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10315,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10316,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10317,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10318,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10319,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10320,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10321,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10322,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10323,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10324,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10325,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10326,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10327,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10328,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10329,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10330,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10331,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10332,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10333,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10334,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10335,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10336,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10337,one,hospital other_health_facility home on_route_to_hospital_or_facility other DK Ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10338,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10339,one,Doctor Midwife Nurse Relative Self_mother Traditional_birth_attendant Other DK ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10340,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10342,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10343,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10344,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10347,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10352,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10354,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10355,one,first second_or_later DK ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10356,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10357,one,during_delivery after_delivery before_delivery DK Ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10358,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10359,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10360,one,hospital other_health_facility home on_route_to_hospital_or_facility other DK Ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10361,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10362,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10363,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10364,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10365,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10366,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10367,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10368,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10369,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10370,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10371,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10372,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10373,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10376,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10377,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10379,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10380,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10382,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10383,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10384,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10385,one,green_or_brown clear other dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10387,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10388,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10389,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10391,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10392,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10393,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10394,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10395,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10396,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10397,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10398,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10399,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10400,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10401,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10402,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10403,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10404,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10405,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10406,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10411,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10412,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10413,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10414,one,cigarettes pipe chewing_tobacco local_form_of_tobacco other DK Ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10415,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10418,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10419,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10420,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10421,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10422,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10423,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10424,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10425,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10426,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10427,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10428,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10429,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10430,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10431,text,BCG DPT_123 HepB Hib Meningitis Penta_123 Pneumo Polio_123 Rota no dk ref Measles,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10432,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10433,one,traditional_healer homeopath religious_leader government_hospital government_health_center_or_clinic private_hospital community_based_practitionerinsystem trained_birth_attendant private_physician relative_friend pharmacy dk ref govment_health_center_or_clinic community_based_pract_system,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10434,text,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10435,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10436,text,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10437,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10438,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10439,date,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10440,date,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10441,date,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10442,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10443,number,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10444,text,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10445,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10446,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10450,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10451,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10452,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10453,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10454,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10455,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10456,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10457,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10458,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10459,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10462,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10463,one,yes no dk ref,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10464,text,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10465,text,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10466,text,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10467,text,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10468,text,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10469,text,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10470,text,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10471,text,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10472,text,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10473,text,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10476,text,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10477,many,Chronic_kidney_disease Dialysis Fever Heart_attack Heart_problem Jaundice Liver_failure Malaria Pneumonia Renal_kidney_failure Suicide None dk,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10478,many,abdomen cancer dehydration dengue diarrhea fever heart_problem jaundice pneumonia rash None dk,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10479,many,asphyxia incubator lung_problem pneumonia preterm_delivery respiratory_distress None dk,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10481,time,,1.4.1 1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10023_a,date,,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10023_b,date,,1.5 1.5.1 1.5.2 1.5.3,
+who2016,ageInMonthsByYear,computed,,1.5 1.5.1 1.5.2 1.5.3,
+who2016,ageInYears2,computed,,1.5 1.5.1 1.5.2 1.5.3,
+who2016,ageInDaysNeonate,computed,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10060_check,one,yes no,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10069_a,one,yes no,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10071_check,one,yes no,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10120_0,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,id10120_unit,one,days months years DK ref,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10120_1,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10148_a,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10148_units,one,days months DK ref,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10148_b,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10148_c,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10154_units,one,days months DK ref,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10154_a,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10154_b,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10161_0,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,id10161_unit,one,days months years DK ref,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10161_1,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10167_a,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10167_units,one,days months DK ref,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10167_b,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10167_c,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10169_a,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10169_units,one,days months DK ref,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10169_b,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10169_c,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10173_nc,many,stridor grunting wheezing no dk ref,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10173_a,many,wheezing no dk ref yes,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10178_unit,one,minutes hours days DK ref,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10179_1,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10182_units,one,days months DK ref,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10182_a,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10182_b,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10184_a,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10184_units,one,days months DK ref,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10184_b,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10184_c,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10190_units,one,days months DK ref,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10190_a,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10190_b,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,id10196_unit,one,hours days months DK ref,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10197_a,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10201_unit,one,days months DK ref,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10201_a,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10205_unit,one,days months DK ref,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10205_a,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10209_units,one,days months DK ref,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10209_a,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10209_b,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10211_units,one,days months DK ref,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10211_a,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10211_b,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10213_units,one,days months DK ref,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10213_a,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10213_b,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10216_units,one,hours days DK ref,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10216_a,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10216_b,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10232_units,one,days months DK ref,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10232_a,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10232_b,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10248_units,one,days months DK ref,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10248_a,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10248_b,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10250_units,one,days months DK ref,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10250_a,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10250_b,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10262_units,one,days months DK ref,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10262_a,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10262_b,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10266_units,one,days months DK ref,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10266_a,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10266_b,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10274_a,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10274_units,one,days months DK ref,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10274_b,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10274_c,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10315_a,one,yes no dk ref,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10352_units,one,months years DK ref,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10352_a,number,,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10352_b,number,,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10358_units,one,days weeks months DK ref,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10359_a,number,,1.5 1.5.1 1.5.2 1.5.3,yes
+who2016,Id10379_unit,one,hours days DK ref,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10416,number,,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10439_check,one,yes no,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10440_check,one,yes no,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10441_check,one,yes no,1.5 1.5.1 1.5.2 1.5.3,
+who2016,comment,text,,1.5 1.5.1 1.5.2 1.5.3,
+who2016,Id10007a,one,female male undetermined,1.5.2 1.5.3,
+who2016,Id10010a,number,,1.5.2 1.5.3,
+who2016,Id10010b,one,female male undetermined,1.5.2 1.5.3,
+who2016,Id10010c,text,,1.5.2 1.5.3,
+who2016,ageInDays2,computed,,1.5.2 1.5.3,
+who2016,Id10487,one,yes no dk ref,1.5.3,
+who2016,Id10488,one,yes no dk ref,1.5.3,
+who2016,Id10482,one,yes no dk ref,1.5.3,
+who2016,Id10483,one,yes no dk ref,1.5.3,
+who2016,Id10484,one,positive negative unclear dk ref,1.5.3,
+who2016,Id10485,one,yes no dk ref,1.5.3,
+who2016,Id10486,one,yes no dk ref,1.5.3,
+who2012,1A100,text,,RC1,
+who2012,1A110,one,male female,RC1,
+who2012,1A110A,one,yes no dk,RC1,yes
+who2012,1A110B,one,yes no dk,RC1,yes
+who2012,1A200,one,yes no dk,RC1,
+who2012,1A210,date,,RC1,
+who2012,1A220,one,yes no dk,RC1,
+who2012,1A230,date,,RC1,
+who2012,1A240,number,,RC1,
+who2012,1A250,number,,RC1,
+who2012,1A260,number,,RC1,
+who2012,1A260A,one,yes no dk,RC1,yes
+who2012,1A260B,one,yes no dk,RC1,yes
+who2012,1A260C,one,yes no dk,RC1,yes
+who2012,1A260D,one,yes no dk,RC1,yes
+who2012,1A260E,one,yes no dk,RC1,yes
+who2012,1A260F,one,yes no dk,RC1,yes
+who2012,1A260G,one,yes no dk,RC1,yes
+who2012,1A260H,one,yes no dk,RC1,yes
+who2012,1A260I,one,yes no dk,RC1,yes
+who2012,1A260J,one,yes no dk,RC1,yes
+who2012,1A260K,one,yes no dk,RC1,yes
+who2012,1A260L,one,yes no dk,RC1,yes
+who2012,1A260M,one,yes no dk,RC1,yes
+who2012,1A260N,one,yes no dk,RC1,yes
+who2012,1A400,one,yes no dk,RC1,
+who2012,1A500,text,,RC1,
+who2012,1A500A,one,yes no dk,RC1,
+who2012,1A500B,one,yes no dk,RC1,
+who2012,1A500C,one,yes no dk,RC1,
+who2012,1A510,text,,RC1,
+who2012,1A520,text,,RC1,
+who2012,1A530,text,,RC1,
+who2012,1A540,text,,RC1,
+who2012,1A550,text,,RC1,
+who2012,1A560,text,,RC1,
+who2012,1A560A,one,yes no dk,RC1,
+who2012,1A560B,one,yes no dk,RC1,
+who2012,1A560C,one,yes no dk,RC1,
+who2012,1A560D,one,yes no dk,RC1,
+who2012,1A600,text,,RC1,
+who2012,1A600A,one,yes no dk,RC1,
+who2012,1A600B,one,yes no dk,RC1,yes
+who2012,1A600C,one,yes no dk,RC1,
+who2012,1A600D,one,yes no dk,RC1,
+who2012,1A600E,one,yes no dk,RC1,
+who2012,1A610,date,,RC1,
+who2012,1A620,text,,RC1,
+who2012,1A630,text,,RC1,
+who2012,1A640,text,,RC1,
+who2012,1A640A,one,yes no dk,RC1,
+who2012,1A640B,one,yes no dk,RC1,
+who2012,1A640C,one,yes no dk,RC1,
+who2012,1A640D,one,yes no dk,RC1,
+who2012,1A650,one,yes no dk,RC1,
+who2012,1A660,text,,RC1,
+who2012,1A660A,one,yes no dk,RC1,
+who2012,1A660B,one,yes no dk,RC1,
+who2012,1A660C,one,yes no dk,RC1,
+who2012,1A660D,one,yes no dk,RC1,
+who2012,1A660E,one,yes no dk,RC1,
+who2012,1A660F,one,yes no dk,RC1,
+who2012,1A670,text,,RC1,
+who2012,1A700,text,,RC1,
+who2012,1A710,date,,RC1,
+who2012,1A720,text,,RC1,
+who2012,1A730,text,,RC1,
+who2012,2A100,text,,RC1,
+who2012,2A110,text,,RC1,
+who2012,2A110A,one,yes no dk,RC1,
+who2012,2A110B,one,yes no dk,RC1,
+who2012,2A110C,one,yes no dk,RC1,
+who2012,2A110D,one,yes no dk,RC1,
+who2012,2A110E,one,yes no dk,RC1,
+who2012,2A110F,one,yes no dk,RC1,
+who2012,2A110G,one,yes no dk,RC1,
+who2012,2A115,one,yes no dk,RC1,
+who2012,2A120,text,,RC1,
+who2012,2A130,text,,RC1,
+who2012,2A140,date,,RC1,
+who2012,3A100,one,yes no dk,RC1,yes
+who2012,3A110,one,yes no dk,RC1,yes
+who2012,3A120,one,yes no dk,RC1,yes
+who2012,3A130,one,yes no dk,RC1,yes
+who2012,3A140,one,yes no dk,RC1,yes
+who2012,3A150,one,yes no dk,RC1,yes
+who2012,3A160,one,yes no dk,RC1,yes
+who2012,3A170,one,yes no dk,RC1,yes
+who2012,3A180,one,yes no dk,RC1,yes
+who2012,3A190,one,yes no dk,RC1,yes
+who2012,3A200,one,yes no dk,RC1,yes
+who2012,3A210,one,yes no dk,RC1,yes
+who2012,3A220,one,yes no dk,RC1,yes
+who2012,3A230,one,yes no dk,RC1,yes
+who2012,3A240,one,yes no dk,RC1,yes
+who2012,3A250,one,yes no dk,RC1,yes
+who2012,3A260,one,yes no dk,RC1,yes
+who2012,3A270,one,yes no dk,RC1,yes
+who2012,3A280,one,yes no dk,RC1,yes
+who2012,3A290,one,yes no dk,RC1,yes
+who2012,3A300,number,,RC1,
+who2012,3A300A,one,yes no dk,RC1,yes
+who2012,3A300B,one,yes no dk,RC1,yes
+who2012,3A310,one,yes no dk,RC1,yes
+who2012,3B100,one,yes no dk,RC1,yes
+who2012,3B110,number,,RC1,yes
+who2012,3B110A,one,yes no dk,RC1,
+who2012,3B110B,one,yes no dk,RC1,yes
+who2012,3B120,one,yes no dk,RC1,yes
+who2012,3B130,one,yes no dk,RC1,yes
+who2012,3B140,number,,RC1,
+who2012,3B140A,one,yes no dk,RC1,yes
+who2012,3B140B,one,yes no dk,RC1,yes
+who2012,3B150,one,yes no dk,RC1,yes
+who2012,3B160,one,yes no dk,RC1,yes
+who2012,3B170,one,yes no dk,RC1,yes
+who2012,3B180,one,yes no dk,RC1,yes
+who2012,3B190,one,yes no dk,RC1,yes
+who2012,3B200,number,,RC1,
+who2012,3B200A,one,yes no dk,RC1,yes
+who2012,3B200B,one,yes no dk,RC1,yes
+who2012,3B210,one,yes no dk,RC1,yes
+who2012,3B220,number,,RC1,
+who2012,3B220A,one,yes no dk,RC1,yes
+who2012,3B220B,one,yes no dk,RC1,yes
+who2012,3B230,one,yes no dk,RC1,yes
+who2012,3B240,one,yes no dk,RC1,yes
+who2012,3B250,one,yes no dk,RC1,yes
+who2012,3B260,one,yes no dk,RC1,yes
+who2012,3B270,one,yes no dk,RC1,yes
+who2012,3B280,one,yes no dk,RC1,yes
+who2012,3B290,number,,RC1,
+who2012,3B290A,one,yes no dk,RC1,yes
+who2012,3B290B,one,yes no dk,RC1,yes
+who2012,3B290C,one,yes no dk,RC1,yes
+who2012,3B300,one,yes no dk,RC1,yes
+who2012,3B310,one,yes no dk,RC1,yes
+who2012,3B320,one,yes no dk,RC1,yes
+who2012,3B330,one,yes no dk,RC1,yes
+who2012,3B340,one,yes no dk,RC1,yes
+who2012,3B350,number,,RC1,
+who2012,3B350A,one,yes no dk,RC1,yes
+who2012,3B350B,one,yes no dk,RC1,yes
+who2012,3B360,one,yes no dk,RC1,yes
+who2012,3B370,number,,RC1,
+who2012,3B370A,one,yes no dk,RC1,yes
+who2012,3B370B,one,yes no dk,RC1,yes
+who2012,3B380,one,yes no dk,RC1,yes
+who2012,3B390,number,,RC1,
+who2012,3B390A,one,yes no dk,RC1,yes
+who2012,3B390B,one,yes no dk,RC1,yes
+who2012,3B400,one,yes no dk,RC1,yes
+who2012,3B405,one,yes no dk,RC1,yes
+who2012,3B410,number,,RC1,
+who2012,3B410A,one,yes no dk,RC1,yes
+who2012,3B410B,one,yes no dk,RC1,yes
+who2012,3B420,one,yes no dk,RC1,yes
+who2012,3B430,number,,RC1,
+who2012,3B430A,one,yes no dk,RC1,yes
+who2012,3B440,one,yes no dk,RC1,yes
+who2012,3B450,one,yes no dk,RC1,yes
+who2012,3B460,one,yes no dk,RC1,yes
+who2012,3B470,number,,RC1,
+who2012,3B470A,one,yes no dk,RC1,yes
+who2012,3B470B,one,yes no dk,RC1,yes
+who2012,3B480,one,yes no dk,RC1,yes
+who2012,3B490,one,yes no dk,RC1,yes
+who2012,3B500,one,yes no dk,RC1,yes
+who2012,3B510,one,yes no dk,RC1,yes
+who2012,3B520,one,yes no dk,RC1,yes
+who2012,3B530,one,yes no dk,RC1,
+who2012,3B540,one,yes no dk,RC1,yes
+who2012,3B550,one,yes no dk,RC1,yes
+who2012,3B560,one,yes no dk,RC1,yes
+who2012,3B570,number,,RC1,
+who2012,3B570A,one,yes no dk,RC1,yes
+who2012,3B570B,one,yes no dk,RC1,yes
+who2012,3B580,one,yes no dk,RC1,yes
+who2012,3B590,one,yes no dk,RC1,yes
+who2012,3B600,one,yes no dk,RC1,yes
+who2012,3B610,one,yes no dk,RC1,yes
+who2012,3B620,one,yes no dk,RC1,yes
+who2012,3B630,one,yes no dk,RC1,yes
+who2012,3B640,one,yes no dk,RC1,yes
+who2012,3B650,one,yes no dk,RC1,yes
+who2012,3B660,one,yes no dk,RC1,yes
+who2012,3B670,one,yes no dk,RC1,yes
+who2012,3B680,one,yes no dk,RC1,yes
+who2012,3B690,one,yes no dk,RC1,yes
+who2012,3B700,one,yes no dk,RC1,yes
+who2012,3B710,one,yes no dk,RC1,yes
+who2012,3B720,one,yes no dk,RC1,yes
+who2012,3B730,one,yes no dk,RC1,yes
+who2012,3B740,one,yes no dk,RC1,
+who2012,3B750,one,yes no dk,RC1,yes
+who2012,3B760,one,yes no dk,RC1,yes
+who2012,3B770,one,yes no dk,RC1,yes
+who2012,3B780,one,yes no dk,RC1,yes
+who2012,3B790,one,yes no dk,RC1,yes
+who2012,3B800,one,yes no dk,RC1,yes
+who2012,3B810,one,yes no dk,RC1,yes
+who2012,3B820,one,yes no dk,RC1,yes
+who2012,3C100,one,yes no dk,RC1,yes
+who2012,3C110,one,yes no dk,RC1,yes
+who2012,3C120,one,yes no dk,RC1,yes
+who2012,3C130,one,yes no dk,RC1,yes
+who2012,3C200,one,yes no dk,RC1,yes
+who2012,3C210,one,yes no dk,RC1,yes
+who2012,3C220,one,yes no dk,RC1,yes
+who2012,3C230,number,,RC1,
+who2012,3C230A,one,yes no dk,RC1,yes
+who2012,3C230B,one,yes no dk,RC1,yes
+who2012,3C240,one,yes no dk,RC1,yes
+who2012,3C250,one,yes no dk,RC1,yes
+who2012,3C260,one,yes no dk,RC1,yes
+who2012,3C270,one,yes no dk,RC1,yes
+who2012,3C280,one,yes no dk,RC1,yes
+who2012,3C290,one,yes no dk,RC1,yes
+who2012,3C300,one,yes no dk,RC1,yes
+who2012,3C310,one,yes no dk,RC1,yes
+who2012,3C320,one,yes no dk,RC1,yes
+who2012,3C330,one,yes no dk,RC1,yes
+who2012,3C340,one,yes no dk,RC1,yes
+who2012,3C350,one,yes no dk,RC1,yes
+who2012,3C360,one,yes no dk,RC1,yes
+who2012,3C365,one,yes no dk,RC1,yes
+who2012,3C370,one,yes no dk,RC1,yes
+who2012,3C380,one,yes no dk,RC1,yes
+who2012,3C390,one,yes no dk,RC1,yes
+who2012,3C400,one,yes no dk,RC1,yes
+who2012,3C410,one,yes no dk,RC1,yes
+who2012,3C420,one,yes no dk,RC1,yes
+who2012,3C430,one,yes no dk,RC1,yes
+who2012,3C440,one,yes no dk,RC1,yes
+who2012,3C450,one,yes no dk,RC1,yes
+who2012,3C460,one,yes no dk,RC1,yes
+who2012,3C470,one,yes no dk,RC1,yes
+who2012,3C480,one,yes no dk,RC1,yes
+who2012,3D100,one,yes no dk,RC1,yes
+who2012,3D110,one,yes no dk,RC1,yes
+who2012,3D120,one,yes no dk,RC1,yes
+who2012,3D130,one,yes no dk,RC1,yes
+who2012,3D140,one,yes no dk,RC1,yes
+who2012,3D150,one,yes no dk,RC1,yes
+who2012,3D160,one,yes no dk,RC1,yes
+who2012,3D170,one,yes no dk,RC1,yes
+who2012,3D180,one,yes no dk,RC1,yes
+who2012,3D190,one,yes no dk,RC1,yes
+who2012,3D200,one,yes no dk,RC1,yes
+who2012,3D210,number,,RC1,
+who2012,3D210A,one,yes no dk,RC1,yes
+who2012,3D210B,one,yes no dk,RC1,yes
+who2012,3D210C,one,yes no dk,RC1,yes
+who2012,3D220,one,yes no dk,RC1,yes
+who2012,3D230,one,yes no dk,RC1,yes
+who2012,3D240,one,yes no dk,RC1,yes
+who2012,3D250,one,yes no dk,RC1,yes
+who2012,3D260,one,yes no dk,RC1,yes
+who2012,3D270,one,yes no dk,RC1,yes
+who2012,3D280,one,yes no dk,RC1,yes
+who2012,3D290,one,yes no dk,RC1,yes
+who2012,3D300,one,yes no dk,RC1,yes
+who2012,3D310,one,yes no dk,RC1,yes
+who2012,3D320,one,yes no dk,RC1,yes
+who2012,3D330,one,yes no dk,RC1,yes
+who2012,3D340,one,yes no dk,RC1,yes
+who2012,3D350,one,yes no dk,RC1,yes
+who2012,3D360,one,yes no dk,RC1,yes
+who2012,3D370,one,yes no dk,RC1,yes
+who2012,3D380,one,yes no dk,RC1,yes
+who2012,3D390,one,yes no dk,RC1,yes
+who2012,3D400,one,yes no dk,RC1,yes
+who2012,3D410,one,yes no dk,RC1,yes
+who2012,3D420,one,yes no dk,RC1,yes
+who2012,3D430,one,yes no dk,RC1,yes
+who2012,3D440,one,yes no dk,RC1,yes
+who2012,3D450,one,yes no dk,RC1,yes
+who2012,3D460,one,yes no dk,RC1,yes
+who2012,3D500,number,,RC1,
+who2012,3D500A,one,yes no dk,RC1,yes
+who2012,3D500B,one,yes no dk,RC1,yes
+who2012,3D510,one,yes no dk,RC1,yes
+who2012,3D520,one,yes no dk,RC1,yes
+who2012,3D530,one,yes no dk,RC1,yes
+who2012,3D540,one,yes no dk,RC1,yes
+who2012,3D550,one,yes no dk,RC1,yes
+who2012,3D560,one,yes no dk,RC1,yes
+who2012,3D570,one,yes no dk,RC1,yes
+who2012,3D580,one,yes no dk,RC1,yes
+who2012,3D590,one,yes no dk,RC1,yes
+who2012,3E100,one,yes no dk,RC1,yes
+who2012,3E110,one,yes no dk,RC1,yes
+who2012,3E120,one,yes no dk,RC1,
+who2012,3E130,one,yes no dk,RC1,
+who2012,3E140,one,yes no dk,RC1,
+who2012,3E150,one,yes no dk,RC1,
+who2012,3E160,one,yes no dk,RC1,
+who2012,3E170,one,yes no dk,RC1,
+who2012,3E200,one,yes no dk,RC1,
+who2012,3E210,one,yes no dk,RC1,
+who2012,3E220,one,yes no dk,RC1,
+who2012,3E230,one,yes no dk,RC1,
+who2012,3E240,one,yes no dk,RC1,
+who2012,3E250,one,yes no dk,RC1,
+who2012,3E260,one,yes no dk,RC1,
+who2012,3E300,one,yes no dk,RC1,yes
+who2012,3E310,one,yes no dk,RC1,yes
+who2012,3E320,one,yes no dk,RC1,yes
+who2012,3E330,one,yes no dk,RC1,yes
+who2012,3E340,one,yes no dk,RC1,yes
+who2012,3E400,one,yes no dk,RC1,
+who2012,3E410,one,yes no dk,RC1,
+who2012,3E420,one,yes no dk,RC1,
+who2012,3E500,one,yes no dk,RC1,yes
+who2012,3E510,one,yes no dk,RC1,yes
+who2012,3E520,one,yes no dk,RC1,yes
+who2012,3E530,one,yes no dk,RC1,yes
+who2012,3E600,one,yes no dk,RC1,yes
+who2012,3E610,one,yes no dk,RC1,yes
+who2012,3E620,one,yes no dk,RC1,
+who2012,3E630,one,yes no dk,RC1,
+who2012,3E700,one,yes no dk,RC1,yes
+who2012,3F100,one,yes no dk,RC1,yes
+who2012,3F110,one,yes no dk,RC1,yes
+who2012,3G100,one,yes no dk,RC1,yes
+who2012,3G110,one,yes no dk,RC1,yes
+who2012,3G120,one,yes no dk,RC1,yes
+who2012,3G130,one,yes no dk,RC1,yes
+who2012,3G140,one,yes no dk,RC1,yes
+who2012,3G150,one,yes no dk,RC1,yes
+who2012,3G160,one,yes no dk,RC1,yes
+who2012,3G170,one,yes no dk,RC1,yes
+who2012,3G180,one,yes no dk,RC1,yes
+who2012,3G190,one,yes no dk,RC1,yes
+who2012,4A100,one,yes no dk,RC1,yes
+who2012,4A110,one,yes no dk,RC1,yes
+who2012,4A120,one,yes no dk,RC1,yes
+who2012,4A130,one,yes no dk,RC1,yes
+who2012,4A140,one,yes no dk,RC1,yes
+who2012,4A150,one,yes no dk,RC1,yes
+who2012,4A160,one,yes no dk,RC1,yes
+who2012,4A170,one,yes no dk,RC1,yes
+who2012,4A180,one,yes no dk,RC1,yes
+who2012,4A190,one,yes no dk,RC1,yes
+who2012,5A100,text,,RC1,
+interva5,i004a,one,y n .,19,yes
+interva5,i004b,one,y n .,19,yes
+interva5,i019a,one,y n .,19,yes
+interva5,i019b,one,y n .,19,yes
+interva5,i022a,one,y n .,19,yes
+interva5,i022b,one,y n .,19,yes
+interva5,i022c,one,y n .,19,yes
+interva5,i022d,one,y n .,19,yes
+interva5,i022e,one,y n .,19,yes
+interva5,i022f,one,y n .,19,yes
+interva5,i022g,one,y n .,19,yes
+interva5,i022h,one,y n .,19,yes
+interva5,i022i,one,y n .,19,yes
+interva5,i022j,one,y n .,19,yes
+interva5,i022k,one,y n .,19,yes
+interva5,i022l,one,y n .,19,yes
+interva5,i022m,one,y n .,19,yes
+interva5,i022n,one,y n .,19,yes
+interva5,i059o,one,y n .,19,yes
+interva5,i077o,one,y n .,19,yes
+interva5,i079o,one,y n .,19,yes
+interva5,i082o,one,y n .,19,yes
+interva5,i083o,one,y n .,19,yes
+interva5,i084o,one,y n .,19,yes
+interva5,i085o,one,y n .,19,yes
+interva5,i086o,one,y n .,19,yes
+interva5,i087o,one,y n .,19,yes
+interva5,i089o,one,y n .,19,yes
+interva5,i090o,one,y n .,19,yes
+interva5,i091o,one,y n .,19,yes
+interva5,i092o,one,y n .,19,yes
+interva5,i093o,one,y n .,19,yes
+interva5,i094o,one,y n .,19,yes
+interva5,i095o,one,y n .,19,yes
+interva5,i096o,one,y n .,19,yes
+interva5,i098o,one,y n .,19,yes
+interva5,i099o,one,y n .,19,yes
+interva5,i100o,one,y n .,19,yes
+interva5,i104o,one,y n .,19,yes
+interva5,i105o,one,y n .,19,yes
+interva5,i106a,one,y n .,19,yes
+interva5,i107o,one,y n .,19,yes
+interva5,i108a,one,y n .,19,yes
+interva5,i109o,one,y n .,19,yes
+interva5,i110o,one,y n .,19,yes
+interva5,i111o,one,y n .,19,yes
+interva5,i112o,one,y n .,19,yes
+interva5,i113o,one,y n .,19,yes
+interva5,i114o,one,y n .,19,yes
+interva5,i115o,one,y n .,19,yes
+interva5,i116o,one,y n .,19,yes
+interva5,i120a,one,y n .,19,yes
+interva5,i120b,one,y n .,19,yes
+interva5,i123o,one,y n .,19,yes
+interva5,i125o,one,y n .,19,yes
+interva5,i127o,one,y n .,19,yes
+interva5,i128o,one,y n .,19,yes
+interva5,i129o,one,y n .,19,yes
+interva5,i130o,one,y n .,19,yes
+interva5,i131o,one,y n .,19,yes
+interva5,i132o,one,y n .,19,yes
+interva5,i133o,one,y n .,19,yes
+interva5,i134o,one,y n .,19,yes
+interva5,i135o,one,y n .,19,yes
+interva5,i136o,one,y n .,19,yes
+interva5,i137o,one,y n .,19,yes
+interva5,i138o,one,y n .,19,yes
+interva5,i139o,one,y n .,19,yes
+interva5,i140o,one,y n .,19,yes
+interva5,i141o,one,y n .,19,yes
+interva5,i142o,one,y n .,19,yes
+interva5,i143o,one,y n .,19,yes
+interva5,i144o,one,y n .,19,yes
+interva5,i147o,one,y n .,19,yes
+interva5,i148a,one,y n .,19,yes
+interva5,i148b,one,y n .,19,yes
+interva5,i148c,one,y n .,19,yes
+interva5,i149o,one,y n .,19,yes
+interva5,i150a,one,y n .,19,yes
+interva5,i151a,one,y n .,19,yes
+interva5,i152o,one,y n .,19,yes
+interva5,i153o,one,y n .,19,yes
+interva5,i154a,one,y n .,19,yes
+interva5,i154b,one,y n .,19,yes
+interva5,i155o,one,y n .,19,yes
+interva5,i156o,one,y n .,19,yes
+interva5,i157o,one,y n .,19,yes
+interva5,i158o,one,y n .,19,yes
+interva5,i159o,one,y n .,19,yes
+interva5,i161a,one,y n .,19,yes
+interva5,i165a,one,y n .,19,yes
+interva5,i166o,one,y n .,19,yes
+interva5,i167a,one,y n .,19,yes
+interva5,i167b,one,y n .,19,yes
+interva5,i168o,one,y n .,19,yes
+interva5,i169a,one,y n .,19,yes
+interva5,i169b,one,y n .,19,yes
+interva5,i170o,one,y n .,19,yes
+interva5,i171o,one,y n .,19,yes
+interva5,i172o,one,y n .,19,yes
+interva5,i173a,one,y n .,19,yes
+interva5,i174o,one,y n .,19,yes
+interva5,i175o,one,y n .,19,yes
+interva5,i176a,one,y n .,19,yes
+interva5,i178a,one,y n .,19,yes
+interva5,i181o,one,y n .,19,yes
+interva5,i182a,one,y n .,19,yes
+interva5,i182b,one,y n .,19,yes
+interva5,i182c,one,y n .,19,yes
+interva5,i183a,one,y n .,19,yes
+interva5,i184a,one,y n .,19,yes
+interva5,i185o,one,y n .,19,yes
+interva5,i186o,one,y n .,19,yes
+interva5,i187o,one,y n .,19,yes
+interva5,i188o,one,y n .,19,yes
+interva5,i189o,one,y n .,19,yes
+interva5,i190o,one,y n .,19,yes
+interva5,i191o,one,y n .,19,yes
+interva5,i192o,one,y n .,19,yes
+interva5,i193o,one,y n .,19,yes
+interva5,i194o,one,y n .,19,yes
+interva5,i195o,one,y n .,19,yes
+interva5,i197a,one,y n .,19,yes
+interva5,i197b,one,y n .,19,yes
+interva5,i199a,one,y n .,19,yes
+interva5,i199b,one,y n .,19,yes
+interva5,i200o,one,y n .,19,yes
+interva5,i201a,one,y n .,19,yes
+interva5,i201b,one,y n .,19,yes
+interva5,i203a,one,y n .,19,yes
+interva5,i204o,one,y n .,19,yes
+interva5,i205a,one,y n .,19,yes
+interva5,i205b,one,y n .,19,yes
+interva5,i207o,one,y n .,19,yes
+interva5,i208o,one,y n .,19,yes
+interva5,i209a,one,y n .,19,yes
+interva5,i209b,one,y n .,19,yes
+interva5,i210o,one,y n .,19,yes
+interva5,i211a,one,y n .,19,yes
+interva5,i212o,one,y n .,19,yes
+interva5,i213o,one,y n .,19,yes
+interva5,i214o,one,y n .,19,yes
+interva5,i215o,one,y n .,19,yes
+interva5,i216a,one,y n .,19,yes
+interva5,i217o,one,y n .,19,yes
+interva5,i218o,one,y n .,19,yes
+interva5,i219o,one,y n .,19,yes
+interva5,i220o,one,y n .,19,yes
+interva5,i221a,one,y n .,19,yes
+interva5,i221b,one,y n .,19,yes
+interva5,i222o,one,y n .,19,yes
+interva5,i223o,one,y n .,19,yes
+interva5,i224o,one,y n .,19,yes
+interva5,i225o,one,y n .,19,yes
+interva5,i226o,one,y n .,19,yes
+interva5,i227o,one,y n .,19,yes
+interva5,i228o,one,y n .,19,yes
+interva5,i229o,one,y n .,19,yes
+interva5,i230o,one,y n .,19,yes
+interva5,i231o,one,y n .,19,yes
+interva5,i232a,one,y n .,19,yes
+interva5,i233o,one,y n .,19,yes
+interva5,i234a,one,y n .,19,yes
+interva5,i234b,one,y n .,19,yes
+interva5,i235a,one,y n .,19,yes
+interva5,i235b,one,y n .,19,yes
+interva5,i235c,one,y n .,19,yes
+interva5,i235d,one,y n .,19,yes
+interva5,i236o,one,y n .,19,yes
+interva5,i237o,one,y n .,19,yes
+interva5,i238o,one,y n .,19,yes
+interva5,i239o,one,y n .,19,yes
+interva5,i240o,one,y n .,19,yes
+interva5,i241o,one,y n .,19,yes
+interva5,i242o,one,y n .,19,yes
+interva5,i243o,one,y n .,19,yes
+interva5,i244o,one,y n .,19,yes
+interva5,i245o,one,y n .,19,yes
+interva5,i246o,one,y n .,19,yes
+interva5,i247o,one,y n .,19,yes
+interva5,i248a,one,y n .,19,yes
+interva5,i249o,one,y n .,19,yes
+interva5,i250a,one,y n .,19,yes
+interva5,i251o,one,y n .,19,yes
+interva5,i252o,one,y n .,19,yes
+interva5,i253o,one,y n .,19,yes
+interva5,i254o,one,y n .,19,yes
+interva5,i255o,one,y n .,19,yes
+interva5,i256o,one,y n .,19,yes
+interva5,i257o,one,y n .,19,yes
+interva5,i258o,one,y n .,19,yes
+interva5,i259o,one,y n .,19,yes
+interva5,i260a,one,y n .,19,yes
+interva5,i260b,one,y n .,19,yes
+interva5,i260c,one,y n .,19,yes
+interva5,i260d,one,y n .,19,yes
+interva5,i260e,one,y n .,19,yes
+interva5,i260f,one,y n .,19,yes
+interva5,i260g,one,y n .,19,yes
+interva5,i261o,one,y n .,19,yes
+interva5,i262a,one,y n .,19,yes
+interva5,i263a,one,y n .,19,yes
+interva5,i263b,one,y n .,19,yes
+interva5,i264o,one,y n .,19,yes
+interva5,i265o,one,y n .,19,yes
+interva5,i266a,one,y n .,19,yes
+interva5,i267o,one,y n .,19,yes
+interva5,i268o,one,y n .,19,yes
+interva5,i269o,one,y n .,19,yes
+interva5,i270o,one,y n .,19,yes
+interva5,i271o,one,y n .,19,yes
+interva5,i272o,one,y n .,19,yes
+interva5,i273o,one,y n .,19,yes
+interva5,i274a,one,y n .,19,yes
+interva5,i275o,one,y n .,19,yes
+interva5,i276o,one,y n .,19,yes
+interva5,i277o,one,y n .,19,yes
+interva5,i278o,one,y n .,19,yes
+interva5,i279o,one,y n .,19,yes
+interva5,i281o,one,y n .,19,yes
+interva5,i282o,one,y n .,19,yes
+interva5,i283o,one,y n .,19,yes
+interva5,i284o,one,y n .,19,yes
+interva5,i285a,one,y n .,19,yes
+interva5,i286o,one,y n .,19,yes
+interva5,i287o,one,y n .,19,yes
+interva5,i288o,one,y n .,19,yes
+interva5,i289o,one,y n .,19,yes
+interva5,i290o,one,y n .,19,yes
+interva5,i294o,one,y n .,19,yes
+interva5,i295o,one,y n .,19,yes
+interva5,i296o,one,y n .,19,yes
+interva5,i297o,one,y n .,19,yes
+interva5,i298o,one,y n .,19,yes
+interva5,i299o,one,y n .,19,yes
+interva5,i300o,one,y n .,19,yes
+interva5,i301o,one,y n .,19,yes
+interva5,i302o,one,y n .,19,yes
+interva5,i303a,one,y n .,19,yes
+interva5,i304o,one,y n .,19,yes
+interva5,i305o,one,y n .,19,yes
+interva5,i306o,one,y n .,19,yes
+interva5,i309o,one,y n .,19,yes
+interva5,i310o,one,y n .,19,yes
+interva5,i312o,one,y n .,19,yes
+interva5,i313o,one,y n .,19,yes
+interva5,i314o,one,y n .,19,yes
+interva5,i315o,one,y n .,19,yes
+interva5,i316o,one,y n .,19,yes
+interva5,i317o,one,y n .,19,yes
+interva5,i318o,one,y n .,19,yes
+interva5,i319a,one,y n .,19,yes
+interva5,i319b,one,y n .,19,yes
+interva5,i320o,one,y n .,19,yes
+interva5,i321o,one,y n .,19,yes
+interva5,i322o,one,y n .,19,yes
+interva5,i323o,one,y n .,19,yes
+interva5,i324o,one,y n .,19,yes
+interva5,i325o,one,y n .,19,yes
+interva5,i326o,one,y n .,19,yes
+interva5,i327o,one,y n .,19,yes
+interva5,i328o,one,y n .,19,yes
+interva5,i329o,one,y n .,19,yes
+interva5,i330o,one,y n .,19,yes
+interva5,i331o,one,y n .,19,yes
+interva5,i332a,one,y n .,19,yes
+interva5,i333o,one,y n .,19,yes
+interva5,i334o,one,y n .,19,yes
+interva5,i335o,one,y n .,19,yes
+interva5,i336o,one,y n .,19,yes
+interva5,i337a,one,y n .,19,yes
+interva5,i337b,one,y n .,19,yes
+interva5,i337c,one,y n .,19,yes
+interva5,i338o,one,y n .,19,yes
+interva5,i340o,one,y n .,19,yes
+interva5,i342o,one,y n .,19,yes
+interva5,i343o,one,y n .,19,yes
+interva5,i344o,one,y n .,19,yes
+interva5,i347o,one,y n .,19,yes
+interva5,i354o,one,y n .,19,yes
+interva5,i355a,one,y n .,19,yes
+interva5,i356o,one,y n .,19,yes
+interva5,i357o,one,y n .,19,yes
+interva5,i358a,one,y n .,19,yes
+interva5,i360a,one,y n .,19,yes
+interva5,i360b,one,y n .,19,yes
+interva5,i360c,one,y n .,19,yes
+interva5,i361o,one,y n .,19,yes
+interva5,i362o,one,y n .,19,yes
+interva5,i363o,one,y n .,19,yes
+interva5,i364o,one,y n .,19,yes
+interva5,i365o,one,y n .,19,yes
+interva5,i367a,one,y n .,19,yes
+interva5,i367b,one,y n .,19,yes
+interva5,i367c,one,y n .,19,yes
+interva5,i368o,one,y n .,19,yes
+interva5,i369o,one,y n .,19,yes
+interva5,i370o,one,y n .,19,yes
+interva5,i371o,one,y n .,19,yes
+interva5,i372o,one,y n .,19,yes
+interva5,i373o,one,y n .,19,yes
+interva5,i376o,one,y n .,19,yes
+interva5,i377o,one,y n .,19,yes
+interva5,i382a,one,y n .,19,yes
+interva5,i383o,one,y n .,19,yes
+interva5,i384o,one,y n .,19,yes
+interva5,i385a,one,y n .,19,yes
+interva5,i387o,one,y n .,19,yes
+interva5,i388o,one,y n .,19,yes
+interva5,i389o,one,y n .,19,yes
+interva5,i391o,one,y n .,19,yes
+interva5,i393o,one,y n .,19,yes
+interva5,i394a,one,y n .,19,yes
+interva5,i394b,one,y n .,19,yes
+interva5,i395o,one,y n .,19,yes
+interva5,i396o,one,y n .,19,yes
+interva5,i397o,one,y n .,19,yes
+interva5,i398o,one,y n .,19,yes
+interva5,i399o,one,y n .,19,yes
+interva5,i400o,one,y n .,19,yes
+interva5,i401o,one,y n .,19,yes
+interva5,i402o,one,y n .,19,yes
+interva5,i403o,one,y n .,19,yes
+interva5,i404o,one,y n .,19,yes
+interva5,i405o,one,y n .,19,yes
+interva5,i406o,one,y n .,19,yes
+interva5,i408o,one,y n .,19,yes
+interva5,i411o,one,y n .,19,yes
+interva5,i412o,one,y n .,19,yes
+interva5,i413o,one,y n .,19,yes
+interva5,i414a,one,y n .,19,yes
+interva5,i415a,one,y n .,19,yes
+interva5,i418o,one,y n .,19,yes
+interva5,i419o,one,y n .,19,yes
+interva5,i420o,one,y n .,19,yes
+interva5,i421o,one,y n .,19,yes
+interva5,i422o,one,y n .,19,yes
+interva5,i423o,one,y n .,19,yes
+interva5,i424o,one,y n .,19,yes
+interva5,i425o,one,y n .,19,yes
+interva5,i426o,one,y n .,19,yes
+interva5,i427o,one,y n .,19,yes
+interva5,i428o,one,y n .,19,yes
+interva5,i450o,one,y n .,19,yes
+interva5,i451o,one,y n .,19,yes
+interva5,i452o,one,y n .,19,yes
+interva5,i453o,one,y n .,19,yes
+interva5,i454o,one,y n .,19,yes
+interva5,i455o,one,y n .,19,yes
+interva5,i456o,one,y n .,19,yes
+interva5,i457o,one,y n .,19,yes
+interva5,i458o,one,y n .,19,yes
+interva5,i459o,one,y n .,19,yes
+who2022,Id10010,text,,1.0 1.1 2.0,
+who2022,Id10010a,number,,1.0 1.1 2.0,
+who2022,Id10010b,one,female male undetermined,1.0 1.1 2.0,
+who2022,Id10010c,text,,1.0 1.1 2.0,
+who2022,language,one,1 2 3,1.0 1.1 2.0,
+who2022,Id10002,one,high low veryl,1.0 1.1 2.0,
+who2022,Id10003,one,high low veryl,1.0 1.1 2.0,
+who2022,Id10004,one,wet dry DK,1.0 1.1 2.0,yes
+who2022,Id10007,text,,1.0 1.1 2.0,
+who2022,Id10007a,one,female male undetermined,1.0 1.1 2.0,
+who2022,Id10007b,number,,1.0 1.1 2.0,
+who2022,Id10008,one,parent child family_member friend spouse health_worker public_official another_relationship Ref,1.0 1.1 2.0,
+who2022,Id10009,one,yes no dk ref,1.0 1.1 2.0,
+who2022,Id10012,today,,1.0 1.1 2.0,
+who2022,Id10013,one,yes no,1.0 1.1 2.0,
+who2022,Id10011,start,,1.0 1.1 2.0,
+who2022,Id10017,text,,1.0 1.1 2.0,
+who2022,Id10018,text,,1.0 1.1 2.0,
+who2022,Id10019,one,female male undetermined,1.0 1.1 2.0,yes
+who2022,Id10020,one,yes no ref,1.0 1.1 2.0,
+who2022,Id10021,date,,1.0 1.1 2.0,
+who2022,Id10022,one,yes no ref,1.0 1.1 2.0,
+who2022,Id10023_a,date,,1.0 1.1 2.0,
+who2022,Id10023_b,date,,1.0 1.1 2.0,
+who2022,Id10023,computed,,1.0 1.1 2.0,
+who2022,Id10024,date,,1.0 1.1 2.0,
+who2022,ageInDays,computed,,1.0 1.1 2.0,yes
+who2022,ageInDays2,computed,,1.0 1.1 2.0,
+who2022,ageInYears,computed,,1.0 1.1 2.0,yes
+who2022,ageInYearsRemain,computed,,1.0 1.1 2.0,
+who2022,ageInMonths,computed,,1.0 1.1 2.0,
+who2022,ageInMonthsRemain,computed,,1.0 1.1 2.0,
+who2022,isNeonatal1,computed,,1.0 1.1 2.0,
+who2022,isChild1,computed,,1.0 1.1 2.0,
+who2022,isAdult1,computed,,1.0 1.1 2.0,
+who2022,age_group,one,neonate child adult,1.0 1.1 2.0,
+who2022,age_neonate_days,number,,1.0 1.1 2.0,
+who2022,age_neonate_hours,number,,1.0 1.1 2.0,
+who2022,age_child_unit,one,days months years,1.0 1.1 2.0,
+who2022,age_child_days,number,,1.0 1.1 2.0,yes
+who2022,age_child_months,number,,1.0 1.1 2.0,yes
+who2022,age_child_years,number,,1.0 1.1 2.0,yes
+who2022,age_adult,number,,1.0 1.1 2.0,yes
+who2022,ageInMonthsByYear,computed,,1.0 1.1 2.0,
+who2022,ageInYears2,computed,,1.0 1.1 2.0,
+who2022,isNeonatal2,computed,,1.0 1.1 2.0,
+who2022,isChild2,computed,,1.0 1.1 2.0,
+who2022,isAdult2,computed,,1.0 1.1 2.0,
+who2022,isNeonatal,computed,,1.0 1.1 2.0,
+who2022,isChild,computed,,1.0 1.1 2.0,
+who2022,isAdult,computed,,1.0 1.1 2.0,
+who2022,ageInDaysNeonate,computed,,1.0 1.1 2.0,yes
+who2022,Id10058,one,hospital other_health_facility home on_route_to_hospital_or_facility other DK Ref,1.0 1.1 2.0,yes
+who2022,Id10487,one,yes no dk ref,1.0 1.1 2.0,
+who2022,Id10051,one,yes no,1.0 1.1 2.0,
+who2022,Id10052,one,citizen_at_birth naturalized_citizen foreign_national dk ref,1.0 1.1 2.0,
+who2022,Id10053,text,,1.0 1.1 2.0,
+who2022,Id10054,text,,1.0 1.1 2.0,
+who2022,Id10055,text,,1.0 1.1 2.0,
+who2022,Id10057,text,,1.0 1.1 2.0,
+who2022,Id10059,one,single married partner divorced widowed too_young_to_be_married DK Ref,1.0 1.1 2.0,yes
+who2022,Id10063,one,no_formal_education primary_school secondary_school higher_than_secondary_school DK Ref,1.0 1.1 2.0,
+who2022,Id10064,one,yes no dk ref,1.0 1.1 2.0,
+who2022,Id10065,one,mainly_unemployed mainly_employed home-maker pensioner student other DK Ref,1.0 1.1 2.0,
+who2022,Id10066,text,,1.0 1.1 2.0,
+who2022,Id10061,text,,1.0 1.1 2.0,
+who2022,Id10062,text,,1.0 1.1 2.0,
+who2022,Id10476,text,,1.0 1.1 2.0,
+who2022,Id10477,many,Chronic_kidney_disease Dialysis Fever Heart_attack Heart_problem Jaundice Liver_failure Malaria Pneumonia Renal_kidney_failure Suicide None dk,1.0 1.1 2.0,
+who2022,Id10478,many,abdomen cancer dehydration dengue diarrhea fever heart_problem jaundice pneumonia rash None dk,1.0 1.1 2.0,
+who2022,Id10479,many,asphyxia incubator lung_problem pneumonia preterm_delivery respiratory_distress None dk,1.0 1.1 2.0,
+who2022,Id10104,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10105,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10106,number,,1.0 1.1 2.0,yes
+who2022,Id10107,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10377,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10376,one,before after dk ref,1.0 1.1 2.0,yes
+who2022,Id10109,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10110,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10111,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10112,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10113,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10114,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10115,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10116,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10125,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10126,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10127,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10128,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10129,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10482,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10483,one,yes no dk ref,1.0 1.1 2.0,
+who2022,Id10484,one,positive negative unclear dk ref,1.0 1.1 2.0,yes
+who2022,Id10130,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10131,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10132,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10133,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10134,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10135,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10136,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10137,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10138,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10139,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10140,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10141,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10142,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10143,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10144,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10077,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10077_a,one,less more dk ref,1.0 1.1 2.0,yes
+who2022,Id10079,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10082,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10083,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10084,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10085,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10086,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10087,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10088,one,dog snake insect_or_scorpion other DK Ref,1.0 1.1 2.0,yes
+who2022,Id10089,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10091,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10092,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10093,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10096,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10094,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10095,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10097,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10098,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10099,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10100,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10351,number,,1.0 1.1 2.0,yes
+who2022,Id10408,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10120_0,number,,1.0 1.1 2.0,
+who2022,id10120_unit,one,days months years DK ref,1.0 1.1 2.0,
+who2022,Id10121,number,,1.0 1.1 2.0,
+who2022,Id10122,number,,1.0 1.1 2.0,
+who2022,Id10120_1,number,,1.0 1.1 2.0,
+who2022,Id10120,computed,,1.0 1.1 2.0,yes
+who2022,Id10123,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10147,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10148_a,number,,1.0 1.1 2.0,
+who2022,Id10148_units,one,days months DK ref,1.0 1.1 2.0,
+who2022,Id10148_b,number,,1.0 1.1 2.0,
+who2022,Id10148_c,number,,1.0 1.1 2.0,
+who2022,Id10148,computed,,1.0 1.1 2.0,yes
+who2022,Id10149,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10150,one,mild severe DK Ref,1.0 1.1 2.0,yes
+who2022,Id10151,one,continuous on_and_off nightly DK Ref,1.0 1.1 2.0,yes
+who2022,Id10153,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10154_units,one,days months DK ref,1.0 1.1 2.0,
+who2022,Id10154_a,number,,1.0 1.1 2.0,
+who2022,Id10154_b,number,,1.0 1.1 2.0,
+who2022,Id10154,computed,,1.0 1.1 2.0,yes
+who2022,Id10155,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10156,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10157,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10158,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10159,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10161_0,number,,1.0 1.1 2.0,
+who2022,id10161_unit,one,days months years DK ref,1.0 1.1 2.0,
+who2022,Id10161_1,number,,1.0 1.1 2.0,
+who2022,Id10162,number,,1.0 1.1 2.0,
+who2022,Id10163,number,,1.0 1.1 2.0,
+who2022,Id10161,computed,,1.0 1.1 2.0,yes
+who2022,Id10165,one,continuous on_and_off DK Ref,1.0 1.1 2.0,yes
+who2022,Id10170,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10171,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10166,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10167_a,number,,1.0 1.1 2.0,
+who2022,Id10167_units,one,days months DK ref,1.0 1.1 2.0,
+who2022,Id10167_b,number,,1.0 1.1 2.0,
+who2022,Id10167_c,number,,1.0 1.1 2.0,
+who2022,Id10167,computed,,1.0 1.1 2.0,yes
+who2022,Id10172,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10173_nc,many,stridor grunting wheezing no dk ref,1.0 1.1 2.0,
+who2022,Id10173_a,one,yes no dk ref,1.0 1.1 2.0,
+who2022,Id10173,computed,,1.0 1.1 2.0,yes
+who2022,Id10174,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10175,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10176,number,,1.0 1.1 2.0,yes
+who2022,Id10178_unit,one,hours days DK ref,1.0 1.1 2.0,
+who2022,Id10179,number,,1.0 1.1 2.0,yes
+who2022,Id10179_1,number,,1.0 1.1 2.0,yes
+who2022,Id10181,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10182_units,one,days months DK ref,1.0 1.1 2.0,
+who2022,Id10182_a,number,,1.0 1.1 2.0,
+who2022,Id10182_b,number,,1.0 1.1 2.0,
+who2022,Id10182,computed,,1.0 1.1 2.0,yes
+who2022,Id10183,number,,1.0 1.1 2.0,yes
+who2022,Id10184_a,number,,1.0 1.1 2.0,yes
+who2022,Id10184_units,one,days months DK ref,1.0 1.1 2.0,
+who2022,Id10184_b,number,,1.0 1.1 2.0,yes
+who2022,Id10184_c,number,,1.0 1.1 2.0,yes
+who2022,Id10185,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10186,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10188,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10190_units,one,days months DK ref,1.0 1.1 2.0,
+who2022,Id10190_a,number,,1.0 1.1 2.0,yes
+who2022,Id10190_b,number,,1.0 1.1 2.0,yes
+who2022,Id10189,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10189_1,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10191,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10192,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10194,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10195,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,id10196_unit,one,hours days months DK ref,1.0 1.1 2.0,
+who2022,Id10196,number,,1.0 1.1 2.0,
+who2022,Id10197_a,number,,1.0 1.1 2.0,
+who2022,Id10198,number,,1.0 1.1 2.0,
+who2022,Id10197,computed,,1.0 1.1 2.0,yes
+who2022,Id10199,many,upper_right upper_left lower_right lower_left all_over dk ref,1.0 1.1 2.0,yes
+who2022,Id10200,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10201_unit,one,days months DK ref,1.0 1.1 2.0,
+who2022,Id10201_a,number,,1.0 1.1 2.0,
+who2022,Id10202,number,,1.0 1.1 2.0,
+who2022,Id10201,computed,,1.0 1.1 2.0,yes
+who2022,Id10203,one,rapidly slowly DK Ref,1.0 1.1 2.0,yes
+who2022,Id10204,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10205_unit,one,days months DK ref,1.0 1.1 2.0,
+who2022,Id10205_a,number,,1.0 1.1 2.0,
+who2022,Id10206,number,,1.0 1.1 2.0,
+who2022,Id10205,computed,,1.0 1.1 2.0,yes
+who2022,Id10207,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10208,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10209_units,one,days months DK ref,1.0 1.1 2.0,
+who2022,Id10209_a,number,,1.0 1.1 2.0,
+who2022,Id10209_b,number,,1.0 1.1 2.0,
+who2022,Id10209,computed,,1.0 1.1 2.0,yes
+who2022,Id10212,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10213_units,one,days months DK ref,1.0 1.1 2.0,
+who2022,Id10213_a,number,,1.0 1.1 2.0,
+who2022,Id10213_b,number,,1.0 1.1 2.0,
+who2022,Id10213,computed,,1.0 1.1 2.0,yes
+who2022,Id10214,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10216_units,one,hours days DK ref,1.0 1.1 2.0,
+who2022,Id10216_a,number,,1.0 1.1 2.0,
+who2022,Id10216_b,number,,1.0 1.1 2.0,
+who2022,Id10216,computed,,1.0 1.1 2.0,yes
+who2022,Id10217,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10220,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10222,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10275,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10276,one,yes no dk ref,1.0 1.1 2.0,
+who2022,Id10223,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10226,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10224,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10230,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10231,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10232_units,one,days months DK ref,1.0 1.1 2.0,
+who2022,Id10232_a,number,,1.0 1.1 2.0,
+who2022,Id10232_b,number,,1.0 1.1 2.0,
+who2022,Id10232,computed,,1.0 1.1 2.0,yes
+who2022,Id10227,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10229,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10233,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10234,number,,1.0 1.1 2.0,yes
+who2022,Id10235,many,face trunk extremities everywhere DK Ref,1.0 1.1 2.0,yes
+who2022,Id10236,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10237,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10238,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10239,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10240,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10242,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10243,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10244,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10245,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10246,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10247,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10248_units,one,days months DK ref,1.0 1.1 2.0,
+who2022,Id10248_a,number,,1.0 1.1 2.0,
+who2022,Id10248_b,number,,1.0 1.1 2.0,
+who2022,Id10248,computed,,1.0 1.1 2.0,yes
+who2022,Id10249,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10250_units,one,days months DK ref,1.0 1.1 2.0,
+who2022,Id10250_a,number,,1.0 1.1 2.0,
+who2022,Id10250_b,number,,1.0 1.1 2.0,
+who2022,Id10250,computed,,1.0 1.1 2.0,yes
+who2022,Id10251,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10252,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10254,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10253,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10255,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10256,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10257,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10258,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10259,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10260,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10261,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10262_units,one,days weeks months DK ref,1.0 1.1 2.0,
+who2022,Id10262_a,number,,1.0 1.1 2.0,
+who2022,Id10262_b,number,,1.0 1.1 2.0,
+who2022,Id10262,computed,,1.0 1.1 2.0,yes
+who2022,Id10262_c,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10265,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10266_units,one,days months DK ref,1.0 1.1 2.0,
+who2022,Id10266_a,number,,1.0 1.1 2.0,
+who2022,Id10266_b,number,,1.0 1.1 2.0,
+who2022,Id10266,computed,,1.0 1.1 2.0,yes
+who2022,Id10267,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10268,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10269,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10271,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10272,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10273,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10274_a,number,,1.0 1.1 2.0,
+who2022,Id10274_units,one,days months DK ref,1.0 1.1 2.0,
+who2022,Id10274_b,number,,1.0 1.1 2.0,
+who2022,Id10274_c,number,,1.0 1.1 2.0,
+who2022,Id10274,computed,,1.0 1.1 2.0,yes
+who2022,Id10277,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10278,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10279,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10281,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10282,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10283,one,yes no dk ref,1.0 1.1 2.0,
+who2022,Id10284,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10286,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10287,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10288,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10289,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10485,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10486,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10294,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10296,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10299,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10300,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10301,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10302,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10303,number,,1.0 1.1 2.0,yes
+who2022,Id10305,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10312,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10313,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10314,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10306,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10334,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10333,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10308,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10310,one,yes,1.0 1.1 2.0,yes
+who2022,Id10304,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10304_a,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10309,number,,1.0 1.1 2.0,yes
+who2022,Id10317,one,singleton twins triplets dk ref,1.0 1.1 2.0,yes
+who2022,Id10321,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10322_a,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10325,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10327,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10323,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10324,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10328,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10329_a,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10329_b,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10322_b,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10331,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10332,number,,1.0 1.1 2.0,yes
+who2022,Id10342,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10343,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10344,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10330,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10337,one,hospital other_health_facility home on_route_to_hospital_or_facility other DK Ref,1.0 1.1 2.0,yes
+who2022,Id10319,number,,1.0 1.1 2.0,yes
+who2022,Id10320,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10340,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10354,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10366_check,one,yes no,1.0 1.1 2.0,
+who2022,Id10366,number,,1.0 1.1 2.0,
+who2022,Id10363,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10365,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10367,number,,1.0 1.1 2.0,yes
+who2022,Id10369,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10370,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10371,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10372,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10373,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10382,number,,1.0 1.1 2.0,yes
+who2022,Id10383,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10384,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10385,one,green_or_brown clear other dk ref,1.0 1.1 2.0,yes
+who2022,Id10387,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10388,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10389,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10391,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10393,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10395,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10396,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10397,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10398,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10399,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10400,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10401,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10402,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10403,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10404,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10405,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10406,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10411,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10413,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10413_a,one,months years dk ref,1.0 1.1 2.0,yes
+who2022,Id10413_d,number,,1.0 1.1 2.0,yes
+who2022,Id10413_b,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10414,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10414_a,one,months years dk ref,1.0 1.1 2.0,yes
+who2022,Id10414_d,number,,1.0 1.1 2.0,yes
+who2022,Id10414_b,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10418,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10419,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10420,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10421,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10422,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10423,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10424,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10425,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10426,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10435,one,yes no dk ref,1.0 1.1 2.0,
+who2022,Id10436,text,,1.0 1.1 2.0,
+who2022,Id10446,one,yes no dk ref,1.0 1.1 2.0,yes
+who2022,Id10069_a,one,yes no,1.0 1.1 2.0,
+who2022,Id10070,text,,1.0 1.1 2.0,
+who2022,Id10071_check,one,yes no,1.0 1.1 2.0,
+who2022,Id10071,date,,1.0 1.1 2.0,
+who2022,Id10072,text,,1.0 1.1 2.0,
+who2022,Id10073,text,,1.0 1.1 2.0,
+who2022,Id10462,one,yes no dk ref,1.0 1.1 2.0,
+who2022,Id10463,one,yes no dk ref,1.0 1.1 2.0,
+who2022,Id10464,text,,1.0 1.1 2.0,
+who2022,Id10465,text,,1.0 1.1 2.0,
+who2022,Id10466,text,,1.0 1.1 2.0,
+who2022,Id10467,text,,1.0 1.1 2.0,
+who2022,Id10468,text,,1.0 1.1 2.0,
+who2022,Id10469,text,,1.0 1.1 2.0,
+who2022,Id10470,text,,1.0 1.1 2.0,
+who2022,Id10471,text,,1.0 1.1 2.0,
+who2022,Id10472,text,,1.0 1.1 2.0,
+who2022,Id10473,text,,1.0 1.1 2.0,
+who2022,Id10481,end,,1.0 1.1 2.0,
+who2022,comment,text,,1.0 1.1 2.0,
+who2014,id1A100a,text,,2015-02-10,
+who2014,id1A100b,text,,2015-02-10,
+who2014,id1A110,one,,2015-02-10,
+who2014,id1A200,one,,2015-02-10,
+who2014,id1A210,date,,2015-02-10,
+who2014,id1A220,one,,2015-02-10,
+who2014,id1A230,date,,2015-02-10,
+who2014,ageInDays,computed,,2015-02-10,
+who2014,ageInYears,computed,,2015-02-10,
+who2014,ageInYearsRemain,computed,,2015-02-10,
+who2014,ageInMonths,computed,,2015-02-10,
+who2014,ageInMonthsRemain,computed,,2015-02-10,
+who2014,isNeonatal1,computed,,2015-02-10,
+who2014,isChild1,computed,,2015-02-10,
+who2014,isAdult1,computed,,2015-02-10,
+who2014,age_group,one,,2015-02-10,
+who2014,age_neonate_days,number,,2015-02-10,
+who2014,age_neonate_hours,number,,2015-02-10,
+who2014,age_neonate_minutes,number,,2015-02-10,
+who2014,age_child_unit,one,,2015-02-10,
+who2014,age_child_days,number,,2015-02-10,
+who2014,age_child_months,number,,2015-02-10,
+who2014,age_child_years,number,,2015-02-10,
+who2014,age_adult,number,,2015-02-10,
+who2014,isNeonatal2,computed,,2015-02-10,
+who2014,isChild2,computed,,2015-02-10,
+who2014,isAdult2,computed,,2015-02-10,
+who2014,isNeonatal,computed,,2015-02-10,
+who2014,isChild,computed,,2015-02-10,
+who2014,isAdult,computed,,2015-02-10,
+who2014,id1A400,one,,2015-02-10,
+who2014,id1A401,one,,2015-02-10,
+who2014,id1A500,one,,2015-02-10,
+who2014,id1A510,text,,2015-02-10,
+who2014,id1A520,text,,2015-02-10,
+who2014,id1A530,text,,2015-02-10,
+who2014,id1A540,text,,2015-02-10,
+who2014,id1A550,text,,2015-02-10,
+who2014,id1A560,one,,2015-02-10,
+who2014,id1A600,one,,2015-02-10,
+who2014,id1A610,date,,2015-02-10,
+who2014,id1A620,text,,2015-02-10,
+who2014,id1A630,text,,2015-02-10,
+who2014,id1A640,one,,2015-02-10,
+who2014,id1A650,one,,2015-02-10,
+who2014,id1A660,one,,2015-02-10,
+who2014,id1A670,text,,2015-02-10,
+who2014,id1A700,text,,2015-02-10,
+who2014,id1A710,date,,2015-02-10,
+who2014,id1A720,text,,2015-02-10,
+who2014,id1A730,text,,2015-02-10,
+who2014,id0A100a,one,,2015-02-10,
+who2014,id0A100b,one,,2015-02-10,
+who2014,id2A100,text,,2015-02-10,
+who2014,id2A110,one,,2015-02-10,
+who2014,id2A115,one,,2015-02-10,
+who2014,id2A120,text,,2015-02-10,
+who2014,id2A130,time,,2015-02-10,
+who2014,id2A135,time,,2015-02-10,
+who2014,id2A140,date,,2015-02-10,
+who2014,id2A150,one,,2015-02-10,
+who2014,id3A280,one,,2015-02-10,yes
+who2014,id3A300,number,,2015-02-10,yes
+who2014,id3A310,one,,2015-02-10,yes
+who2014,id3A100,one,,2015-02-10,yes
+who2014,id3A110,one,,2015-02-10,yes
+who2014,id3A120,one,,2015-02-10,yes
+who2014,id3A130,one,,2015-02-10,yes
+who2014,id3A135,one,,2015-02-10,yes
+who2014,id3A140,one,,2015-02-10,yes
+who2014,id3A150,one,,2015-02-10,yes
+who2014,id3A160,one,,2015-02-10,yes
+who2014,id3A170,one,,2015-02-10,yes
+who2014,id3A180,one,,2015-02-10,yes
+who2014,id3A190,one,,2015-02-10,yes
+who2014,id3A200,one,,2015-02-10,yes
+who2014,id3A210,one,,2015-02-10,yes
+who2014,id3A220,one,,2015-02-10,yes
+who2014,id3A230,one,,2015-02-10,yes
+who2014,id3A240,one,,2015-02-10,yes
+who2014,id3A250,one,,2015-02-10,yes
+who2014,id3A260,one,,2015-02-10,yes
+who2014,id3A270,one,,2015-02-10,yes
+who2014,id3B100,one,,2015-02-10,yes
+who2014,id3B110,number,,2015-02-10,yes
+who2014,id3B115,one,,2015-02-10,yes
+who2014,id3B120,one,,2015-02-10,yes
+who2014,id3B130,one,,2015-02-10,yes
+who2014,id3B140,number,,2015-02-10,yes
+who2014,id3B150,one,,2015-02-10,yes
+who2014,id3B155,one,,2015-02-10,yes
+who2014,id3B160,one,,2015-02-10,yes
+who2014,id3B170,one,,2015-02-10,yes
+who2014,id3B180,one,,2015-02-10,yes
+who2014,id3B190,one,,2015-02-10,yes
+who2014,id3B200,number,,2015-02-10,yes
+who2014,id3B210,one,,2015-02-10,yes
+who2014,id3B220,number,,2015-02-10,yes
+who2014,id3B230,one,,2015-02-10,yes
+who2014,id3B240,one,,2015-02-10,yes
+who2014,id3B242,one,,2015-02-10,yes
+who2014,id3B244,number,,2015-02-10,yes
+who2014,id3B246,one,,2015-02-10,yes
+who2014,id3B250,one,,2015-02-10,yes
+who2014,id3B260,many,,2015-02-10,yes
+who2014,id3B270,one,,2015-02-10,yes
+who2014,id3B272,number,,2015-02-10,yes
+who2014,id3B274,number,,2015-02-10,yes
+who2014,id3B280,one,,2015-02-10,yes
+who2014,id3B290,number,,2015-02-10,yes
+who2014,id3B292,number,,2015-02-10,yes
+who2014,id3B294,number,,2015-02-10,yes
+who2014,id3B296,one,,2015-02-10,yes
+who2014,id3B300,one,,2015-02-10,yes
+who2014,id3B305,one,,2015-02-10,yes
+who2014,id3B310,one,,2015-02-10,yes
+who2014,id3B315,number,,2015-02-10,yes
+who2014,id3B320,one,,2015-02-10,yes
+who2014,id3B325,one,,2015-02-10,yes
+who2014,id3B330,one,,2015-02-10,yes
+who2014,id3B340,one,,2015-02-10,yes
+who2014,id3B350,number,,2015-02-10,yes
+who2014,id3B355,one,,2015-02-10,yes
+who2014,id3B360,one,,2015-02-10,yes
+who2014,id3B370,number,,2015-02-10,yes
+who2014,id3B375,one,,2015-02-10,yes
+who2014,id3B380,one,,2015-02-10,yes
+who2014,id3B390,number,,2015-02-10,yes
+who2014,id3B400,one,,2015-02-10,yes
+who2014,id3B405,one,,2015-02-10,yes
+who2014,id3B407,number,,2015-02-10,yes
+who2014,id3B409,one,,2015-02-10,yes
+who2014,id3B410,number,,2015-02-10,yes
+who2014,id3B420,one,,2015-02-10,yes
+who2014,id3B430,number,,2015-02-10,yes
+who2014,id3B440,one,,2015-02-10,yes
+who2014,id3B445,number,,2015-02-10,yes
+who2014,id3B450,one,,2015-02-10,yes
+who2014,id3B455,one,,2015-02-10,yes
+who2014,id3B460,one,,2015-02-10,yes
+who2014,id3B465,one,,2015-02-10,yes
+who2014,id3B470,number,,2015-02-10,yes
+who2014,id3B480,one,,2015-02-10,yes
+who2014,id3B490,one,,2015-02-10,yes
+who2014,id3B500,one,,2015-02-10,yes
+who2014,id3B510,one,,2015-02-10,yes
+who2014,id3B520,one,,2015-02-10,yes
+who2014,id3B530,one,,2015-02-10,yes
+who2014,id3B535,one,,2015-02-10,yes
+who2014,id3B537,one,,2015-02-10,yes
+who2014,id3B540,one,,2015-02-10,yes
+who2014,id3B542,one,,2015-02-10,yes
+who2014,id3B544,one,,2015-02-10,yes
+who2014,id3B546,number,,2015-02-10,yes
+who2014,id3B550,one,,2015-02-10,yes
+who2014,id3B560,one,,2015-02-10,yes
+who2014,id3B570,number,,2015-02-10,yes
+who2014,id3B575,many,,2015-02-10,yes
+who2014,id3B580,one,,2015-02-10,yes
+who2014,id3B590,one,,2015-02-10,yes
+who2014,id3B592,one,,2015-02-10,yes
+who2014,id3B594,one,,2015-02-10,yes
+who2014,id3B596,one,,2015-02-10,yes
+who2014,id3B600,one,,2015-02-10,yes
+who2014,id3B610,one,,2015-02-10,yes
+who2014,id3B620,one,,2015-02-10,yes
+who2014,id3B630,one,,2015-02-10,yes
+who2014,id3B640,one,,2015-02-10,yes
+who2014,id3B650,one,,2015-02-10,yes
+who2014,id3B652,number,,2015-02-10,yes
+who2014,id3B654,one,,2015-02-10,yes
+who2014,id3B656,one,,2015-02-10,yes
+who2014,id3B658,number,,2015-02-10,yes
+who2014,id3B660,one,,2015-02-10,yes
+who2014,id3B665,one,,2015-02-10,yes
+who2014,id3B670,one,,2015-02-10,yes
+who2014,id3B680,one,,2015-02-10,yes
+who2014,id3B690,one,,2015-02-10,yes
+who2014,id3B700,one,,2015-02-10,yes
+who2014,id3B710,one,,2015-02-10,yes
+who2014,id3B720,one,,2015-02-10,yes
+who2014,id3B722,one,,2015-02-10,yes
+who2014,id3B724,one,,2015-02-10,yes
+who2014,id3B730,one,,2015-02-10,yes
+who2014,id3B731,many,,2015-02-10,yes
+who2014,id3B732,one,,2015-02-10,yes
+who2014,id3B734,number,,2015-02-10,yes
+who2014,id3B740,one,,2015-02-10,yes
+who2014,id3B745,one,,2015-02-10,yes
+who2014,id3B750,one,,2015-02-10,yes
+who2014,id3B755,number,,2015-02-10,yes
+who2014,id3B760,one,,2015-02-10,yes
+who2014,id3B770,one,,2015-02-10,yes
+who2014,id3B780,one,,2015-02-10,yes
+who2014,id3B790,one,,2015-02-10,yes
+who2014,id3B798,one,,2015-02-10,yes
+who2014,id3B800,one,,2015-02-10,yes
+who2014,id3B810,one,,2015-02-10,yes
+who2014,id3B820,one,,2015-02-10,yes
+who2014,id3B830,one,,2015-02-10,yes
+who2014,id3B840,one,,2015-02-10,yes
+who2014,id3B850,number,,2015-02-10,yes
+who2014,id3C105,one,,2015-02-10,yes
+who2014,id3C110,one,,2015-02-10,yes
+who2014,id3C120,one,,2015-02-10,yes
+who2014,id3C125,number,,2015-02-10,yes
+who2014,id3C135,one,,2015-02-10,yes
+who2014,id3C200,one,,2015-02-10,yes
+who2014,id3C210,one,,2015-02-10,yes
+who2014,id3C212,one,,2015-02-10,yes
+who2014,id3C213,one,,2015-02-10,yes
+who2014,id3C215,one,,2015-02-10,yes
+who2014,id3C220,one,,2015-02-10,yes
+who2014,id3C230,number,,2015-02-10,yes
+who2014,id3C240,one,,2015-02-10,yes
+who2014,id3C260,one,,2015-02-10,yes
+who2014,id3C270,one,,2015-02-10,yes
+who2014,id3C280,one,,2015-02-10,yes
+who2014,id3C290,one,,2015-02-10,yes
+who2014,id3C310,one,,2015-02-10,yes
+who2014,id3C320,one,,2015-02-10,yes
+who2014,id3C330,one,,2015-02-10,yes
+who2014,id3C340,one,,2015-02-10,yes
+who2014,id3C350,one,,2015-02-10,yes
+who2014,id3C360,one,,2015-02-10,yes
+who2014,id3C365,one,,2015-02-10,yes
+who2014,id3C370,number,,2015-02-10,yes
+who2014,id3C380,one,,2015-02-10,yes
+who2014,id3C390,one,,2015-02-10,yes
+who2014,id3C393,one,,2015-02-10,yes
+who2014,id3C395,one,,2015-02-10,yes
+who2014,id3C400,one,,2015-02-10,yes
+who2014,id3C430,one,,2015-02-10,yes
+who2014,id3C440,one,,2015-02-10,yes
+who2014,id3C450,one,,2015-02-10,yes
+who2014,id3C460,one,,2015-02-10,yes
+who2014,id3C470,one,,2015-02-10,yes
+who2014,id3C480,one,,2015-02-10,yes
+who2014,id3D070,number,,2015-02-10,yes
+who2014,id3D090,number,,2015-02-10,yes
+who2014,id3D100,one,,2015-02-10,yes
+who2014,id3D102,one,,2015-02-10,yes
+who2014,id3D104,one,,2015-02-10,yes
+who2014,id3D106,one,,2015-02-10,yes
+who2014,id3D108a,number,,2015-02-10,yes
+who2014,id3D108b,number,,2015-02-10,yes
+who2014,id3D155,one,,2015-02-10,yes
+who2014,id3D165,one,,2015-02-10,yes
+who2014,id3D180,one,,2015-02-10,yes
+who2014,id3D190,one,,2015-02-10,yes
+who2014,id3D200,one,,2015-02-10,yes
+who2014,id3D201,number,,2015-02-10,yes
+who2014,id3D210,number,,2015-02-10,yes
+who2014,id3D215,one,,2015-02-10,yes
+who2014,id3D221,one,,2015-02-10,yes
+who2014,id3D230,one,,2015-02-10,yes
+who2014,id3D240,one,,2015-02-10,yes
+who2014,id3D241,one,,2015-02-10,yes
+who2014,id3D242,one,,2015-02-10,yes
+who2014,id3D251,one,,2015-02-10,yes
+who2014,id3D251a,number,,2015-02-10,yes
+who2014,id3D251b,number,,2015-02-10,yes
+who2014,id3D253,one,,2015-02-10,yes
+who2014,id3D254,one,,2015-02-10,yes
+who2014,id3D258,one,,2015-02-10,yes
+who2014,id3D259,one,,2015-02-10,yes
+who2014,id3D260,one,,2015-02-10,yes
+who2014,id3D261,one,,2015-02-10,yes
+who2014,id3D263,number,,2015-02-10,yes
+who2014,id3D265,one,,2015-02-10,yes
+who2014,id3D267,number,,2015-02-10,yes
+who2014,id3D269,one,,2015-02-10,yes
+who2014,id3D271,one,,2015-02-10,yes
+who2014,id3D273,one,,2015-02-10,yes
+who2014,id3D275,one,,2015-02-10,yes
+who2014,id3D276,one,,2015-02-10,yes
+who2014,id3D277,one,,2015-02-10,yes
+who2014,id3D278,one,,2015-02-10,yes
+who2014,id3D280,one,,2015-02-10,yes
+who2014,id3D285,one,,2015-02-10,yes
+who2014,id3D290,one,,2015-02-10,yes
+who2014,id3D292,number,,2015-02-10,yes
+who2014,id3D294,one,,2015-02-10,yes
+who2014,id3D296,number,,2015-02-10,yes
+who2014,id3D298,one,,2015-02-10,yes
+who2014,id3D299,one,,2015-02-10,yes
+who2014,id3D300,one,,2015-02-10,yes
+who2014,id3D310,one,,2015-02-10,yes
+who2014,id3D320,one,,2015-02-10,yes
+who2014,id3D325,one,,2015-02-10,yes
+who2014,id3D330,one,,2015-02-10,yes
+who2014,id3D340,one,,2015-02-10,yes
+who2014,id3D345,one,,2015-02-10,yes
+who2014,id3D350,number,,2015-02-10,yes
+who2014,id3D360,one,,2015-02-10,yes
+who2014,id3D370,one,,2015-02-10,yes
+who2014,id3D380,one,,2015-02-10,yes
+who2014,id3D390,one,,2015-02-10,yes
+who2014,id3D400,one,,2015-02-10,yes
+who2014,id3D410,one,,2015-02-10,yes
+who2014,id3D420,one,,2015-02-10,yes
+who2014,id3D430,one,,2015-02-10,yes
+who2014,id3D435,one,,2015-02-10,yes
+who2014,id3D440,one,,2015-02-10,yes
+who2014,id3D445,one,,2015-02-10,yes
+who2014,id3D450,one,,2015-02-10,yes
+who2014,id3D455,one,,2015-02-10,yes
+who2014,id3D600,one,,2015-02-10,yes
+who2014,id3E100,one,,2015-02-10,yes
+who2014,id3E102,one,,2015-02-10,yes
+who2014,id3E104,one,,2015-02-10,yes
+who2014,id3E106,one,,2015-02-10,yes
+who2014,id3E108,one,,2015-02-10,yes
+who2014,id3E111,one,,2015-02-10,yes
+who2014,id3E112,one,,2015-02-10,yes
+who2014,id3E113,one,,2015-02-10,yes
+who2014,id3E115,one,,2015-02-10,yes
+who2014,id3E120,one,,2015-02-10,yes
+who2014,id3E170,one,,2015-02-10,yes
+who2014,id3E310,one,,2015-02-10,yes
+who2014,id3E320,one,,2015-02-10,yes
+who2014,id3E330,one,,2015-02-10,yes
+who2014,id3E335,one,,2015-02-10,yes
+who2014,id3E340,one,,2015-02-10,yes
+who2014,id3E400,one,,2015-02-10,yes
+who2014,id3E500,one,,2015-02-10,yes
+who2014,id3E510,one,,2015-02-10,yes
+who2014,id3E530,one,,2015-02-10,yes
+who2014,id3E520,one,,2015-02-10,yes
+who2014,id3F100,one,,2015-02-10,yes
+who2014,id3F110,one,,2015-02-10,yes
+who2014,id3F120,one,,2015-02-10,yes
+who2014,id3F130,number,,2015-02-10,yes
+who2014,id3G110,one,,2015-02-10,yes
+who2014,id3G120,one,,2015-02-10,yes
+who2014,id3G130,one,,2015-02-10,yes
+who2014,id3G140,one,,2015-02-10,yes
+who2014,id3G150,one,,2015-02-10,yes
+who2014,id3G160,one,,2015-02-10,yes
+who2014,id3G165,one,,2015-02-10,yes
+who2014,id3G170,one,,2015-02-10,yes
+who2014,id3G180,one,,2015-02-10,yes
+who2014,id3G190,one,,2015-02-10,yes
+who2014,id3H100,one,,2015-02-10,yes
+who2014,id3H110,one,,2015-02-10,yes
+who2014,id3H120,one,,2015-02-10,yes
+who2014,id3H125,text,,2015-02-10,yes
+who2014,id3H130,one,,2015-02-10,yes
+who2014,id3H140,one,,2015-02-10,yes
+who2014,id3H150,text,,2015-02-10,yes
+who2014,id3H160,one,,2015-02-10,yes
+who2014,id3H170,text,,2015-02-10,yes
+who2014,id3H180,one,,2015-02-10,yes
+who2014,id3H190,one,,2015-02-10,yes
+who2014,id3H200,date,,2015-02-10,yes
+who2014,id3H210,date,,2015-02-10,yes
+who2014,id3H220,date,,2015-02-10,yes
+who2014,id3H230,number,,2015-02-10,yes
+who2014,id3H240,number,,2015-02-10,yes
+who2014,id3H250,text,,2015-02-10,yes
+who2014,id3H330,one,,2015-02-10,yes
+who2014,id3H340,one,,2015-02-10,yes
+who2014,id3H350,one,,2015-02-10,yes
+who2014,id4A100,one,,2015-02-10,
+who2014,id4A110,one,,2015-02-10,
+who2014,id4A120,one,,2015-02-10,
+who2014,id4A130,one,,2015-02-10,
+who2014,id4A140,one,,2015-02-10,
+who2014,id4A150,one,,2015-02-10,
+who2014,id4A160,one,,2015-02-10,
+who2014,id4A170,one,,2015-02-10,
+who2014,id4A180,one,,2015-02-10,
+who2014,id4A190,one,,2015-02-10,
+who2014,id5A100,text,,2015-02-10,
+who2014,id6H260,one,,2015-02-10,
+who2014,id6H270,one,,2015-02-10,
+who2014,id6H280,text,,2015-02-10,
+who2014,id6H280a,text,,2015-02-10,
+who2014,id6H290,text,,2015-02-10,
+who2014,id6H290a,text,,2015-02-10,
+who2014,id6H300,text,,2015-02-10,
+who2014,id6H300a,text,,2015-02-10,
+who2014,id6H310,text,,2015-02-10,
+who2014,id6H310a,text,,2015-02-10,
+who2014,id6H320,text,,2015-02-10,
+who2014,id6H320a,text,,2015-02-10,
+phmrc-short,adult_1_1a,text,,short,yes
+phmrc-short,adult_1_1c,text,,short,yes
+phmrc-short,adult_1_1d,text,,short,yes
+phmrc-short,adult_1_1g,text,,short,yes
+phmrc-short,adult_1_1h,text,,short,yes
+phmrc-short,adult_1_1i,text,,short,yes
+phmrc-short,adult_1_1l,text,,short,yes
+phmrc-short,adult_1_1m,text,,short,yes
+phmrc-short,adult_1_1n,text,,short,yes
+phmrc-short,adult_2_1,text,,short,yes
+phmrc-short,adult_2_10,text,,short,yes
+phmrc-short,adult_2_11,text,,short,yes
+phmrc-short,adult_2_13,text,,short,yes
+phmrc-short,adult_2_14,text,,short,yes
+phmrc-short,adult_2_15a,text,,short,yes
+phmrc-short,adult_2_2,text,,short,yes
+phmrc-short,adult_2_21,text,,short,yes
+phmrc-short,adult_2_22a,text,,short,yes
+phmrc-short,adult_2_25,text,,short,yes
+phmrc-short,adult_2_26a,text,,short,yes
+phmrc-short,adult_2_27,text,,short,yes
+phmrc-short,adult_2_29,text,,short,yes
+phmrc-short,adult_2_30,text,,short,yes
+phmrc-short,adult_2_31,text,,short,yes
+phmrc-short,adult_2_32,text,,short,yes
+phmrc-short,adult_2_34,text,,short,yes
+phmrc-short,adult_2_35,text,,short,yes
+phmrc-short,adult_2_36,text,,short,yes
+phmrc-short,adult_2_4,text,,short,yes
+phmrc-short,adult_2_43,text,,short,yes
+phmrc-short,adult_2_44,text,,short,yes
+phmrc-short,adult_2_47,text,,short,yes
+phmrc-short,adult_2_5,text,,short,yes
+phmrc-short,adult_2_50,text,,short,yes
+phmrc-short,adult_2_51,text,,short,yes
+phmrc-short,adult_2_52,text,,short,yes
+phmrc-short,adult_2_53,text,,short,yes
+phmrc-short,adult_2_55,text,,short,yes
+phmrc-short,adult_2_56,text,,short,yes
+phmrc-short,adult_2_57,text,,short,yes
+phmrc-short,adult_2_58a,text,,short,yes
+phmrc-short,adult_2_59,text,,short,yes
+phmrc-short,adult_2_60,text,,short,yes
+phmrc-short,adult_2_61,text,,short,yes
+phmrc-short,adult_2_62b,text,,short,yes
+phmrc-short,adult_2_63,text,,short,yes
+phmrc-short,adult_2_64,text,,short,yes
+phmrc-short,adult_2_65a,text,,short,yes
+phmrc-short,adult_2_66,text,,short,yes
+phmrc-short,adult_2_67,text,,short,yes
+phmrc-short,adult_2_68,text,,short,yes
+phmrc-short,adult_2_68a,text,,short,yes
+phmrc-short,adult_2_7,text,,short,yes
+phmrc-short,adult_2_72,text,,short,yes
+phmrc-short,adult_2_73a,text,,short,yes
+phmrc-short,adult_2_74,text,,short,yes
+phmrc-short,adult_2_75,text,,short,yes
+phmrc-short,adult_2_77,text,,short,yes
+phmrc-short,adult_2_82,text,,short,yes
+phmrc-short,adult_2_83a,text,,short,yes
+phmrc-short,adult_2_84,text,,short,yes
+phmrc-short,adult_2_85,text,,short,yes
+phmrc-short,adult_2_87,text,,short,yes
+phmrc-short,adult_2_9,text,,short,yes
+phmrc-short,adult_3_1,text,,short,yes
+phmrc-short,adult_3_10,text,,short,yes
+phmrc-short,adult_3_11,text,,short,yes
+phmrc-short,adult_3_11a,text,,short,yes
+phmrc-short,adult_3_12,text,,short,yes
+phmrc-short,adult_3_13,text,,short,yes
+phmrc-short,adult_3_14,text,,short,yes
+phmrc-short,adult_3_15,text,,short,yes
+phmrc-short,adult_3_17,text,,short,yes
+phmrc-short,adult_3_18,text,,short,yes
+phmrc-short,adult_3_19,text,,short,yes
+phmrc-short,adult_3_2,text,,short,yes
+phmrc-short,adult_3_3,text,,short,yes
+phmrc-short,adult_3_3a,text,,short,yes
+phmrc-short,adult_3_4,text,,short,yes
+phmrc-short,adult_3_5,text,,short,yes
+phmrc-short,adult_3_6,text,,short,yes
+phmrc-short,adult_3_7,text,,short,yes
+phmrc-short,adult_3_8a,text,,short,yes
+phmrc-short,adult_3_9,text,,short,yes
+phmrc-short,adult_4_1,text,,short,yes
+phmrc-short,adult_4_2,text,,short,yes
+phmrc-short,adult_4_4a,text,,short,yes
+phmrc-short,adult_5_1,text,,short,yes
+phmrc-short,adult_5_2,text,,short,yes
+phmrc-short,adult_5_3,text,,short,yes
+phmrc-short,adult_5_4,text,,short,yes
+phmrc-short,adult_6_1,text,,short,yes
+phmrc-short,adult_6_2,text,,short,yes
+phmrc-short,adult_7_1,text,,short,yes
+phmrc-short,adult_7_10,text,,short,yes
+phmrc-short,adult_7_3,text,,short,yes
+phmrc-short,adult_7_6,text,,short,yes
+phmrc-short,adult_7_7,text,,short,yes
+phmrc-short,adult_7_8,text,,short,yes
+phmrc-short,child_1_11,text,,short,yes
+phmrc-short,child_1_12,text,,short,yes
+phmrc-short,child_1_13,text,,short,yes
+phmrc-short,child_1_14,text,,short,yes
+phmrc-short,child_1_16,text,,short,yes
+phmrc-short,child_1_17,text,,short,yes
+phmrc-short,child_1_18,text,,short,yes
+phmrc-short,child_1_19,text,,short,yes
+phmrc-short,child_1_21a,text,,short,yes
+phmrc-short,child_1_25a,text,,short,yes
+phmrc-short,child_1_3,text,,short,yes
+phmrc-short,child_1_4,text,,short,yes
+phmrc-short,child_1_6,text,,short,yes
+phmrc-short,child_1_7,text,,short,yes
+phmrc-short,child_2_1,text,,short,yes
+phmrc-short,child_2_10a,text,,short,yes
+phmrc-short,child_2_17,text,,short,yes
+phmrc-short,child_2_15,text,,short,yes
+phmrc-short,child_2_1a,text,,short,yes
+phmrc-short,child_2_4,text,,short,yes
+phmrc-short,child_2_8,text,,short,yes
+phmrc-short,child_3_11,text,,short,yes
+phmrc-short,child_3_12,text,,short,yes
+phmrc-short,child_3_20,text,,short,yes
+phmrc-short,child_3_23,text,,short,yes
+phmrc-short,child_3_29,text,,short,yes
+phmrc-short,child_3_30a,text,,short,yes
+phmrc-short,child_3_32,text,,short,yes
+phmrc-short,child_3_33,text,,short,yes
+phmrc-short,child_3_35,text,,short,yes
+phmrc-short,child_3_4,text,,short,yes
+phmrc-short,child_3_40,text,,short,yes
+phmrc-short,child_3_47,text,,short,yes
+phmrc-short,child_3_49,text,,short,yes
+phmrc-short,child_3_5,text,,short,yes
+phmrc-short,child_3_6,text,,short,yes
+phmrc-short,child_3_7,text,,short,yes
+phmrc-short,child_3_8,text,,short,yes
+phmrc-short,child_3_9,text,,short,yes
+phmrc-short,child_4_13a,text,,short,yes
+phmrc-short,child_4_14,text,,short,yes
+phmrc-short,child_4_19a,text,,short,yes
+phmrc-short,child_4_23,text,,short,yes
+phmrc-short,child_4_25,text,,short,yes
+phmrc-short,child_4_27,text,,short,yes
+phmrc-short,child_4_29,text,,short,yes
+phmrc-short,child_4_2a,text,,short,yes
+phmrc-short,child_4_3,text,,short,yes
+phmrc-short,child_4_33a,text,,short,yes
+phmrc-short,child_4_38,text,,short,yes
+phmrc-short,child_4_39,text,,short,yes
+phmrc-short,child_4_41,text,,short,yes
+phmrc-short,child_4_44,text,,short,yes
+phmrc-short,child_4_46,text,,short,yes
+phmrc-short,child_4_7A,text,,short,yes
+phmrc-short,child_4_9,text,,short,yes
+phmrc-short,child_6_10,text,,short,yes
+phmrc-short,child_6_4,text,,short,yes
+phmrc-short,child_6_6,text,,short,yes
+phmrc-short,child_6_8,text,,short,yes
+phmrc-short,gen_4_3,text,,short,yes
+phmrc-short,gen_5_1,text,,short,yes
+phmrc-short,gen_5_2,text,,short,yes
+phmrc-short,gen_5_4h,text,,short,yes
+phmrc-short,gen_5_4i,text,,short,yes
+phmrc-short,gen_5_4j,text,,short,yes
+phmrc,a1_01_1,text,,adult,yes
+phmrc,a1_01_10,text,,adult,yes
+phmrc,a1_01_11,text,,adult,yes
+phmrc,a1_01_12,text,,adult,yes
+phmrc,a1_01_13,text,,adult,yes
+phmrc,a1_01_14,text,,adult,yes
+phmrc,a1_01_2,text,,adult,yes
+phmrc,a1_01_3,text,,adult,yes
+phmrc,a1_01_4,text,,adult,yes
+phmrc,a1_01_5,text,,adult,yes
+phmrc,a1_01_6,text,,adult,yes
+phmrc,a1_01_7,text,,adult,yes
+phmrc,a1_01_8,text,,adult,yes
+phmrc,a1_01_9,text,,adult,yes
+phmrc,a2_01,text,,adult,yes
+phmrc,a2_01a,text,,adult,yes
+phmrc,a2_01b,text,,adult,yes
+phmrc,a2_02,text,,adult,yes
+phmrc,a2_03,text,,adult,yes
+phmrc,a2_03a,text,,adult,yes
+phmrc,a2_03b,text,,adult,yes
+phmrc,a2_04,text,,adult,yes
+phmrc,a2_05,text,,adult,yes
+phmrc,a2_06,text,,adult,yes
+phmrc,a2_07,text,,adult,yes
+phmrc,a2_08,text,,adult,yes
+phmrc,a2_08a,text,,adult,yes
+phmrc,a2_08b,text,,adult,yes
+phmrc,a2_09_1a,text,,adult,yes
+phmrc,a2_09_1b,text,,adult,yes
+phmrc,a2_09_2a,text,,adult,yes
+phmrc,a2_09_3a,text,,adult,yes
+phmrc,a2_10,text,,adult,yes
+phmrc,a2_11,text,,adult,yes
+phmrc,a2_12,text,,adult,yes
+phmrc,a2_13,text,,adult,yes
+phmrc,a2_14,text,,adult,yes
+phmrc,a2_15,text,,adult,yes
+phmrc,a2_15a,text,,adult,yes
+phmrc,a2_15b,text,,adult,yes
+phmrc,a2_16,text,,adult,yes
+phmrc,a2_17,text,,adult,yes
+phmrc,a2_18,text,,adult,yes
+phmrc,a2_19,text,,adult,yes
+phmrc,a2_20,text,,adult,yes
+phmrc,a2_21,text,,adult,yes
+phmrc,a2_22,text,,adult,yes
+phmrc,a2_22a,text,,adult,yes
+phmrc,a2_22b,text,,adult,yes
+phmrc,a2_23,text,,adult,yes
+phmrc,a2_24,text,,adult,yes
+phmrc,a2_24a,text,,adult,yes
+phmrc,a2_24b,text,,adult,yes
+phmrc,a2_25,text,,adult,yes
+phmrc,a2_26,text,,adult,yes
+phmrc,a2_26a,text,,adult,yes
+phmrc,a2_26b,text,,adult,yes
+phmrc,a2_27,text,,adult,yes
+phmrc,a2_28,text,,adult,yes
+phmrc,a2_28a,text,,adult,yes
+phmrc,a2_28b,text,,adult,yes
+phmrc,a2_29,text,,adult,yes
+phmrc,a2_30,text,,adult,yes
+phmrc,a2_31,text,,adult,yes
+phmrc,a2_32,text,,adult,yes
+phmrc,a2_33,text,,adult,yes
+phmrc,a2_33a,text,,adult,yes
+phmrc,a2_33b,text,,adult,yes
+phmrc,a2_34,text,,adult,yes
+phmrc,a2_35,text,,adult,yes
+phmrc,a2_36,text,,adult,yes
+phmrc,a2_37,text,,adult,yes
+phmrc,a2_37a,text,,adult,yes
+phmrc,a2_37b,text,,adult,yes
+phmrc,a2_38,text,,adult,yes
+phmrc,a2_39_1,text,,adult,yes
+phmrc,a2_39_2,text,,adult,yes
+phmrc,a2_40,text,,adult,yes
+phmrc,a2_41,text,,adult,yes
+phmrc,a2_41a,text,,adult,yes
+phmrc,a2_41b,text,,adult,yes
+phmrc,a2_42,text,,adult,yes
+phmrc,a2_43,text,,adult,yes
+phmrc,a2_44,text,,adult,yes
+phmrc,a2_45,text,,adult,yes
+phmrc,a2_46a,text,,adult,yes
+phmrc,a2_46b,text,,adult,yes
+phmrc,a2_47,text,,adult,yes
+phmrc,a2_48,text,,adult,yes
+phmrc,a2_48a,text,,adult,yes
+phmrc,a2_48b,text,,adult,yes
+phmrc,a2_49,text,,adult,yes
+phmrc,a2_50,text,,adult,yes
+phmrc,a2_51,text,,adult,yes
+phmrc,a2_52,text,,adult,yes
+phmrc,a2_53,text,,adult,yes
+phmrc,a2_54,text,,adult,yes
+phmrc,a2_54a,text,,adult,yes
+phmrc,a2_54b,text,,adult,yes
+phmrc,a2_55,text,,adult,yes
+phmrc,a2_56,text,,adult,yes
+phmrc,a2_57,text,,adult,yes
+phmrc,a2_58,text,,adult,yes
+phmrc,a2_58a,text,,adult,yes
+phmrc,a2_58b,text,,adult,yes
+phmrc,a2_59,text,,adult,yes
+phmrc,a2_60,text,,adult,yes
+phmrc,a2_61,text,,adult,yes
+phmrc,a2_62,text,,adult,yes
+phmrc,a2_62a,text,,adult,yes
+phmrc,a2_62b,text,,adult,yes
+phmrc,a2_63_1,text,,adult,yes
+phmrc,a2_63_2,text,,adult,yes
+phmrc,a2_64,text,,adult,yes
+phmrc,a2_65,text,,adult,yes
+phmrc,a2_65a,text,,adult,yes
+phmrc,a2_65b,text,,adult,yes
+phmrc,a2_66,text,,adult,yes
+phmrc,a2_67,text,,adult,yes
+phmrc,a2_68,text,,adult,yes
+phmrc,a2_68a,text,,adult,yes
+phmrc,a2_68b,text,,adult,yes
+phmrc,a2_69,text,,adult,yes
+phmrc,a2_70,text,,adult,yes
+phmrc,a2_70a,text,,adult,yes
+phmrc,a2_70b,text,,adult,yes
+phmrc,a2_71,text,,adult,yes
+phmrc,a2_72,text,,adult,yes
+phmrc,a2_73,text,,adult,yes
+phmrc,a2_73a,text,,adult,yes
+phmrc,a2_73b,text,,adult,yes
+phmrc,a2_74,text,,adult,yes
+phmrc,a2_75,text,,adult,yes
+phmrc,a2_76,text,,adult,yes
+phmrc,a2_76a,text,,adult,yes
+phmrc,a2_76b,text,,adult,yes
+phmrc,a2_77,text,,adult,yes
+phmrc,a2_78,text,,adult,yes
+phmrc,a2_79,text,,adult,yes
+phmrc,a2_79a,text,,adult,yes
+phmrc,a2_79b,text,,adult,yes
+phmrc,a2_80,text,,adult,yes
+phmrc,a2_81,text,,adult,yes
+phmrc,a2_82,text,,adult,yes
+phmrc,a2_83,text,,adult,yes
+phmrc,a2_83a,text,,adult,yes
+phmrc,a2_83b,text,,adult,yes
+phmrc,a2_84,text,,adult,yes
+phmrc,a2_85,text,,adult,yes
+phmrc,a2_86,text,,adult,yes
+phmrc,a2_86a,text,,adult,yes
+phmrc,a2_86b,text,,adult,yes
+phmrc,a2_87_1,text,,adult,yes
+phmrc,a2_87_10a,text,,adult,yes
+phmrc,a2_87_10b,text,,adult,yes
+phmrc,a2_87_2,text,,adult,yes
+phmrc,a2_87_3,text,,adult,yes
+phmrc,a2_87_4,text,,adult,yes
+phmrc,a2_87_5,text,,adult,yes
+phmrc,a2_87_6,text,,adult,yes
+phmrc,a2_87_7,text,,adult,yes
+phmrc,a2_87_8,text,,adult,yes
+phmrc,a2_87_9,text,,adult,yes
+phmrc,a3_01,text,,adult,yes
+phmrc,a3_02,text,,adult,yes
+phmrc,a3_03,text,,adult,yes
+phmrc,a3_04,text,,adult,yes
+phmrc,a3_05,text,,adult,yes
+phmrc,a3_06,text,,adult,yes
+phmrc,a3_07,text,,adult,yes
+phmrc,a3_08,text,,adult,yes
+phmrc,a3_08a,text,,adult,yes
+phmrc,a3_08b,text,,adult,yes
+phmrc,a3_09,text,,adult,yes
+phmrc,a3_10,text,,adult,yes
+phmrc,a3_11,text,,adult,yes
+phmrc,a3_11a,text,,adult,yes
+phmrc,a3_11b,text,,adult,yes
+phmrc,a3_12,text,,adult,yes
+phmrc,a3_13,text,,adult,yes
+phmrc,a3_14,text,,adult,yes
+phmrc,a3_15,text,,adult,yes
+phmrc,a3_16,text,,adult,yes
+phmrc,a3_16a,text,,adult,yes
+phmrc,a3_16b,text,,adult,yes
+phmrc,a3_17,text,,adult,yes
+phmrc,a3_18,text,,adult,yes
+phmrc,a3_19,text,,adult,yes
+phmrc,a3_20,text,,adult,yes
+phmrc,a4_01,text,,adult,yes
+phmrc,a4_02,text,,adult,yes
+phmrc,a4_02_1,text,,adult,yes
+phmrc,a4_02_2,text,,adult,yes
+phmrc,a4_02_3,text,,adult,yes
+phmrc,a4_02_4,text,,adult,yes
+phmrc,a4_02_5a,text,,adult,yes
+phmrc,a4_02_5b,text,,adult,yes
+phmrc,a4_02_6,text,,adult,yes
+phmrc,a4_02_7,text,,adult,yes
+phmrc,a4_03,text,,adult,yes
+phmrc,a4_04,text,,adult,yes
+phmrc,a4_05,text,,adult,yes
+phmrc,a4_06,text,,adult,yes
+phmrc,a5_01_1,text,,adult,yes
+phmrc,a5_01_2,text,,adult,yes
+phmrc,a5_01_3,text,,adult,yes
+phmrc,a5_01_4,text,,adult,yes
+phmrc,a5_01_5,text,,adult,yes
+phmrc,a5_01_6,text,,adult,yes
+phmrc,a5_01_7,text,,adult,yes
+phmrc,a5_01_8,text,,adult,yes
+phmrc,a5_01_9a,text,,adult,yes
+phmrc,a5_01_9b,text,,adult,yes
+phmrc,a5_02,text,,adult,yes
+phmrc,a5_03,text,,adult,yes
+phmrc,a5_04,text,,adult,yes
+phmrc,a5_04a,text,,adult,yes
+phmrc,a5_04b,text,,adult,yes
+phmrc,a6_01,text,,adult,yes
+phmrc,a6_02_1,text,,adult,yes
+phmrc,a6_02_10,text,,adult,yes
+phmrc,a6_02_11,text,,adult,yes
+phmrc,a6_02_12a,text,,adult,yes
+phmrc,a6_02_13,text,,adult,yes
+phmrc,a6_02_14,text,,adult,yes
+phmrc,a6_02_15,text,,adult,yes
+phmrc,a6_02_2,text,,adult,yes
+phmrc,a6_02_3,text,,adult,yes
+phmrc,a6_02_4,text,,adult,yes
+phmrc,a6_02_5,text,,adult,yes
+phmrc,a6_02_6,text,,adult,yes
+phmrc,a6_02_7,text,,adult,yes
+phmrc,a6_02_8,text,,adult,yes
+phmrc,a6_02_9,text,,adult,yes
+phmrc,a6_03,text,,adult,yes
+phmrc,a6_03b,text,,adult,yes
+phmrc,a6_04,text,,adult,yes
+phmrc,a6_05,text,,adult,yes
+phmrc,a6_06_1d,text,,adult,yes
+phmrc,a6_06_1m,text,,adult,yes
+phmrc,a6_06_1y,text,,adult,yes
+phmrc,a6_06_2d,text,,adult,yes
+phmrc,a6_06_2m,text,,adult,yes
+phmrc,a6_06_2y,text,,adult,yes
+phmrc,a6_07d,text,,adult,yes
+phmrc,a6_07m,text,,adult,yes
+phmrc,a6_07y,text,,adult,yes
+phmrc,a6_08,text,,adult,yes
+phmrc,a6_09,text,,adult,yes
+phmrc,a6_10,text,,adult,yes
+phmrc,a6_11,text,,adult,yes
+phmrc,a6_12,text,,adult,yes
+phmrc,a6_13,text,,adult,yes
+phmrc,a6_14,text,,adult,yes
+phmrc,a6_15,text,,adult,yes
+phmrc,a7_01,text,,adult,yes
+phmrc,c1_01,text,,child neonate,yes
+phmrc,c1_02,text,,child neonate,yes
+phmrc,c1_03,text,,child neonate,yes
+phmrc,c1_04,text,,child neonate,yes
+phmrc,c1_05a,text,,child neonate,yes
+phmrc,c1_06a,text,,child neonate,yes
+phmrc,c1_07,text,,child neonate,yes
+phmrc,c1_08a,text,,child neonate,yes
+phmrc,c1_09,text,,child neonate,yes
+phmrc,c1_10,text,,child neonate,yes
+phmrc,c1_10d,text,,child neonate,yes
+phmrc,c1_10m,text,,child neonate,yes
+phmrc,c1_10y,text,,child neonate,yes
+phmrc,c1_11,text,,child neonate,yes
+phmrc,c1_12,text,,child neonate,yes
+phmrc,c1_13,text,,child neonate,yes
+phmrc,c1_14,text,,child neonate,yes
+phmrc,c1_15,text,,child neonate,yes
+phmrc,c1_16,text,,child neonate,yes
+phmrc,c1_17,text,,child neonate,yes
+phmrc,c1_18,text,,child neonate,yes
+phmrc,c1_19_1,text,,child neonate,yes
+phmrc,c1_19_2,text,,child neonate,yes
+phmrc,c1_19_3,text,,child neonate,yes
+phmrc,c1_19_4a,text,,child neonate,yes
+phmrc,c1_19_5,text,,child neonate,yes
+phmrc,c1_19_6,text,,child neonate,yes
+phmrc,c1_20a,text,,child neonate,yes
+phmrc,c1_21,text,,child neonate,yes
+phmrc,c1_21a,text,,child neonate,yes
+phmrc,c1_22a,text,,child neonate,yes
+phmrc,c1_24,text,,child neonate,yes
+phmrc,c1_24d,text,,child neonate,yes
+phmrc,c1_24m,text,,child neonate,yes
+phmrc,c1_24y,text,,child neonate,yes
+phmrc,c1_25a,text,,child neonate,yes
+phmrc,c1_26,text,,child neonate,yes
+phmrc,c2_01_1,text,,child neonate,yes
+phmrc,c2_01_10,text,,child neonate,yes
+phmrc,c2_01_11,text,,child neonate,yes
+phmrc,c2_01_12,text,,child neonate,yes
+phmrc,c2_01_14,text,,child neonate,yes
+phmrc,c2_01_2,text,,child neonate,yes
+phmrc,c2_01_3,text,,child neonate,yes
+phmrc,c2_01_4,text,,child neonate,yes
+phmrc,c2_01_5,text,,child neonate,yes
+phmrc,c2_01_6,text,,child neonate,yes
+phmrc,c2_01_7,text,,child neonate,yes
+phmrc,c2_01_8,text,,child neonate,yes
+phmrc,c2_01_9,text,,child neonate,yes
+phmrc,c2_02a,text,,child neonate,yes
+phmrc,c2_03,text,,child neonate,yes
+phmrc,c2_04,text,,child neonate,yes
+phmrc,c2_05a,text,,child neonate,yes
+phmrc,c2_06,text,,child neonate,yes
+phmrc,c2_07,text,,child neonate,yes
+phmrc,c2_08a,text,,child neonate,yes
+phmrc,c2_09,text,,child neonate,yes
+phmrc,c2_10a,text,,child neonate,yes
+phmrc,c2_11,text,,child neonate,yes
+phmrc,c2_12,text,,child neonate,yes
+phmrc,c2_13a,text,,child neonate,yes
+phmrc,c2_15a,text,,child neonate,yes
+phmrc,c2_17,text,,child neonate,yes
+phmrc,c2_18,text,,child neonate,yes
+phmrc,c3_01,text,,child neonate,yes
+phmrc,c3_02,text,,child neonate,yes
+phmrc,c3_03_1,text,,child neonate,yes
+phmrc,c3_03_2,text,,child neonate,yes
+phmrc,c3_03_3,text,,child neonate,yes
+phmrc,c3_03_4a,text,,child neonate,yes
+phmrc,c3_03_5,text,,child neonate,yes
+phmrc,c3_03_6,text,,child neonate,yes
+phmrc,c3_04,text,,child neonate,yes
+phmrc,c3_05,text,,child neonate,yes
+phmrc,c3_06,text,,child neonate,yes
+phmrc,c3_07,text,,child neonate,yes
+phmrc,c3_08,text,,child neonate,yes
+phmrc,c3_09,text,,child neonate,yes
+phmrc,c3_10,text,,child neonate,yes
+phmrc,c3_11,text,,child neonate,yes
+phmrc,c3_12,text,,child neonate,yes
+phmrc,c3_13,text,,child neonate,yes
+phmrc,c3_14,text,,child neonate,yes
+phmrc,c3_14a,text,,child neonate,yes
+phmrc,c3_15,text,,child neonate,yes
+phmrc,c3_16,text,,child neonate,yes
+phmrc,c3_17,text,,child neonate,yes
+phmrc,c3_18a,text,,child neonate,yes
+phmrc,c3_19a,text,,child neonate,yes
+phmrc,c3_20,text,,child neonate,yes
+phmrc,c3_21a,text,,child neonate,yes
+phmrc,c3_22a,text,,child neonate,yes
+phmrc,c3_23,text,,child neonate,yes
+phmrc,c3_24,text,,child neonate,yes
+phmrc,c3_25,text,,child neonate,yes
+phmrc,c3_26,text,,child neonate,yes
+phmrc,c3_27a,text,,child neonate,yes
+phmrc,c3_28a,text,,child neonate,yes
+phmrc,c3_29,text,,child neonate,yes
+phmrc,c3_30a,text,,child neonate,yes
+phmrc,c3_31a,text,,child neonate,yes
+phmrc,c3_32,text,,child neonate,yes
+phmrc,c3_33,text,,child neonate,yes
+phmrc,c3_34,text,,child neonate,yes
+phmrc,c3_35,text,,child neonate,yes
+phmrc,c3_36,text,,child neonate,yes
+phmrc,c3_37,text,,child neonate,yes
+phmrc,c3_38,text,,child neonate,yes
+phmrc,c3_39,text,,child neonate,yes
+phmrc,c3_40,text,,child neonate,yes
+phmrc,c3_41,text,,child neonate,yes
+phmrc,c3_42,text,,child neonate,yes
+phmrc,c3_44,text,,child neonate,yes
+phmrc,c3_45a,text,,child neonate,yes
+phmrc,c3_46,text,,child neonate,yes
+phmrc,c3_47,text,,child neonate,yes
+phmrc,c3_48,text,,child neonate,yes
+phmrc,c3_49,text,,child neonate,yes
+phmrc,c4_01,text,,child neonate,yes
+phmrc,c4_02a,text,,child neonate,yes
+phmrc,c4_03,text,,child neonate,yes
+phmrc,c4_04,text,,child neonate,yes
+phmrc,c4_05,text,,child neonate,yes
+phmrc,c4_06,text,,child neonate,yes
+phmrc,c4_07a,text,,child neonate,yes
+phmrc,c4_08a,text,,child neonate,yes
+phmrc,c4_09,text,,child neonate,yes
+phmrc,c4_10a,text,,child neonate,yes
+phmrc,c4_11,text,,child neonate,yes
+phmrc,c4_12,text,,child neonate,yes
+phmrc,c4_13a,text,,child neonate,yes
+phmrc,c4_14,text,,child neonate,yes
+phmrc,c4_15,text,,child neonate,yes
+phmrc,c4_16,text,,child neonate,yes
+phmrc,c4_17a,text,,child neonate,yes
+phmrc,c4_18,text,,child neonate,yes
+phmrc,c4_19a,text,,child neonate,yes
+phmrc,c4_20,text,,child neonate,yes
+phmrc,c4_22,text,,child neonate,yes
+phmrc,c4_23,text,,child neonate,yes
+phmrc,c4_24,text,,child neonate,yes
+phmrc,c4_25,text,,child neonate,yes
+phmrc,c4_26,text,,child neonate,yes
+phmrc,c4_27,text,,child neonate,yes
+phmrc,c4_28,text,,child neonate,yes
+phmrc,c4_29,text,,child neonate,yes
+phmrc,c4_30,text,,child neonate,yes
+phmrc,c4_31_1,text,,child neonate,yes
+phmrc,c4_31_2,text,,child neonate,yes
+phmrc,c4_32,text,,child neonate,yes
+phmrc,c4_33a,text,,child neonate,yes
+phmrc,c4_34,text,,child neonate,yes
+phmrc,c4_35,text,,child neonate,yes
+phmrc,c4_36,text,,child neonate,yes
+phmrc,c4_37a,text,,child neonate,yes
+phmrc,c4_38,text,,child neonate,yes
+phmrc,c4_39,text,,child neonate,yes
+phmrc,c4_40,text,,child neonate,yes
+phmrc,c4_41,text,,child neonate,yes
+phmrc,c4_42,text,,child neonate,yes
+phmrc,c4_43,text,,child neonate,yes
+phmrc,c4_44,text,,child neonate,yes
+phmrc,c4_46,text,,child neonate,yes
+phmrc,c4_47_1,text,,child neonate,yes
+phmrc,c4_47_10,text,,child neonate,yes
+phmrc,c4_47_11,text,,child neonate,yes
+phmrc,c4_47_2,text,,child neonate,yes
+phmrc,c4_47_3,text,,child neonate,yes
+phmrc,c4_47_4,text,,child neonate,yes
+phmrc,c4_47_5,text,,child neonate,yes
+phmrc,c4_47_6,text,,child neonate,yes
+phmrc,c4_47_7,text,,child neonate,yes
+phmrc,c4_47_8a,text,,child neonate,yes
+phmrc,c4_47_9,text,,child neonate,yes
+phmrc,c4_48,text,,child neonate,yes
+phmrc,c4_49,text,,child neonate,yes
+phmrc,c4_49a,text,,child neonate,yes
+phmrc,c5_01,text,,child neonate,yes
+phmrc,c5_02_1,text,,child neonate,yes
+phmrc,c5_02_10,text,,child neonate,yes
+phmrc,c5_02_11a,text,,child neonate,yes
+phmrc,c5_02_12,text,,child neonate,yes
+phmrc,c5_02_13,text,,child neonate,yes
+phmrc,c5_02_14,text,,child neonate,yes
+phmrc,c5_02_2,text,,child neonate,yes
+phmrc,c5_02_3,text,,child neonate,yes
+phmrc,c5_02_4,text,,child neonate,yes
+phmrc,c5_02_5,text,,child neonate,yes
+phmrc,c5_02_6,text,,child neonate,yes
+phmrc,c5_02_7,text,,child neonate,yes
+phmrc,c5_02_8,text,,child neonate,yes
+phmrc,c5_02_9,text,,child neonate,yes
+phmrc,c5_04,text,,child neonate,yes
+phmrc,c5_05,text,,child neonate,yes
+phmrc,c5_06_1d,text,,child neonate,yes
+phmrc,c5_06_1m,text,,child neonate,yes
+phmrc,c5_06_1y,text,,child neonate,yes
+phmrc,c5_06_2d,text,,child neonate,yes
+phmrc,c5_06_2m,text,,child neonate,yes
+phmrc,c5_06_2y,text,,child neonate,yes
+phmrc,c5_07_1a,text,,child neonate,yes
+phmrc,c5_07_2a,text,,child neonate,yes
+phmrc,c5_08d,text,,child neonate,yes
+phmrc,c5_08m,text,,child neonate,yes
+phmrc,c5_08y,text,,child neonate,yes
+phmrc,c5_10,text,,child neonate,yes
+phmrc,c5_11,text,,child neonate,yes
+phmrc,c5_17,text,,child neonate,yes
+phmrc,c5_18,text,,child neonate,yes
+phmrc,c5_19,text,,child neonate,yes
+phmrc,g1_01d,text,,adult child neonate,yes
+phmrc,g1_01m,text,,adult child neonate,yes
+phmrc,g1_01y,text,,adult child neonate,yes
+phmrc,g1_05,text,,adult child neonate,yes
+phmrc,g1_06d,text,,adult child neonate,yes
+phmrc,g1_06m,text,,adult child neonate,yes
+phmrc,g1_06y,text,,adult child neonate,yes
+phmrc,g1_07a,text,,adult child neonate,yes
+phmrc,g1_07b,text,,adult child neonate,yes
+phmrc,g1_07c,text,,adult child neonate,yes
+phmrc,g1_08,text,,adult child neonate,yes
+phmrc,g1_09,text,,adult child neonate,yes
+phmrc,g1_10,text,,adult child neonate,yes
+phmrc,g2_01,text,,adult child neonate,yes
+phmrc,g2_02,text,,adult child neonate,yes
+phmrc,g2_03ad,text,,adult child neonate,yes
+phmrc,g2_03am,text,,adult child neonate,yes
+phmrc,g2_03ay,text,,adult child neonate,yes
+phmrc,g2_03bd,text,,adult child neonate,yes
+phmrc,g2_03bm,text,,adult child neonate,yes
+phmrc,g2_03by,text,,adult child neonate,yes
+phmrc,g2_03cd,text,,adult child neonate,yes
+phmrc,g2_03cm,text,,adult child neonate,yes
+phmrc,g2_03cy,text,,adult child neonate,yes
+phmrc,g2_03dd,text,,adult child neonate,yes
+phmrc,g2_03dm,text,,adult child neonate,yes
+phmrc,g2_03dy,text,,adult child neonate,yes
+phmrc,g2_03ed,text,,adult child neonate,yes
+phmrc,g2_03em,text,,adult child neonate,yes
+phmrc,g2_03ey,text,,adult child neonate,yes
+phmrc,g2_03fd,text,,adult child neonate,yes
+phmrc,g2_03fm,text,,adult child neonate,yes
+phmrc,g2_03fy,text,,adult child neonate,yes
+phmrc,g3_01,text,,adult child neonate,yes
+phmrc,g4_02,text,,adult child neonate,yes
+phmrc,g4_03a,text,,adult child neonate,yes
+phmrc,g4_03b,text,,adult child neonate,yes
+phmrc,g4_04,text,,adult child neonate,yes
+phmrc,g4_05,text,,adult child neonate,yes
+phmrc,g4_06,text,,adult child neonate,yes
+phmrc,g4_07,text,,adult child neonate,yes
+phmrc,g4_08,text,,adult child neonate,yes
+phmrc,g5_01,text,,adult child neonate,yes
+phmrc,g5_01d,text,,adult child neonate,yes
+phmrc,g5_01m,text,,adult child neonate,yes
+phmrc,g5_01y,text,,adult child neonate,yes
+phmrc,g5_02,text,,adult child neonate,yes
+phmrc,g5_03d,text,,adult child neonate,yes
+phmrc,g5_03m,text,,adult child neonate,yes
+phmrc,g5_03y,text,,adult child neonate,yes
+phmrc,g5_04a,text,,adult child neonate,yes
+phmrc,g5_04b,text,,adult child neonate,yes
+phmrc,g5_04c,text,,adult child neonate,yes
+phmrc,g5_05,text,,adult child neonate,yes
+phmrc,g5_06a,text,,adult child neonate,yes
+phmrc,g5_06b,text,,adult child neonate,yes
+phmrc,g5_07,text,,adult child neonate,yes
+phmrc,g5_08,text,,adult child neonate,yes
+interva4,elder,one,y n .,4.03,yes
+interva4,midage,one,y n .,4.03,yes
+interva4,adult,one,y n .,4.03,yes
+interva4,child,one,y n .,4.03,yes
+interva4,under5,one,y n .,4.03,yes
+interva4,infant,one,y n .,4.03,yes
+interva4,neonate,one,y n .,4.03,yes
+interva4,male,one,y n .,4.03,yes
+interva4,female,one,y n .,4.03,yes
+interva4,magegp1,one,y n .,4.03,yes
+interva4,magegp2,one,y n .,4.03,yes
+interva4,magegp3,one,y n .,4.03,yes
+interva4,died_d1,one,y n .,4.03,yes
+interva4,died_d23,one,y n .,4.03,yes
+interva4,died_d36,one,y n .,4.03,yes
+interva4,died_w1,one,y n .,4.03,yes
+interva4,acute,one,y n .,4.03,yes
+interva4,chronic,one,y n .,4.03,yes
+interva4,sudden,one,y n .,4.03,yes
+interva4,wet_seas,one,y n .,4.03,yes
+interva4,dry_seas,one,y n .,4.03,yes
+interva4,heart_dis,one,y n .,4.03,yes
+interva4,tuber,one,y n .,4.03,yes
+interva4,hiv_aids,one,y n .,4.03,yes
+interva4,hypert,one,y n .,4.03,yes
+interva4,diabetes,one,y n .,4.03,yes
+interva4,asthma,one,y n .,4.03,yes
+interva4,epilepsy,one,y n .,4.03,yes
+interva4,cancer,one,y n .,4.03,yes
+interva4,copd,one,y n .,4.03,yes
+interva4,dement,one,y n .,4.03,yes
+interva4,depress,one,y n .,4.03,yes
+interva4,stroke,one,y n .,4.03,yes
+interva4,sickle,one,y n .,4.03,yes
+interva4,kidney_dis,one,y n .,4.03,yes
+interva4,liver_dis,one,y n .,4.03,yes
+interva4,measles,one,y n .,4.03,yes
+interva4,men_con,one,y n .,4.03,yes
+interva4,mencon3,one,y n .,4.03,yes
+interva4,malaria,one,y n .,4.03,yes
+interva4,malarneg,one,y n .,4.03,yes
+interva4,fever,one,y n .,4.03,yes
+interva4,ac_fever,one,y n .,4.03,yes
+interva4,ch_fever,one,y n .,4.03,yes
+interva4,night_sw,one,y n .,4.03,yes
+interva4,cough,one,y n .,4.03,yes
+interva4,ac_cough,one,y n .,4.03,yes
+interva4,ch_cough,one,y n .,4.03,yes
+interva4,pr_cough,one,y n .,4.03,yes
+interva4,bl_cough,one,y n .,4.03,yes
+interva4,whoop,one,y n .,4.03,yes
+interva4,breath,one,y n .,4.03,yes
+interva4,rapid_br,one,y n .,4.03,yes
+interva4,ac_rpbr,one,y n .,4.03,yes
+interva4,ch_rpbr,one,y n .,4.03,yes
+interva4,br_less,one,y n .,4.03,yes
+interva4,ac_brl,one,y n .,4.03,yes
+interva4,ch_brl,one,y n .,4.03,yes
+interva4,exert_br,one,y n .,4.03,yes
+interva4,lying_br,one,y n .,4.03,yes
+interva4,chest_in,one,y n .,4.03,yes
+interva4,wheeze,one,y n .,4.03,yes
+interva4,ch_pain,one,y n .,4.03,yes
+interva4,yellow,one,y n .,4.03,yes
+interva4,diarr,one,y n .,4.03,yes
+interva4,ac_diarr,one,y n .,4.03,yes
+interva4,pe_diarr,one,y n .,4.03,yes
+interva4,ch_diarr,one,y n .,4.03,yes
+interva4,bl_diarr,one,y n .,4.03,yes
+interva4,vomiting,one,y n .,4.03,yes
+interva4,bl_vomit,one,y n .,4.03,yes
+interva4,abdom,one,y n .,4.03,yes
+interva4,abd_pain,one,y n .,4.03,yes
+interva4,ac_abdp,one,y n .,4.03,yes
+interva4,ch_abdp,one,y n .,4.03,yes
+interva4,swe_abd,one,y n .,4.03,yes
+interva4,ac_swab,one,y n .,4.03,yes
+interva4,ch_swab,one,y n .,4.03,yes
+interva4,abd_mass,one,y n .,4.03,yes
+interva4,ac_abdm,one,y n .,4.03,yes
+interva4,ch_abdm,one,y n .,4.03,yes
+interva4,headache,one,y n .,4.03,yes
+interva4,skin,one,y n .,4.03,yes
+interva4,sk_les,one,y n .,4.03,yes
+interva4,sk_feet,one,y n .,4.03,yes
+interva4,rash,one,y n .,4.03,yes
+interva4,ac_rash,one,y n .,4.03,yes
+interva4,ch_rash,one,y n .,4.03,yes
+interva4,measrash,one,y n .,4.03,yes
+interva4,herpes,one,y n .,4.03,yes
+interva4,stiff_neck,one,y n .,4.03,yes
+interva4,ac_stnk,one,y n .,4.03,yes
+interva4,ch_stnk,one,y n .,4.03,yes
+interva4,coma,one,y n .,4.03,yes
+interva4,co_ons,one,y n .,4.03,yes
+interva4,convul,one,y n .,4.03,yes
+interva4,ac_conv,one,y n .,4.03,yes
+interva4,ch_conv,one,y n .,4.03,yes
+interva4,unc_con,one,y n .,4.03,yes
+interva4,urine,one,y n .,4.03,yes
+interva4,uri_ret,one,y n .,4.03,yes
+interva4,exc_urine,one,y n .,4.03,yes
+interva4,uri_haem,one,y n .,4.03,yes
+interva4,wt_loss,one,y n .,4.03,yes
+interva4,wasting,one,y n .,4.03,yes
+interva4,or_cand,one,y n .,4.03,yes
+interva4,rigidity,one,y n .,4.03,yes
+interva4,swell,one,y n .,4.03,yes
+interva4,swe_oral,one,y n .,4.03,yes
+interva4,swe_neck,one,y n .,4.03,yes
+interva4,swe_armp,one,y n .,4.03,yes
+interva4,swe_breast,one,y n .,4.03,yes
+interva4,swe_gen,one,y n .,4.03,yes
+interva4,swe_oth,one,y n .,4.03,yes
+interva4,swe_legs,one,y n .,4.03,yes
+interva4,anaemia,one,y n .,4.03,yes
+interva4,exc_drink,one,y n .,4.03,yes
+interva4,hair,one,y n .,4.03,yes
+interva4,paral_one,one,y n .,4.03,yes
+interva4,eye_sunk,one,y n .,4.03,yes
+interva4,bl_orif,one,y n .,4.03,yes
+interva4,vb_bet,one,y n .,4.03,yes
+interva4,vb_men,one,y n .,4.03,yes
+interva4,vb_after,one,y n .,4.03,yes
+interva4,diff_sw,one,y n .,4.03,yes
+interva4,not_preg,one,y n .,4.03,yes
+interva4,pregnant,one,y n .,4.03,yes
+interva4,del_6wks,one,y n .,4.03,yes
+interva4,pend_6w,one,y n .,4.03,yes
+interva4,first_p,one,y n .,4.03,yes
+interva4,more4,one,y n .,4.03,yes
+interva4,cs_prev,one,y n .,4.03,yes
+interva4,multip,one,y n .,4.03,yes
+interva4,lab_24,one,y n .,4.03,yes
+interva4,died_lab,one,y n .,4.03,yes
+interva4,death_24,one,y n .,4.03,yes
+interva4,baby_al,one,y n .,4.03,yes
+interva4,breast_fd,one,y n .,4.03,yes
+interva4,del_fac,one,y n .,4.03,yes
+interva4,del_home,one,y n .,4.03,yes
+interva4,del_else,one,y n .,4.03,yes
+interva4,prof_ass,one,y n .,4.03,yes
+interva4,del_norm,one,y n .,4.03,yes
+interva4,del_ass,one,y n .,4.03,yes
+interva4,del_cs,one,y n .,4.03,yes
+interva4,baby_pos,one,y n .,4.03,yes
+interva4,mon_early,one,y n .,4.03,yes
+interva4,hyster,one,y n .,4.03,yes
+interva4,bpr_preg,one,y n .,4.03,yes
+interva4,fit_preg,one,y n .,4.03,yes
+interva4,vis_bl,one,y n .,4.03,yes
+interva4,bleed,one,y n .,4.03,yes
+interva4,e_bleed,one,y n .,4.03,yes
+interva4,s_bleed,one,y n .,4.03,yes
+interva4,d_bleed,one,y n .,4.03,yes
+interva4,p_bleed,one,y n .,4.03,yes
+interva4,placent_r,one,y n .,4.03,yes
+interva4,disch_sm,one,y n .,4.03,yes
+interva4,term_att,one,y n .,4.03,yes
+interva4,abort,one,y n .,4.03,yes
+interva4,born_early,one,y n .,4.03,yes
+interva4,born_3437,one,y n .,4.03,yes
+interva4,born_38,one,y n .,4.03,yes
+interva4,ab_size,one,y n .,4.03,yes
+interva4,born_small,one,y n .,4.03,yes
+interva4,born_big,one,y n .,4.03,yes
+interva4,twin,one,y n .,4.03,yes
+interva4,comdel,one,y n .,4.03,yes
+interva4,cord,one,y n .,4.03,yes
+interva4,waters,one,y n .,4.03,yes
+interva4,move_lb,one,y n .,4.03,yes
+interva4,cyanosis,one,y n .,4.03,yes
+interva4,baby_br,one,y n .,4.03,yes
+interva4,born_nobr,one,y n .,4.03,yes
+interva4,cried,one,y n .,4.03,yes
+interva4,no_life,one,y n .,4.03,yes
+interva4,mushy,one,y n .,4.03,yes
+interva4,fed_d1,one,y n .,4.03,yes
+interva4,st_suck,one,y n .,4.03,yes
+interva4,ab_posit,one,y n .,4.03,yes
+interva4,conv_d1,one,y n .,4.03,yes
+interva4,conv_d2,one,y n .,4.03,yes
+interva4,arch_b,one,y n .,4.03,yes
+interva4,font_hi,one,y n .,4.03,yes
+interva4,font_lo,one,y n .,4.03,yes
+interva4,unw_d1,one,y n .,4.03,yes
+interva4,unw_d2,one,y n .,4.03,yes
+interva4,cold,one,y n .,4.03,yes
+interva4,umbinf,one,y n .,4.03,yes
+interva4,b_yellow,one,y n .,4.03,yes
+interva4,devel,one,y n .,4.03,yes
+interva4,born_malf,one,y n .,4.03,yes
+interva4,mlf_bk,one,y n .,4.03,yes
+interva4,mlf_lh,one,y n .,4.03,yes
+interva4,mlf_sh,one,y n .,4.03,yes
+interva4,mttv,one,y n .,4.03,yes
+interva4,b_norm,one,y n .,4.03,yes
+interva4,b_assist,one,y n .,4.03,yes
+interva4,b_caes,one,y n .,4.03,yes
+interva4,b_first,one,y n .,4.03,yes
+interva4,b_more4,one,y n .,4.03,yes
+interva4,b_mbpr,one,y n .,4.03,yes
+interva4,b_msmds,one,y n .,4.03,yes
+interva4,b_mcon,one,y n .,4.03,yes
+interva4,b_mbvi,one,y n .,4.03,yes
+interva4,b_mvbl,one,y n .,4.03,yes
+interva4,b_bfac,one,y n .,4.03,yes
+interva4,b_bhome,one,y n .,4.03,yes
+interva4,b_bway,one,y n .,4.03,yes
+interva4,b_bprof,one,y n .,4.03,yes
+interva4,injury,one,y n .,4.03,yes
+interva4,traffic,one,y n .,4.03,yes
+interva4,o_trans,one,y n .,4.03,yes
+interva4,fall,one,y n .,4.03,yes
+interva4,drown,one,y n .,4.03,yes
+interva4,fire,one,y n .,4.03,yes
+interva4,assault,one,y n .,4.03,yes
+interva4,venom,one,y n .,4.03,yes
+interva4,force,one,y n .,4.03,yes
+interva4,poison,one,y n .,4.03,yes
+interva4,inflict,one,y n .,4.03,yes
+interva4,suicide,one,y n .,4.03,yes
+interva4,alcohol,one,y n .,4.03,yes
+interva4,smoking,one,y n .,4.03,yes
+interva4,married,one,y n .,4.03,yes
+interva4,vaccin,one,y n .,4.03,yes
+interva4,treat,one,y n .,4.03,yes
+interva4,t_ort,one,y n .,4.03,yes
+interva4,t_iv,one,y n .,4.03,yes
+interva4,blood_tr,one,y n .,4.03,yes
+interva4,t_ngt,one,y n .,4.03,yes
+interva4,antib_i,one,y n .,4.03,yes
+interva4,surgery,one,y n .,4.03,yes
+interva4,sur_1m,one,y n .,4.03,yes
+interva4,disch,one,y n .,4.03,yes
+interva4,shospf,one,y n .,4.03,yes
+interva4,strans,one,y n .,4.03,yes
+interva4,sadmit,one,y n .,4.03,yes
+interva4,streat,one,y n .,4.03,yes
+interva4,smedic,one,y n .,4.03,yes
+interva4,smore2,one,y n .,4.03,yes
+interva4,sdoubt,one,y n .,4.03,yes
+interva4,stradm,one,y n .,4.03,yes
+interva4,smobph,one,y n .,4.03,yes
+interva4,scosts,one,y n .,4.03,yes

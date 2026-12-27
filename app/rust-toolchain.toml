@@ -1,0 +1,5 @@
+# Pinned stable toolchain (the same as lifex). Bump it deliberately, in its own commit.
+[toolchain]
+channel = "1.100.1"
+components = ["clippy", "rustfmt"]
+profile = "minimal"

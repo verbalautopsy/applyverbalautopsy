@@ -1,0 +1,15 @@
+[package]
+name = "ava-package"
+description = "Makes AVA's installers, the same way on a Mac, on Windows, on Linux and in GitHub Actions"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+sha2 = "0.11"

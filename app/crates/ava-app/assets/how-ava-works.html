@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Samuel J. Clark">
+<meta name="dcterms.date" content="2026-12-23">
+
+<title>How AVA works</title>
+<style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+width: 0.8em;
+margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
+}
+
+div.csl-bib-body { }
+div.csl-entry {
+clear: both;
+}
+.hanging-indent div.csl-entry {
+margin-left:2em;
+text-indent:-2em;
+}
+div.csl-left-margin {
+min-width:2em;
+float:left;
+}
+div.csl-right-inline {
+margin-left:2em;
+padding-left:1em;
+}
+div.csl-indent {
+margin-left: 2em;
+}</style>
+
+
+
+
+<style type="text/css">
+html { color-scheme: light; }
+body { font: 17px/1.6 system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #1f2933;
+background: #fff; margin: 0 auto; max-width: 58rem; padding: 1.5rem; }
+h1, h2, h3 { line-height: 1.25; margin: 2.2rem 0 .6rem; }
+h1 { font-size: 1.6rem; border-bottom: 1px solid #c9d1d9; padding-bottom: .3rem; }
+h1.title { font-size: 2.1rem; border: 0; margin: 1rem 0 0; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.05rem; }
+.subtitle, .author, .date { margin: .2rem 0; color: #52606d; }
+a { color: #1f5f8b; }
+nav#TOC { background: #f8fafb; border: 1px solid #c9d1d9; border-radius: 4px; margin: 1.5rem 0; padding: .6rem 1rem; }
+nav#TOC h2 { font-size: 1rem; margin: 0; }
+nav#TOC ul { list-style: none; margin: .2rem 0; padding-left: 1rem; }
+nav#TOC > ul { columns: 2; padding: 0; }
+nav#TOC li { break-inside: avoid; }
+nav#TOC a { text-decoration: none; }
+.header-section-number { padding-right: .5em; }
+code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; }
+table { border-collapse: collapse; margin: 1rem 0; width: 100%; }
+th, td { padding: .35rem .6rem; border-bottom: 1px solid #d9e0e6; vertical-align: top; }
+thead th { border-bottom: 2px solid #9aa5b1; }
+figure { margin: 1rem 0; }
+figcaption, caption { color: #52606d; font-size: .94rem; text-align: left; margin-bottom: .4rem; }
+.csl-entry { margin-bottom: .6rem; padding-left: 1.5rem; text-indent: -1.5rem; }
+@media (max-width: 40rem) { nav#TOC > ul { columns: 1; } }
+@media print { nav#TOC { display: none; } }
+.algorithm { border: 1px solid #c9d1d9; border-left: 4px solid #1f5f8b; border-radius: 4px;
+background: #f8fafb; padding: .7rem 1rem .4rem; margin: 1.4rem 0; overflow-x: auto; }
+.algorithm .line-block { line-height: 1.75; font-size: .97rem; white-space: normal; }
+.algorithm > p:first-child { border-bottom: 1px solid #c9d1d9; padding-bottom: .4rem; margin-bottom: .6rem; }
+.pending { border-left: 4px solid #b7791f; background: #fffaf0; padding: .6rem 1rem; margin: 1rem 0; }
+table { font-size: .94rem; }
+math[display="block"] { margin: .8rem 0; font-size: .96em; }
+p:has(> math[display="block"]), span:has(> math[display="block"]) { display: block; overflow-x: auto; }
+.quarto-float table td, .quarto-float table th { text-align: left; }
+th { text-align: left; }
+
+figure.quarto-float { overflow-x: auto; }
+td code { overflow-wrap: anywhere; }
+</style>
+</head>
+
+<body>
+
+
+<header id="title-block-header">
+<h1 class="title">How AVA works</h1>
+<p class="subtitle">The algorithms in AVA 0.0.5, from the data file to the causes of death</p>
+<p class="author">Samuel J. Clark</p>
+
+<p class="date">2026-12-23</p>
+</header>
+
+<nav id="TOC" role="doc-toc" aria-labelledby="toc-title">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-notation" id="toc-sec-notation"><span class="header-section-number">1</span> Notation</a></li>
+  <li><a href="#sec-identify" id="toc-sec-identify"><span class="header-section-number">2</span> Identification: what is this file?</a></li>
+  <li><a href="#sec-convert" id="toc-sec-convert"><span class="header-section-number">3</span> Conversion: from questionnaire to indicators</a>
+  <ul>
+  <li><a href="#what-the-existing-software-does" id="toc-what-the-existing-software-does"><span class="header-section-number">3.1</span> What the existing software does</a></li>
+  <li><a href="#where-ava-differs-and-why" id="toc-where-ava-differs-and-why"><span class="header-section-number">3.2</span> Where AVA differs, and why</a></li>
+  </ul></li>
+  <li><a href="#sec-check" id="toc-sec-check"><span class="header-section-number">4</span> Data check</a>
+  <ul>
+  <li><a href="#what-the-existing-software-does-1" id="toc-what-the-existing-software-does-1"><span class="header-section-number">4.1</span> What the existing software does</a></li>
+  <li><a href="#where-ava-differs-and-why-1" id="toc-where-ava-differs-and-why-1"><span class="header-section-number">4.2</span> Where AVA differs, and why</a></li>
+  <li><a href="#sec-rule-limits" id="toc-sec-rule-limits"><span class="header-section-number">4.3</span> Known limits of the rules themselves</a></li>
+  </ul></li>
+  <li><a href="#sec-interva" id="toc-sec-interva"><span class="header-section-number">5</span> InterVA5</a>
+  <ul>
+  <li><a href="#model" id="toc-model"><span class="header-section-number">5.1</span> Model</a></li>
+  <li><a href="#from-probabilities-to-results" id="toc-from-probabilities-to-results"><span class="header-section-number">5.2</span> From probabilities to results</a></li>
+  <li><a href="#what-the-existing-software-does-2" id="toc-what-the-existing-software-does-2"><span class="header-section-number">5.3</span> What the existing software does</a></li>
+  <li><a href="#where-ava-differs-and-why-2" id="toc-where-ava-differs-and-why-2"><span class="header-section-number">5.4</span> Where AVA differs, and why</a></li>
+  </ul></li>
+  <li><a href="#sec-insilico" id="toc-sec-insilico"><span class="header-section-number">6</span> InSilicoVA</a>
+  <ul>
+  <li><a href="#model-1" id="toc-model-1"><span class="header-section-number">6.1</span> Model</a></li>
+  <li><a href="#sec-outside" id="toc-sec-outside"><span class="header-section-number">6.2</span> Deaths and causes handled outside the model</a></li>
+  <li><a href="#estimation" id="toc-estimation"><span class="header-section-number">6.3</span> Estimation</a></li>
+  <li><a href="#sec-convergence" id="toc-sec-convergence"><span class="header-section-number">6.4</span> Run length and convergence</a></li>
+  <li><a href="#results" id="toc-results"><span class="header-section-number">6.5</span> Results</a></li>
+  </ul></li>
+  <li><a href="#sec-sizes" id="toc-sec-sizes"><span class="header-section-number">7</span> How far the results are from the existing software’s</a></li>
+  <li><a href="#sec-known" id="toc-sec-known"><span class="header-section-number">8</span> How close the results are to known causes</a></li>
+  <li><a href="#sec-limits" id="toc-sec-limits"><span class="header-section-number">9</span> What the results do not tell you</a></li>
+  <li><a href="#references" id="toc-references">References</a></li>
+  </ul>
+</nav>
+<p>AVA reads verbal autopsy interviews collected with the WHO 2016 questionnaire <span class="citation" data-cites="nichols2018">(<a href="#ref-nichols2018" role="doc-biblioref">Nichols et al. 2018</a>)</span> or the WHO 2012 questionnaire <span class="citation" data-cites="leitao2013">(<a href="#ref-leitao2013" role="doc-biblioref"><span class="nocase">Leitao et al.</span> 2013</a>)</span>, and files already converted to the methods’ own yes/no indicators. It estimates causes of death with two published methods: InterVA5 <span class="citation" data-cites="byass2019">(<a href="#ref-byass2019" role="doc-biblioref">Byass et al. 2019</a>)</span> and InSilicoVA <span class="citation" data-cites="mccormick2016">(<a href="#ref-mccormick2016" role="doc-biblioref">McCormick et al. 2016</a>)</span>. This page states what it computes, and what the existing software computes in the same place. With the tables that come with AVA’s source code (<a href="#tbl-tables" class="quarto-xref">Table 2</a>), you can work out the same results, for InSilicoVA up to the chance in its random numbers. The words <strong>AVA differs</strong> mark each place where AVA does something else.</p>
+<p>AVA builds on the following work, and would not exist without it.</p>
+<ul>
+<li>The WHO verbal autopsy questionnaires are the work of the World Health Organization and its partners <span class="citation" data-cites="nichols2018">(<a href="#ref-nichols2018" role="doc-biblioref">Nichols et al. 2018</a>)</span>. They gave verbal autopsy an international standard that automated methods can analyse.</li>
+<li>InterVA is the work of Peter Byass and colleagues <span class="citation" data-cites="byass2012 byass2019">(<a href="#ref-byass2012" role="doc-biblioref">Byass et al. 2012</a>, <a href="#ref-byass2019" role="doc-biblioref">2019</a>)</span>: the model, the probbase, built from expert judgement and data, and the rules of the data check, freely available and used around the world.</li>
+<li>InSilicoVA is the work of Tyler McCormick, Zehang Richard Li, Clara Calvert, Amelia Crampin, Kathleen Kahn and Samuel Clark <span class="citation" data-cites="mccormick2016">(<a href="#ref-mccormick2016" role="doc-biblioref">McCormick et al. 2016</a>)</span>: a probabilistic model of all the deaths together, which gives probabilities for each death and CSMFs with their uncertainty.</li>
+<li>The openVA software <span class="citation" data-cites="li2023">(<a href="#ref-li2023" role="doc-biblioref">Li et al. 2023</a>)</span> is the work of the openVA Team, with Zehang Richard Li as lead maintainer. It put these methods into open, documented packages that anyone can use, read and check, which made this page possible. The R packages InterVA5 (authors: Zehang Li, Jason Thomas, Peter Byass, Tyler McCormick, Matthew Boyas and Sam Clark) and InSilicoVA (Zehang Richard Li, Tyler McCormick and Sam Clark); the Python packages behind pyOpenVA (Jason Thomas and Sherry Zhao); and pyCrossVA (ekarpinskiMITRE, pkmitre, owentrigueros, Peter Choi, Yue Chu and Jason Thomas), each as the package’s own description names them.</li>
+</ul>
+<p>On this page, “the existing software” is that software as we read it in its source code:</p>
+<ul>
+<li>in R, the packages InterVA5 1.1.4 (the version on GitHub) and InSilicoVA 1.4.2 (whose sampler is written in Java);</li>
+<li>the desktop program pyOpenVA, which converts files with pyCrossVA 1.01 and runs Python versions of the same two methods. Where we speak of it and not of R, we say pyOpenVA.</li>
+</ul>
+<p>Each section gives the method and what AVA does, then what the existing software does, then where AVA does something else and why. We could make many of these choices only because the existing software was there to learn from. Boxes numbered with an E, such as Algorithm 3E, describe the existing software. The effect of a difference on the results is given where we have measured it.</p>
+<p>Every run follows the same path:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">data file</mtext><mspace width="0.278em"></mspace><mover><mo>→</mo><mtext mathvariant="normal">identify</mtext></mover><mspace width="0.278em"></mspace><mtext mathvariant="normal">known questionnaire</mtext><mspace width="0.278em"></mspace><mover><mo>→</mo><mtext mathvariant="normal">convert</mtext></mover><mspace width="0.278em"></mspace><mtext mathvariant="normal">353 yes/no indicators</mtext><mspace width="0.278em"></mspace><mover><mo>→</mo><mtext mathvariant="normal">check</mtext></mover><mspace width="0.278em"></mspace><mtext mathvariant="normal">consistent answers</mtext><mspace width="0.278em"></mspace><munderover><mo>→</mo><mtext mathvariant="normal">or InSilicoVA</mtext><mtext mathvariant="normal">InterVA5</mtext></munderover><mspace width="0.278em"></mspace><mtext mathvariant="normal">causes of death</mtext></mrow><annotation encoding="application/x-tex">
+\text{data file}
+\;\xrightarrow{\text{identify}}\; \text{known questionnaire}
+\;\xrightarrow{\text{convert}}\; \text{353 yes/no indicators}
+\;\xrightarrow{\text{check}}\; \text{consistent answers}
+\;\xrightarrow[\text{or InSilicoVA}]{\text{InterVA5}}\; \text{causes of death}
+</annotation></semantics></math></p>
+<p>The causes are given for each death and for the population.</p>
+<h1 data-number="1" id="sec-notation"><span class="header-section-number">1</span> Notation</h1>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 75%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">i = 1,\dots,n</annotation></semantics></math></td>
+<td>deaths</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>J</mi></mrow><annotation encoding="application/x-tex">j = 1,\dots,J</annotation></semantics></math></td>
+<td>indicators, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mn>353</mn></mrow><annotation encoding="application/x-tex">J = 353</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">c = 1,\dots,C</annotation></semantics></math></td>
+<td>causes of death, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>61</mn></mrow><annotation encoding="application/x-tex">C = 61</annotation></semantics></math>, of which 11 are external causes (injuries)</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mi>⌀</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">x_{ij} \in \{1, 0, \varnothing\}</annotation></semantics></math></td>
+<td>answer: yes, no, missing</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mi>⌀</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">s_{ij} \in \{1, 0, \varnothing\}</annotation></semantics></math></td>
+<td>the same answer as <em>evidence</em>: 1 if it is the answer the probbase grades</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mrow><mi>j</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">g_{jc}</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mrow><mi>j</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">q_{jc}</annotation></semantics></math></td>
+<td>the probbase’s grade for indicator <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> and cause <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>, and its value</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>c</mi></msub><annotation encoding="application/x-tex">p_c</annotation></semantics></math></td>
+<td>the probbase’s prior probability of cause <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>, before any answer is known</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>π</mi><mi>c</mi></msub><annotation encoding="application/x-tex">\pi_c</annotation></semantics></math></td>
+<td>the cause-specific mortality fraction (CSMF) of cause <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>: the fraction of the deaths that it caused</td>
+</tr>
+</tbody>
+</table>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn mathvariant="bold">𝟏</mn><mo stretchy="false" form="prefix">[</mo><mi>⋅</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\mathbf 1[\cdot]</annotation></semantics></math> is 1 if what is in the brackets is true, and 0 if not. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>#</mi><annotation encoding="application/x-tex">\#</annotation></semantics></math> counts, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>⋅</mi><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor\cdot\rfloor</annotation></semantics></math> rounds down, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>←</mo><annotation encoding="application/x-tex">\leftarrow</annotation></semantics></math> means “becomes”.</p>
+<p>The <strong>probbase</strong> is InterVA5’s table, version 19, of how likely each indicator is among deaths from each cause. Most of it is expert judgement. For 89 indicators that the WHO 2012 questionnaire did not have, its authors set the values mainly from a random half of a large collection of hospital deaths with known causes <span class="citation" data-cites="byass2019">(<a href="#ref-byass2019" role="doc-biblioref">Byass et al. 2019</a>)</span>. Both methods use the probbase. Its 15 grades have these values:</p>
+<div id="tbl-grades" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-grades-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 1: The grades and their values
+</figcaption>
+<div aria-describedby="tbl-grades-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>I</th>
+<th>A+</th>
+<th>A</th>
+<th>A−</th>
+<th>B+</th>
+<th>B</th>
+<th>B−</th>
+<th>C+</th>
+<th>C</th>
+<th>C−</th>
+<th>D+</th>
+<th>D</th>
+<th>D−</th>
+<th>E</th>
+<th>N</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>0.8</td>
+<td>0.5</td>
+<td>0.2</td>
+<td>0.1</td>
+<td>0.05</td>
+<td>0.02</td>
+<td>0.01</td>
+<td>0.005</td>
+<td>0.002</td>
+<td>0.001</td>
+<td>0.0005</td>
+<td>0.0001</td>
+<td>0.00001</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>For 22 indicators the graded answer is “no” (for example, “did the baby ever cry?”). For those, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">s_{ij} = 1 - x_{ij}</annotation></semantics></math>. For all others, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">s_{ij} = x_{ij}</annotation></semantics></math>. Missing stays missing.</p>
+<p><strong>AVA differs:</strong> it uses a revised probbase. Of its cells, 38 are changed, in two indicators:</p>
+<ul>
+<li>One cell was blank: the grade of convulsions (<code>i220o</code>) for the circumstance “culture”. It is N, as InterVA5 reads it.</li>
+<li>“Complications in the last 3 months of the pregnancy” (<code>i368o</code>) was N for every cause that an infant of 1 to 11 months can have, except one. A “yes” then ruled out nearly everything. For these 37 causes the grade is now E, the smallest above N.</li>
+</ul>
+<p>No other expert grade is changed. Some rules of the data check are revised too (<a href="#sec-rule-limits" class="quarto-xref">Section 4.3</a>).</p>
+<p>One question, on heavy bleeding after a delivery or an abortion (<code>i329o</code>), is graded as if it were about deliveries only, and AVA keeps those grades as published. A “yes” rules out abortion and ectopic pregnancy as the cause in InterVA5, and all but rules them out in InSilicoVA. One of InterVA5’s own rules sets the answer aside if the woman did not die during labour or delivery (<code>i312o</code> “no”), and AVA does the same where an abortion is recorded, as it does for three more questions about a delivery with such grades. AVA marks every other death whose interview records an abortion with such bleeding.</p>
+<p>The rest of what a program needs is in tables, each a plain text file:</p>
+<div id="tbl-tables" class="quarto-float quarto-figure quarto-figure-center" data-tbl-colwidths="[45,55]">
+<figure class="quarto-float quarto-float-tbl">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 2: The tables AVA is built with
+</figcaption>
+<div aria-describedby="tbl-tables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<colgroup>
+<col style="width: 45%">
+<col style="width: 55%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">File in AVA’s source code</th>
+<th style="text-align: left;">What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>data/interva5/probbase_ava.csv</code></td>
+<td style="text-align: left;">The probbase: the grades, the answer that is graded and, in the first row, the priors</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>data/interva5/probbase_ava_changes.csv</code></td>
+<td style="text-align: left;">The 38 changed cells, with the old and the new grade, and a number for the reason: <code>DR-010</code> for the blank cell, <code>DR-042</code> for the other 37 (both reasons are above)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>data/check/rules.csv</code></td>
+<td style="text-align: left;">The rules of the data check, and whether the WHO 2016 questionnaire supports each</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>data/conversion/rules.csv</code>, <code>codes.csv</code></td>
+<td style="text-align: left;">The rule for each indicator and questionnaire; the numbers that stand for “don’t know” and “refused”</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>data/instruments/fields.csv</code></td>
+<td style="text-align: left;">The questions of each questionnaire and their valid answers</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<h1 data-number="2" id="sec-identify"><span class="header-section-number">2</span> Identification: what is this file?</h1>
+<p>Before anything else, AVA works out which questionnaire produced the file and whether the file is sound. It compares the file with a description of each questionnaire version <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> it knows: the fields <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>v</mi></msub><annotation encoding="application/x-tex">F_v</annotation></semantics></math>, and the valid answers to each. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> be the file’s columns that hold a field of any questionnaire. Capitals, and the names of groups that some programs put before a column’s name, do not matter. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>v</mi></msub><mo>⊂</mo><msub><mi>F</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">U_v \subset F_v</annotation></semantics></math> be the fields AVA uses. Three proportions measure the match:</p>
+<p><span id="eq-identify"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>v</mi></msub><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><mi>K</mi><mo>∩</mo><msub><mi>F</mi><mi>v</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow><mrow><mo stretchy="false" form="prefix">|</mo><mi>K</mi><mo>∪</mo><msub><mi>F</mi><mi>v</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow></mfrac><mspace width="0.278em"></mspace><mtext mathvariant="normal">(fit)</mtext><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>S</mi><mi>v</mi></msub><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><mi>K</mi><mo>∩</mo><msub><mi>U</mi><mi>v</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>U</mi><mi>v</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow></mfrac><mspace width="0.278em"></mspace><mtext mathvariant="normal">(used fields found)</mtext><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>V</mi><mi>v</mi></msub><mo>=</mo><mfrac><mrow><mi>#</mi><mo stretchy="false" form="prefix">{</mo><mrow><mtext mathvariant="normal">valid answers in </mtext><mspace width="0.333em"></mspace></mrow><mi>K</mi><mo>∩</mo><msub><mi>F</mi><mi>v</mi></msub><mo stretchy="false" form="postfix">}</mo></mrow><mrow><mi>#</mi><mo stretchy="false" form="prefix">{</mo><mrow><mtext mathvariant="normal">answers in </mtext><mspace width="0.333em"></mspace></mrow><mi>K</mi><mo>∩</mo><msub><mi>F</mi><mi>v</mi></msub><mo stretchy="false" form="postfix">}</mo></mrow></mfrac><mspace width="0.278em"></mspace><mtext mathvariant="normal">(answers that are valid)</mtext><mi>.</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+R_v = \frac{|K \cap F_v|}{|K \cup F_v|} \;\text{(fit)},
+\qquad
+S_v = \frac{|K \cap U_v|}{|U_v|} \;\text{(used fields found)},
+\qquad
+V_v = \frac{\#\{\text{valid answers in } K \cap F_v\}}
+{\#\{\text{answers in } K \cap F_v\}} \;\text{(answers that are valid)}.
+ \qquad(1)</annotation></semantics></math></span></p>
+<p>An answer is valid if it is one of the question’s own or a usual way to write one, or, where an amount is asked for, a number, “don’t know” or “refused”. Questions without a list of answers, such as names, are not counted in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>v</mi></msub><annotation encoding="application/x-tex">V_v</annotation></semantics></math>.</p>
+<p>A length of time that the form saves both in parts and as one number counts in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>v</mi></msub><annotation encoding="application/x-tex">S_v</annotation></semantics></math> if the file has either.</p>
+<p>The questionnaire is the one with the largest <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>v</mi></msub><annotation encoding="application/x-tex">R_v</annotation></semantics></math>. Its version is the one that the columns speak least against. A column that a version does not have counts 5 against it. A column that it has, and the file does not, counts <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">-\ln(1-p)</annotation></semantics></math>, at most 5, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> is the proportion of similar columns that the file has: little in a file from which many columns were taken out. Columns that belong to the same versions and are all absent count 5 at most together. Versions within 4.6 of the best (odds of 100 to 1) stay possible, and the values of five lengths of time decide between them if they can: 0.67 is a number of months, and 90 is a number of days.</p>
+<p>The file is <em>identified</em> if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>v</mi></msub><mo>≥</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">S_v \ge 0.8</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>v</mi></msub><mo>≥</mo><mn>0.9</mn></mrow><annotation encoding="application/x-tex">V_v \ge 0.9</annotation></semantics></math> and no other questionnaire comes close: within 0.15 in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>, and with fewer than 10 more of the file’s columns foreign to it. It is <em>not identified</em> if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>v</mi></msub><mo>&lt;</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">S_v &lt; 0.2</annotation></semantics></math>, and <em>probably</em> that questionnaire in between. For a questionnaire that AVA recognises but does not analyse, 50 of its fields are enough, whatever <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>v</mi></msub><annotation encoding="application/x-tex">S_v</annotation></semantics></math> is.</p>
+<div id="box-identify" class="algorithm">
+<p><strong>Algorithm 1.</strong> Identify the file and decide with the user</p>
+<div class="line-block">read the file: its encoding, separator, header row, and any repeated or empty columns<br>
+compute <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>v</mi></msub><annotation encoding="application/x-tex">R_v</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>v</mi></msub><annotation encoding="application/x-tex">S_v</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>v</mi></msub><annotation encoding="application/x-tex">V_v</annotation></semantics></math> for every known version; choose the questionnaire, then the version<br>
+look for problems of structure:<br>
+    no usable column for sex, age, ID or consent; repeated IDs or rows; interviews with no answers<br>
+    columns that are empty, hold one value throughout, or hold another column’s values<br>
+    answers that are labels or translations instead of codes; more than one version in one file<br>
+verdict: <em>identified</em>, <em>probably</em>, or <em>not identified</em>, with the evidence for it<br>
+<strong>show the user</strong> what was found, good and bad<br>
+<strong>if</strong> <em>identified</em> with no serious problem <strong>then</strong> the user continues<br>
+<strong>else</strong> the user chooses:<br>
+    correct it here (name the questionnaire, match columns, match answers, choose the ID), then start again<br>
+    correct the file outside AVA, then start again<br>
+    continue anyway, unless no method could use the file; the problems accepted are then stated with every result</div>
+</div>
+<p>Versions that share every field and answer cannot be told apart, and need not be: AVA names them together, as 1.5 and 1.5.1 usually are. Where several versions remain possible, AVA converts the file as each of them. If any indicator differs, it asks the user which version it is, before going on; if none does, it does not matter. The file itself is never changed. Corrections are kept separately and saved with the results.</p>
+<p>The same report is made after conversion and after the data check: what was done, how many answers it touched, and whether anything is seriously wrong. The user can stop at each point. The methods run only after the last one.</p>
+<p>No method could use a file from a questionnaire AVA does not analyse, or one with no interviews, no consent, no death with both a sex and an age, or answers that are not in line with their questions. AVA recognises some questionnaires that it does not analyse, such as WHO 2022, and says so.</p>
+<p>The cut-offs were set on made-up files, altered in known ways, and then checked on 966 others altered in the same ways. In none of those did AVA name the wrong questionnaire as <em>identified</em>.</p>
+<p><strong>AVA differs:</strong> this step is new. pyOpenVA works with the WHO 2016 questionnaire, and converts every file as a WHO 2016 file (version 1.5.1). A column it expects and does not find gives a warning, and counts as empty.</p>
+<h1 data-number="3" id="sec-convert"><span class="header-section-number">3</span> Conversion: from questionnaire to indicators</h1>
+<p>Each of the 353 indicators has one rule for each questionnaire version. A rule is made of tests joined by <em>and</em> and <em>or</em>. A test asks whether an answer is one of the choices named, whether an amount is within limits, or the age at death is within limits. For example, “cough for less than 3 weeks” is <em>days</em> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>+</mi><annotation encoding="application/x-tex">+</annotation></semantics></math> <em>months</em> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&lt;</mo><mn>21</mn></mrow><annotation encoding="application/x-tex">&lt; 21</annotation></semantics></math> days.</p>
+<p>Every test has one of four values: <strong>true</strong>, <strong>false</strong>, <strong>unknown</strong> (asked, but not known) and <strong>blank</strong> (not answered). <em>And</em> is false if one part is false, <em>or</em> is true if one part is true. Otherwise the result is known only if every part is; if not, it is unknown if any part is unknown, and blank if none is.</p>
+<div id="box-convert" class="algorithm">
+<p><strong>Algorithm 2.</strong> Convert one interview (only if consent was given)</p>
+<div class="line-block"><strong>read each answer</strong>: a choice however it is written; a number; or unknown, which includes<br>
+    the numbers the questionnaire keeps for “don’t know” and “refused” (99, 88 or 999, by version and question)<br>
+    and anything that is not an answer to the question, which is counted and reported<br>
+<strong>work out one age:</strong> from the dates; else as the respondent gave it; else from the age group<br>
+<strong>for</strong> each indicator <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math><br>
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>←</mo></mrow><annotation encoding="application/x-tex">r \leftarrow</annotation></semantics></math> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>’s rule or, if that is blank and there is a second way to ask, the rule for the second way;<br>
+         if the first is unknown, the second is not tried<br>
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>j</mi></msub><mo>←</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x_j \leftarrow 1</annotation></semantics></math> <strong>if</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> is true, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> <strong>if</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> is false, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⌀</mi><annotation encoding="application/x-tex">\varnothing</annotation></semantics></math> <strong>otherwise</strong></div>
+</div>
+<p><strong>How the rules are written.</strong> In the table, <code>|</code> stands between choices that count alike, and <code>;</code> between the ways to ask. After <code>yes if</code> a rule can only give “yes”, and after <code>no if</code> only “no”, when what follows is true. In every other case it gives missing. An empty rule means that the questionnaire has no such question.</p>
+<p><strong>Answers.</strong> Capitals, spaces and underscores do not matter. Where the answer is a choice, “Y”, “1” and “true” are read as yes, and “n”, “0” and “false” as no; “9”, “99”, “unknown” and the usual ways to write “don’t know” are read as that. A “2” is not guessed: AVA asks. A cell is blank if it is empty or holds “NA”, “NaN”, “N/A”, “null”, “none”, “-” or “.”. These count as unknown:</p>
+<ul>
+<li>an amount below zero;</li>
+<li>the sex “undetermined”;</li>
+<li>999 for the time of the baby’s first cry (<code>Id10106</code>, version 1.4.1), which means “never”.</li>
+</ul>
+<p>If “don’t know” stands beside another answer in the same cell, or beside another part of the same amount, it is set aside and the other counts.</p>
+<p><strong>Amounts.</strong> A length of time given in parts <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>,</mo><msub><mi>p</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">p_1, p_2, \ldots</annotation></semantics></math> with units <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">u_1, u_2, \ldots</annotation></semantics></math> is one amount, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>p</mi><mi>i</mi></msub><msub><mi>u</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">d = \sum_i p_i u_i</annotation></semantics></math> over the parts given, compared once. A year is 365.25 days and a month a twelfth of a year. Bands do not overlap: “one week, but less than two” is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>≤</mo><mi>d</mi><mo>&lt;</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">7 \le d &lt; 14</annotation></semantics></math> days.</p>
+<p><strong>The age</strong> is the first that the interview has, in this order:</p>
+<ul>
+<li>WHO 2016: the days between the dates; the age given for the stated age group (newborn, child or adult); any other age given, in the form’s own years or months too; and last the age group itself: under 28 days, 28 days to 11 years, or 12 years and over.</li>
+<li>WHO 2012: the years, the months or the days, whichever is the first above zero. If none is, 0 days is an age, and else 0 months or 0 years.</li>
+</ul>
+<p>In WHO 2016 a zero is an age only if the age group is newborn or not stated. An age over 130 years is not used. If the form gives both days and completed years, the years stand when the days agree with them to within 40 days.</p>
+<p>An age in whole years or months lasts until the next one is complete, and one known only as an age group covers the whole group. A test of the age is true or false only if it is so for all of that time. Otherwise it is unknown: an “adult” with no age given may or may not have been 50 or older.</p>
+<p>Each record keeps the ID it has in the file. If an ID is blank or repeated, the row number is added.</p>
+<h2 data-number="3.1" id="what-the-existing-software-does"><span class="header-section-number">3.1</span> What the existing software does</h2>
+<p>pyCrossVA made conversion open: one readable table for each pair of questionnaire and method, which anyone can inspect and revise. AVA’s rules were written with those tables at hand. The table from WHO 2016 (version 1.5.1) to InterVA5 has 390 rows for the 353 indicators. A row names an indicator <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>, one column of the file, and one comparison of that column with a value (equal, greater, less, between). In 30 rows, for 24 indicators, it also names a prerequisite: another indicator <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>. For 20 of the 24, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> is the screening question of a follow-up. For the other 4, such as “a woman aged 12 to 19”, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> is “female”.</p>
+<div id="box-convert-existing" class="algorithm">
+<p><strong>Algorithm 2E.</strong> The existing conversion (pyCrossVA 1.01, <code>transform</code>)</p>
+<div class="line-block">find each column by the question’s ID at the end of its name; a column that is not found is empty<br>
+read as empty: a cell with nothing in it, and “dk”, “DK”, “ref” and “Ref”<br>
+every indicator starts as missing<br>
+<strong>for</strong> each row of the table, first those without a prerequisite, then the others:<br>
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>←</mo><mi>⌀</mi></mrow><annotation encoding="application/x-tex">t \leftarrow \varnothing</annotation></semantics></math> <strong>if</strong> the cell is empty, or numbers are compared and the cell is not a number<br>
+    <strong>else</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>←</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t \leftarrow 1</annotation></semantics></math> <strong>if</strong> the comparison holds, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> <strong>if</strong> it does not; text must match exactly<br>
+    <strong>if</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>h</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x_h = 0</annotation></semantics></math> <strong>then</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>←</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t \leftarrow 0</annotation></semantics></math>, <strong>else if</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>h</mi></msub><mo>=</mo><mi>⌀</mi></mrow><annotation encoding="application/x-tex">x_h = \varnothing</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t = 1</annotation></semantics></math> <strong>then</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>←</mo><mi>⌀</mi></mrow><annotation encoding="application/x-tex">t \leftarrow \varnothing</annotation></semantics></math><br>
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>j</mi></msub><mo>←</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x_j \leftarrow 1</annotation></semantics></math> <strong>if</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>j</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x_j = 1</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t = 1</annotation></semantics></math>; <strong>else</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> <strong>if</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>j</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x_j = 0</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t = 0</annotation></semantics></math>; <strong>else</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⌀</mi><annotation encoding="application/x-tex">\varnothing</annotation></semantics></math></div>
+</div>
+<p>So an indicator is “yes” if any of its rows holds, “no” if at least one row could be judged and none holds, and missing if no row could be judged. “Between” includes both ends. Each row looks at one column, and two columns are combined through a prerequisite. pyOpenVA asks pyCrossVA to ignore capitals in column names; the answers are compared as they are written.</p>
+<h2 data-number="3.2" id="where-ava-differs-and-why"><span class="header-section-number">3.2</span> Where AVA differs, and why</h2>
+<p><strong>AVA differs</strong> from the existing conversion in four ways. Each is meant to keep the indicators close to what the respondent said:</p>
+<ul>
+<li>A follow-up that was not asked is missing, not “no”. In the existing conversion a “no” prerequisite makes its row “no”: after “no cough”, both “cough for less than 3 weeks” and “cough for 3 weeks or more” are “no”. This concerns the 20 follow-ups. InSilicoVA counts each “no” as evidence. (Where the prerequisite is “female”, “no” is right for a man, and AVA gives it too.) In AVA “don’t know”, “refused” and answers the question does not have are missing too. In the existing conversion an answer that is not one of the question’s choices, such as a cell that holds one space, matches no comparison and so gives “no”, and 99 and 88 are compared as amounts. This works as meant for files that are already clean.</li>
+<li>Capitals and spaces do not matter, and each of several answers in one cell counts. The existing conversion compares the whole cell exactly: “Yes” is not “yes”, and “stridor grunting” is neither stridor nor grunting.</li>
+<li>An illness has one length and a death one age. The existing conversion judges each part in its own row: a stiff neck for “1 month and 2 days” is both “less than one week” and “at least one week”. Two columns for age can give two age groups.</li>
+<li>Limits, units and choices are the questionnaire’s own. AVA’s rules were written from the questionnaires, and where the table and the questionnaire differ on these, AVA follows the questionnaire. For example, some of the table’s bands meet at their ends: a fever of 14 days is both “at least one week, but less than 2 weeks” and “at least 2 weeks”. For WHO 2012, questions asked in the negative are read as such.</li>
+</ul>
+<h1 data-number="4" id="sec-check"><span class="header-section-number">4</span> Data check</h1>
+<p>An interview can hold answers that cannot all be true, or answers to questions that do not apply. The probbase carries rules about this, in columns beside the grades: for each indicator up to eight of the first kind, and one of each of the others. There are three kinds:</p>
+<ul>
+<li><strong>don’t ask</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><mi>k</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(j, k, v)</annotation></semantics></math>: question <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> does not apply if question <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> has the answer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>k</mi></msub><mo>=</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">x_k = v</annotation></semantics></math>;</li>
+<li><strong>ask only if</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><mi>k</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(j, k, v)</annotation></semantics></math>: follow-up <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> applies only if its screening question <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> has the answer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>k</mi></msub><mo>=</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">x_k = v</annotation></semantics></math>;</li>
+<li><strong>newborns only</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(j)</annotation></semantics></math>: question <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> applies only to deaths under 28 days.</li>
+</ul>
+<p>AVA’s check marks questions as <em>not applicable</em>, then sets their answers to missing. A rule about age may name several age groups in the place of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>.</p>
+<div id="box-check" class="algorithm">
+<p><strong>Algorithm 3.</strong> Check one interview</p>
+<div class="line-block"><strong>if</strong> consent was asked for and not given <strong>then</strong> leave the record out, and list it<br>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>←</mo><mi>⌀</mi></mrow><annotation encoding="application/x-tex">Z \leftarrow \varnothing</annotation></semantics></math>, the set of questions that do not apply<br>
+<strong>1. Who the person was.</strong> Add to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>:<br>
+    every question whose <em>don’t ask</em>, <em>ask only if</em> or <em>newborns only</em> rule fails for the recorded sex and age<br>
+    every sex or age indicator that disagrees with the recorded sex and age<br>
+<strong>2. Follow-ups,</strong> screening questions first. For each rule <em>ask only if</em> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><mi>k</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(j, k, v)</annotation></semantics></math> that the questionnaire supports at this<br>
+    person’s age, add <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math> if either<br>
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>k</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">x_k = 1 - v</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> was not in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math> when this step began; or<br>
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> is in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math> now, put there by a rule the questionnaire supports at this person’s age<br>
+<strong>3. Answers that rule out others,</strong> all at once, using only answers not in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math> when this step began:<br>
+    for each rule <em>don’t ask</em> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><mi>k</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(j, k, v)</annotation></semantics></math>, <strong>if</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>k</mi></msub><mo>=</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">x_k = v</annotation></semantics></math> <strong>then</strong> add <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math><br>
+    <strong>if</strong> the answers record an abortion (<code>i334o</code> or <code>i336o</code> “yes”) and she did not die during labour or delivery (<code>i312o</code><br>
+         “no”, as it was given) <strong>then</strong> add <code>i328o</code>, <code>i329o</code>, <code>i331o</code> and <code>i332a</code>, four questions about a delivery, to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math><br>
+<strong>4. Follow-ups again:</strong> as step 2, but with the answers as they were when step 3 began<br>
+<strong>for</strong> each <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>∈</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">j \in Z</annotation></semantics></math> with an answer: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>j</mi></msub><mo>←</mo><mi>⌀</mi></mrow><annotation encoding="application/x-tex">x_j \leftarrow \varnothing</annotation></semantics></math>, and record the rule responsible</div>
+</div>
+<p>The recorded sex and age are the two indicators of sex and the seven age groups <code>i022a</code> to <code>i022g</code>. The finer bands, <code>i022h</code> to <code>i022n</code>, act in rules as ordinary answers do. If sex or age is unknown or given twice, no rule about it applies, and the death is left out and listed. A missing screening question says nothing, so its follow-up is kept. If two answers rule each other out, both become missing. Step 2 looks at whether the questionnaire supports a rule for two reasons. Where the questionnaire asks both questions separately, “no” to the one and “yes” to the other can both be true, so both stand. And when only a rule of InterVA5’s own sets a screening question aside, the question may well have been asked, and its follow-up can stand. The table’s column <code>backed_by_who_2016</code> says at which ages the questionnaire supports a rule: <code>all</code>, <code>none</code>, or some of the groups <code>a</code> (65 and over), <code>b</code> (50 to 64), <code>c</code> (15 to 49), <code>d-</code> and <code>d+</code> (5 to 11 and 12 to 14), <code>e</code> (1 to 4), <code>f</code> (28 days to 11 months) and <code>g</code> (under 28 days). A person of 5 to 14 needs both <code>d-</code> and <code>d+</code>. If the age is unknown, only <code>all</code> counts.</p>
+<h2 data-number="4.1" id="what-the-existing-software-does-1"><span class="header-section-number">4.1</span> What the existing software does</h2>
+<p>The rules are InterVA5’s, published with the probbase. Both methods apply them with one compact function, <code>DataCheck5</code> of InterVA5 1.1.4. It works on one interview, and changes the answers as it goes.</p>
+<div id="box-check-existing" class="algorithm">
+<p><strong>Algorithm 3E.</strong> The existing check of one interview (<code>DataCheck5</code>)</p>
+<div class="line-block"><strong>repeat twice:</strong><br>
+    <strong>for</strong> each indicator <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>, in the order of the probbase, <strong>if</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>j</mi></msub><annotation encoding="application/x-tex">x_j</annotation></semantics></math> is not missing:<br>
+        <strong>for</strong> each of its rules <em>don’t ask</em> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><mi>k</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(j, k, v)</annotation></semantics></math>, in turn:<br>
+            <strong>if</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>j</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s_j = 1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>k</mi></msub><mo>=</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">x_k = v</annotation></semantics></math> <strong>then</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>j</mi></msub><mo>←</mo><mi>⌀</mi></mrow><annotation encoding="application/x-tex">x_j \leftarrow \varnothing</annotation></semantics></math>, and go to the next indicator<br>
+        for its rule <em>ask only if</em> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><mi>k</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(j, k, v)</annotation></semantics></math>, <strong>if</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>j</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s_j = 1</annotation></semantics></math>:<br>
+            <strong>if</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>k</mi></msub><mo>=</mo><mi>⌀</mi></mrow><annotation encoding="application/x-tex">x_k = \varnothing</annotation></semantics></math>, or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>k</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">x_k = 1 - v</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> is the answer that is graded for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>, <strong>then</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>k</mi></msub><mo>←</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">x_k \leftarrow v</annotation></semantics></math><br>
+        for its rule <em>newborns only</em> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(j)</annotation></semantics></math>:<br>
+            <strong>if</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>j</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s_j = 1</annotation></semantics></math> and the newborn indicator is not “yes” <strong>then</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>j</mi></msub><mo>←</mo><mi>⌀</mi></mrow><annotation encoding="application/x-tex">x_j \leftarrow \varnothing</annotation></semantics></math></div>
+</div>
+<p>Three things follow from this:</p>
+<ul>
+<li>A rule acts on the answers as the earlier rules left them. The result therefore depends on the order of the table, and the second pass can change what the first made.</li>
+<li>The <em>ask only if</em> rule writes the screening answer. It fills in a missing one. It also replaces one that contradicts the follow-up, when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> is the answer graded for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>: in the usual case, a “no” becomes “yes” because a follow-up said “yes”. The rule appears to be designed to complete the interview, so that the answers agree.</li>
+<li>Sex and age enter as indicators that <em>don’t ask</em> rules refer to. There is no separate step for who the person was.</li>
+</ul>
+<p>For InterVA5 a graded answer is removed (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>j</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s_j = 1</annotation></semantics></math>), since no other answer is used. For InSilicoVA the same function is called with one change: a <em>don’t ask</em> rule removes the answer whatever it is, because a “no” counts there. A list of what was changed is made when a log file is asked for.</p>
+<h2 data-number="4.2" id="where-ava-differs-and-why-1"><span class="header-section-number">4.2</span> Where AVA differs, and why</h2>
+<p><strong>AVA differs:</strong></p>
+<ul>
+<li>No rule makes an answer. AVA takes as evidence what the respondent answered, so it removes answers and writes none. Where a follow-up contradicts its screening question, the follow-up goes (step 2).</li>
+<li>The order of the rules does not matter, and checking twice changes nothing. The steps of Algorithm 3 each apply their rules to one fixed set of answers.</li>
+<li>The recorded sex and age come first (step 1), so a question that could not be asked of this person is gone before any answer to it can act on another.</li>
+<li>Every removed answer is listed, with the rule and whether the questionnaire supports it.</li>
+</ul>
+<p>Most of the difference between AVA’s results and the existing software’s comes from this stage (<a href="#sec-sizes" class="quarto-xref">Section 7</a>).</p>
+<h2 data-number="4.3" id="sec-rule-limits"><span class="header-section-number">4.3</span> Known limits of the rules themselves</h2>
+<p>InterVA5’s published rule set has 1,317 rules. AVA 0.0.5 takes it over with these changes, which make 1,316:</p>
+<ul>
+<li>Six rules are left out. Five remove a question about the delivery, such as “died after delivering a baby”, if the woman did not die during labour or delivery. The sixth asks about heavy bleeding after a delivery (<code>i329o</code>) only if there was also bleeding in pregnancy (<code>i325o</code>).</li>
+<li>Four rules of the same kind, about <code>i328o</code>, <code>i329o</code>, <code>i331o</code> and <code>i332a</code>, are used only where an abortion is recorded (step 3).</li>
+<li>“Died within 6 weeks of an abortion” (<code>i336o</code>) now follows “a pregnancy that ended in an abortion” (<code>i334o</code>), not “died during an abortion” (<code>i335o</code>).</li>
+<li>Five are added. “A woman aged 12 to 19” applies only at ages 5 to 49. “Neither pregnant nor recently pregnant” (<code>i310o</code>) does not apply after a “yes” to any of three questions about a pregnancy (<code>i305o</code>, <code>i306o</code>, <code>i309o</code>), nor <code>i309o</code> after a “yes” to <code>i310o</code>.</li>
+</ul>
+<p>We compared each rule with the logic of the WHO 2016 questionnaire. The questionnaire itself supports 983 of the 1,316 at every age. Two more follow from the words of a question: suicide and violence by another person (<code>i099o</code>, <code>i100o</code>) after “no” to “was (s)he subject to violence (suicide, homicide, abuse)?”.</p>
+<p>Fifty <em>ask only if</em> rules concern questions that the questionnaire asks separately. AVA does not use these. For example, a “yes” to “pregnant for less than 6 months” (<code>i309o</code>) stands beside a “no” to “pregnant at death” (<code>i305o</code>), because the questionnaire also asks it of women whose pregnancy had recently ended. The existing check keeps the “yes” too, and changes the “no”.</p>
+<p>The other rules are kept, because they are part of the published method, but they can remove answers the questionnaire allows:</p>
+<div id="tbl-rule-limits" class="quarto-float quarto-figure quarto-figure-center" data-tbl-colwidths="[8,42,50]">
+<figure class="quarto-float quarto-float-tbl">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rule-limits-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 3: Rules kept in 0.0.5 that the questionnaire does not fully support
+</figcaption>
+<div aria-describedby="tbl-rule-limits-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 42%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Rules</th>
+<th style="text-align: left;">How they differ from the questionnaire</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">233</td>
+<td style="text-align: left;">InterVA5’s own: the questionnaire can ask the question in a case where the rule removes it</td>
+<td style="text-align: left;">“Did the baby ever breathe?” is removed for a baby who lived more than two days. Four of these are used only after an abortion</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">25</td>
+<td style="text-align: left;">Agree with the questionnaire at some ages, not at all</td>
+<td style="text-align: left;">“Did she ever have a period?” is removed for all girls aged 5 to 14, though the questionnaire asks it from age 12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">23</td>
+<td style="text-align: left;">Treat two choices of one question as exclusive when both can be true</td>
+<td style="text-align: left;">A rash on the face <em>and</em> on the trunk</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<h1 data-number="5" id="sec-interva"><span class="header-section-number">5</span> InterVA5</h1>
+<p>InterVA5 applies Bayes’ theorem to each death on its own. Only the graded answers count: an indicator with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s_{ij} = 0</annotation></semantics></math> or missing says nothing.</p>
+<h2 data-number="5.1" id="model"><span class="header-section-number">5.1</span> Model</h2>
+<p>The probbase has 70 columns in three groups, each handled separately: 3 pregnancy states (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>), 61 causes (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>) and 6 circumstances of death (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>). With prior <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>c</mi></msub><annotation encoding="application/x-tex">p_c</annotation></semantics></math> for column <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> in group <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>,</p>
+<p><span id="eq-interva"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><mfrac><mrow><msub><mi>p</mi><mi>c</mi></msub><munder><mo>∏</mo><mrow><mi>j</mi><mo>:</mo><mspace width="0.167em"></mspace><msub><mi>s</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow></munder><msub><mi>q</mi><mrow><mi>j</mi><mi>c</mi></mrow></msub></mrow><mrow><munder><mo>∑</mo><mrow><msup><mi>c</mi><mo>′</mo></msup><mo>∈</mo><mi>G</mi></mrow></munder><msub><mi>p</mi><msup><mi>c</mi><mo>′</mo></msup></msub><munder><mo>∏</mo><mrow><mi>j</mi><mo>:</mo><mspace width="0.167em"></mspace><msub><mi>s</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow></munder><msub><mi>q</mi><mrow><mi>j</mi><msup><mi>c</mi><mo>′</mo></msup></mrow></msub></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>c</mi><mo>∈</mo><mi>G</mi><mi>.</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+P_{ic} \;=\; \frac{p_c \displaystyle\prod_{j:\, s_{ij}=1} q_{jc}}
+{\displaystyle\sum_{c&#39; \in G} p_{c&#39;} \prod_{j:\, s_{ij}=1} q_{jc&#39;}} ,
+\qquad c \in G .
+ \qquad(2)</annotation></semantics></math></span></p>
+<p>This is the calculation the method’s authors describe <span class="citation" data-cites="byass2012 byass2019">(<a href="#ref-byass2012" role="doc-biblioref">Byass et al. 2012</a>, <a href="#ref-byass2019" role="doc-biblioref">2019</a>)</span>, and AVA takes it over whole, with its thresholds: 0.4 and half of the first cause for the causes <span class="citation" data-cites="byass2012">(<a href="#ref-byass2012" role="doc-biblioref">Byass et al. 2012</a>)</span>, 0.5 for the circumstances <span class="citation" data-cites="hussain2019">(<a href="#ref-hussain2019" role="doc-biblioref">Hussain-Alkhateeb et al. 2019</a>)</span>, and 0.1 for pregnancy, which is in the software. (The formula as printed in the 2012 paper has one factor fewer in the denominator; the software computes it as the authors intend.)</p>
+<p>The priors come from the probbase, except for three causes that depend on the levels of HIV and malaria the user chooses. The user guide describes “high” as more than 1 in 100 of all deaths, “low” as about 1 in 1,000 and “very low” as fewer than 1 in 10,000 <span class="citation" data-cites="byass2020guide">(<a href="#ref-byass2020guide" role="doc-biblioref">Byass 2020</a>)</span>. The software uses these priors:</p>
+<div id="tbl-priors" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-priors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 4: Priors set by the user’s choice of level
+</figcaption>
+<div aria-describedby="tbl-priors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Level</th>
+<th>HIV/AIDS</th>
+<th>Malaria</th>
+<th>Sickle cell disease (by malaria level)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>High</td>
+<td>0.05</td>
+<td>0.05</td>
+<td>0.05</td>
+</tr>
+<tr class="even">
+<td>Low</td>
+<td>0.005</td>
+<td>0.005</td>
+<td>0.00001</td>
+</tr>
+<tr class="odd">
+<td>Very low</td>
+<td>0.00001</td>
+<td>0.00001</td>
+<td>0.00001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<h2 data-number="5.2" id="from-probabilities-to-results"><span class="header-section-number">5.2</span> From probabilities to results</h2>
+<div id="box-interva" class="algorithm">
+<p><strong>Algorithm 4.</strong> InterVA5 for one death</p>
+<div class="line-block"><strong>if</strong> age or sex is missing, or no question about the illness is answered “yes” after the check, <strong>then</strong> report “not assigned”, with the reason, and stop<br>
+compute <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">P_{ic}</annotation></semantics></math> for the three groups by <a href="#eq-interva" class="quarto-xref">Equation 2</a>, in logarithms, scaling once at the end<br>
+let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>i</mi></msub><annotation encoding="application/x-tex">u_i</annotation></semantics></math> be the part of the death that stays undetermined<br>
+<strong>if</strong> every cause has probability 0 <strong>then</strong> report “every cause ruled out”, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>i</mi></msub><mo>←</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">u_i \leftarrow 1</annotation></semantics></math><br>
+<strong>Causes.</strong> Sort <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>i</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>≥</mo><msub><mi>P</mi><mrow><mi>i</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>≥</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">P_{i(1)} \ge P_{i(2)} \ge \dots</annotation></semantics></math>; ties follow the cause list and are flagged<br>
+    <strong>if</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>i</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>&lt;</mo><mn>0.4</mn></mrow><annotation encoding="application/x-tex">P_{i(1)} &lt; 0.4</annotation></semantics></math> <strong>then</strong> the cause is undetermined: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>i</mi></msub><mo>←</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">u_i \leftarrow 1</annotation></semantics></math><br>
+    <strong>else</strong> report cause (1), and causes (2) and (3) where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>i</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>≥</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msub><mi>P</mi><mrow><mi>i</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msub></mrow><annotation encoding="application/x-tex">P_{i(m)} \ge \tfrac12 P_{i(1)}</annotation></semantics></math><br>
+         <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>i</mi></msub><mo>←</mo><mn>1</mn><mo>−</mo><msub><mo>∑</mo><mtext mathvariant="normal">reported</mtext></msub><msub><mi>P</mi><mrow><mi>i</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub></mrow><annotation encoding="application/x-tex">u_i \leftarrow 1 - \sum_{\text{reported}} P_{i(m)}</annotation></semantics></math><br>
+<strong>Pregnancy.</strong> <strong>if</strong> the death is not of a woman aged 12 to 49 <strong>then</strong> “not applicable”<br>
+    <strong>else if</strong> the largest pregnancy probability is below 0.1 <strong>then</strong> “indeterminate”<br>
+    <strong>else</strong> the most probable state<br>
+<strong>Circumstances.</strong> <strong>if</strong> the largest probability is below 0.5 <strong>then</strong> “multiple”, <strong>else</strong> the most probable</div>
+</div>
+<p>The population’s CSMFs are averages of what was reported, with an undetermined fraction:</p>
+<p><span id="eq-interva-csmf"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>π</mi><mo accent="true">̂</mo></mover><mi>c</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>P</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub><mspace width="0.167em"></mspace><mn mathvariant="bold">𝟏</mn><mo stretchy="false" form="prefix">[</mo><mi>c</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> reported for </mtext><mspace width="0.333em"></mspace></mrow><mi>i</mi><mo stretchy="false" form="postfix">]</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mover><mi>π</mi><mo accent="true">̂</mo></mover><mtext mathvariant="normal">undetermined</mtext></msub><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>u</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\hat\pi_c = \frac1n \sum_{i=1}^{n} P_{ic}\,\mathbf 1[c \text{ reported for } i],
+\qquad
+\hat\pi_{\text{undetermined}} = \frac1n \sum_{i=1}^{n} u_i ,
+ \qquad(3)</annotation></semantics></math></span></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> counts the deaths that were not left out. A death with every cause ruled out is among them, as wholly undetermined. (In InSilicoVA, which has no undetermined fraction, such a death is not counted.) The CSMFs of a group are the same averages over the group’s deaths. The groups are by sex and by age: under 28 days, 28 days to 14 years, and 15 years and over. AVA can also show the CSMFs without the undetermined fraction. They are then the averages of all the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">P_{ic}</annotation></semantics></math>, reported or not, and only deaths with every cause ruled out stay undetermined.</p>
+<h2 data-number="5.3" id="what-the-existing-software-does-2"><span class="header-section-number">5.3</span> What the existing software does</h2>
+<p>The R function <code>InterVA5</code> (1.1.4) takes each death in turn:</p>
+<ol type="1">
+<li><strong>Answers.</strong> “y” and “n”, in capitals or not, are yes and no. So are 1 and 0, in a column with no missing cell. Anything else is missing.</li>
+<li><strong>Deaths left out.</strong> A death is skipped if it has no “yes” among the seven indicators of age, or among the two of sex, or among the 308 indicators of injuries, illness, pregnancy and birth. (The last 26 indicators, on alcohol, tobacco, treatment and access to care, do not count.) This looks at the answers as given, before the check. The reason is written to the log file, when one is asked for.</li>
+<li><strong>Data check,</strong> by Algorithm 3E.</li>
+<li><strong>Probabilities.</strong> <a href="#eq-interva" class="quarto-xref">Equation 2</a> is computed as a running product, not in logarithms: for each graded answer in turn, every column is multiplied by its value, and each of the three groups is then scaled to sum to 1, unless its sum is 0.</li>
+<li><strong>Causes.</strong> As in Algorithm 4, with two differences of arithmetic. The comparisons with 0.4 and with half the first cause are exact comparisons of the running products, and of equal causes the first in the list is taken. Probabilities are reported as whole percentages (exact halves go to the even number), and the undetermined part is 100 minus those percentages.</li>
+<li><strong>Pregnancy.</strong> The death counts as that of a woman of reproductive age if the indicator “female” and one of the three for women aged 12 to 19, 20 to 34 and 35 to 49 have an answer, “yes” or “no”. Otherwise as in Algorithm 4.</li>
+<li><strong>Circumstances.</strong> As in Algorithm 4.</li>
+</ol>
+<p>The CSMFs (<code>CSMF5</code> with InterVA’s rule) are <a href="#eq-interva-csmf" class="quarto-xref">Equation 3</a> with one difference. A death’s causes are kept if they reach both half of its first cause and its third largest probability. So a fourth cause that equals the third is kept too, beside the three reported. pyOpenVA’s own functions differ here in the other direction: a second or third cause at exactly half of the first is usually left out of the CSMFs, though the list of each death shows it, and its share goes to undetermined.</p>
+<h2 data-number="5.4" id="where-ava-differs-and-why-2"><span class="header-section-number">5.4</span> Where AVA differs, and why</h2>
+<p><strong>AVA differs:</strong></p>
+<ul>
+<li>Only a “yes” establishes that a woman was of reproductive age, so men, girls under 12 and women of 50 or over get “not applicable”.</li>
+<li>Probabilities within one part in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>9</mn></msup><annotation encoding="application/x-tex">10^{9}</annotation></semantics></math> count as equal, in ties and at every cut-off (0.4, half the first cause, 0.1 and 0.5). In the existing software exact ties, and exact halves of the first cause, are decided by the last digits of the arithmetic; these are common, because the grades are round numbers. AVA also works in logarithms and scales once, which gives the same probabilities with less rounding error.</li>
+<li>The CSMFs use exactly the causes reported.</li>
+<li>Probabilities are not rounded before the undetermined part is worked out.</li>
+<li>Deaths that cannot be assigned stay in the results, with the reason. AVA decides on “no question about the illness answered yes” after the data check, the existing software before it.</li>
+</ul>
+<h1 data-number="6" id="sec-insilico"><span class="header-section-number">6</span> InSilicoVA</h1>
+<p>InSilicoVA is a Bayesian model of all the deaths together <span class="citation" data-cites="mccormick2016">(<a href="#ref-mccormick2016" role="doc-biblioref">McCormick et al. 2016</a>)</span>. It differs from InterVA5 in three ways: the CSMFs are estimated, not fixed in advance; the grades keep the experts’ <em>order</em>, but their values are estimated; and a “no” counts as evidence too. The model, its priors, the handling of injuries and of impossible causes, the test of convergence and the automatic lengthening described below are the design of its authors <span class="citation" data-cites="mccormick2016 li2023">(<a href="#ref-mccormick2016" role="doc-biblioref">McCormick et al. 2016</a>; <a href="#ref-li2023" role="doc-biblioref">Li et al. 2023</a>)</span> and of the existing software, and AVA takes them over. Some of them, such as the test of convergence, are described only with the software.</p>
+<h2 data-number="6.1" id="model-1"><span class="header-section-number">6.1</span> Model</h2>
+<p>In this section <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> is the number of causes in the model: the 50 that are not external, less any that are impossible for every death (<a href="#sec-outside" class="quarto-xref">Section 6.2</a>). Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mi>i</mi></msub><annotation encoding="application/x-tex">y_i</annotation></semantics></math> be the cause of death <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>, and let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>15</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\ell(j,c) \in \{1,\dots,15\}</annotation></semantics></math> be the level of the grade <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mrow><mi>j</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">g_{jc}</annotation></semantics></math>, from N (1) to I (15). Every cell with the same grade shares one probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>ℓ</mi></msub><annotation encoding="application/x-tex">P_\ell</annotation></semantics></math>:</p>
+<p><span id="eq-model"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>s</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>∣</mo><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mi>c</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>∼</mo><mtext mathvariant="normal">Bernoulli</mtext><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>P</mi><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mrow><mtext mathvariant="normal">independently over answered </mtext><mspace width="0.333em"></mspace></mrow><mi>j</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>y</mi><mi>i</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>∼</mo><mtext mathvariant="normal">Categorical</mtext><mo stretchy="false" form="prefix">(</mo><msub><mi>π</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>π</mi><mi>C</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>π</mi><mi>c</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mfrac><msup><mi>e</mi><msub><mi>θ</mi><mi>c</mi></msub></msup><mrow><munder><mo>∑</mo><msup><mi>c</mi><mo>′</mo></msup></munder><msup><mi>e</mi><msub><mi>θ</mi><msup><mi>c</mi><mo>′</mo></msup></msub></msup></mrow></mfrac><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>θ</mi><mi>c</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo>,</mo><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo>,</mo><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>∝</mo><mn>1</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>P</mi><mi>ℓ</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>∼</mo><mtext mathvariant="normal">Beta</mtext><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>α</mi><mi>ℓ</mi></msub><mo>,</mo><mspace width="0.278em"></mspace><mi>M</mi><mo>−</mo><msub><mi>α</mi><mi>ℓ</mi></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>α</mi><mi>ℓ</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>0.99</mn><mspace width="0.167em"></mspace><mi>M</mi><mspace width="0.167em"></mspace><msub><mi>v</mi><mi>ℓ</mi></msub><mo>,</mo></mtd></mtr></mtable><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\begin{aligned}
+s_{ij} \mid y_i = c &amp;\sim \text{Bernoulli}\big(P_{\ell(j,c)}\big) &amp;&amp;\text{independently over answered } j,\\
+y_i &amp;\sim \text{Categorical}(\pi_1,\dots,\pi_C),
+ &amp;\pi_c &amp;= \frac{e^{\theta_c}}{\sum_{c&#39;} e^{\theta_{c&#39;}}},\\
+\theta_c &amp;\sim N(\mu, \sigma^2), &amp;p(\mu,\sigma^2) &amp;\propto 1,\\
+P_\ell &amp;\sim \text{Beta}\big(\alpha_\ell,\; M - \alpha_\ell\big), &amp;\alpha_\ell &amp;= 0.99\, M\, v_\ell,
+\end{aligned}
+ \qquad(4)</annotation></semantics></math></span></p>
+<p>subject to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup><mo>≤</mo><msub><mi>P</mi><mn>1</mn></msub><mo>≤</mo><msub><mi>P</mi><mn>2</mn></msub><mo>≤</mo><mi>…</mi><mo>≤</mo><msub><mi>P</mi><mn>15</mn></msub><mo>≤</mo><mn>0.9999</mn></mrow><annotation encoding="application/x-tex">10^{-4} \le P_1 \le P_2 \le \dots \le P_{15} \le 0.9999</annotation></semantics></math>. Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>ℓ</mi></msub><annotation encoding="application/x-tex">v_\ell</annotation></semantics></math> is the grade’s value in <a href="#tbl-grades" class="quarto-xref">Table 1</a>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup><annotation encoding="application/x-tex">10^{-6}</annotation></semantics></math> for N. The mean of a level’s prior is therefore <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.99</mn><mspace width="0.167em"></mspace><msub><mi>v</mi><mi>ℓ</mi></msub></mrow><annotation encoding="application/x-tex">0.99\,v_\ell</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> is its strength, as if the experts’ judgement of each level came from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> answers:</p>
+<p><span id="eq-strength"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">⌊</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">⌊</mo><mstyle displaystyle="false"><mfrac><mn>3</mn><mn>2</mn></mfrac></mstyle><mi>n</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">⌋</mo><mo>×</mo><munder><mi mathvariant="normal">median</mi><mi>ℓ</mi></munder><mspace width="0.167em"></mspace><mi>#</mi><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>:</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ℓ</mi><mo stretchy="false" form="postfix">}</mo><mo minsize="180%" maxsize="180%" stretchy="true" form="postfix">⌋</mo><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+M = \Big\lfloor \big\lfloor \tfrac32 n \big\rfloor \times \operatorname*{median}_{\ell}
+\, \#\{(j,c) : \ell(j,c) = \ell\} \Big\rfloor ,
+ \qquad(5)</annotation></semantics></math></span></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> is the number of deaths in the model. The median is over the grades. It counts the cells of the non-external causes, for the non-injury indicators that at least one of these deaths answered. Missing answers drop out of the likelihood. The 19 injury questions are not used in the model (see <a href="#sec-outside" class="quarto-xref">Section 6.2</a>).</p>
+<p>Four things here are in the existing software and not in the paper: the value <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup><annotation encoding="application/x-tex">10^{-6}</annotation></semantics></math> for N (the paper has 0), the factor 0.99, the values of the bounds, and the rule for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>. AVA keeps them, because they are part of the method as used. Two consequences matter when reading results. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> grows with the number of deaths, so the data move the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>ℓ</mi></msub><annotation encoding="application/x-tex">P_\ell</annotation></semantics></math> very little however many deaths there are. And the lower bound sits above the prior means of N, E and D− (0.99 times <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup><annotation encoding="application/x-tex">10^{-6}</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>5</mn></mrow></msup><annotation encoding="application/x-tex">10^{-5}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup><annotation encoding="application/x-tex">10^{-4}</annotation></semantics></math>), so an answer graded “never” counts against a cause by a factor of about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup><annotation encoding="application/x-tex">10^{-4}</annotation></semantics></math>, not zero.</p>
+<h2 data-number="6.2" id="sec-outside"><span class="header-section-number">6.2</span> Deaths and causes handled outside the model</h2>
+<p>The existing software (<code>insilico</code> of InSilicoVA 1.4.2, with its default settings) prepares the data in this order, and AVA does the same except where it says <strong>AVA differs</strong>:</p>
+<ol type="1">
+<li><strong>Answers.</strong> “Y” and “N”, in capitals or not, are yes and no. Anything else is missing, except an empty cell, which stops the run with a message. <strong>AVA differs:</strong> an empty cell is missing.</li>
+<li><strong>Deaths with no “yes”</strong> to any question about the illness are left out: the same three tests as in InterVA5 (<a href="#sec-interva" class="quarto-xref">Section 5</a>), on the answers as given. <strong>AVA differs:</strong> it makes these tests after the data check.</li>
+<li><strong>Data check</strong> (<a href="#sec-check" class="quarto-xref">Section 4</a>). Afterwards the 22 indicators whose graded answer is “no” are turned round, so that the model sees <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">s_{ij}</annotation></semantics></math>.</li>
+<li><strong>Injuries</strong> are taken out of the model.</li>
+<li><strong>Impossible causes</strong> are marked for each death.</li>
+</ol>
+<p><strong>Injuries.</strong> A death with a “yes” to any of the 19 injury questions does not enter the model. It is divided among the 11 external causes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℰ</mi><annotation encoding="application/x-tex">\mathcal E</annotation></semantics></math> by a fixed rule that uses only its injury answers:</p>
+<p><span id="eq-injury"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>p</mi><mi>c</mi></msub><munder><mo>∏</mo><mrow><mi>j</mi><mo>∈</mo><mtext mathvariant="normal">injury</mtext><mo>,</mo><mspace width="0.167em"></mspace><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow></munder><msub><mi>q</mi><mrow><mi>j</mi><mi>c</mi></mrow></msub></mrow><mrow><munder><mo>∑</mo><mrow><msup><mi>c</mi><mo>′</mo></msup><mo>∈</mo><mi mathvariant="script">ℰ</mi></mrow></munder><msub><mi>p</mi><msup><mi>c</mi><mo>′</mo></msup></msub><munder><mo>∏</mo><mrow><mi>j</mi><mo>∈</mo><mtext mathvariant="normal">injury</mtext><mo>,</mo><mspace width="0.167em"></mspace><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow></munder><msub><mi>q</mi><mrow><mi>j</mi><msup><mi>c</mi><mo>′</mo></msup></mrow></msub></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>c</mi><mo>∈</mo><mi mathvariant="script">ℰ</mi><mi>.</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+w_{ic} = \frac{p_c \prod_{j \in \text{injury},\, x_{ij} = 1} q_{jc}}
+{\sum_{c&#39; \in \mathcal E} p_{c&#39;} \prod_{j \in \text{injury},\, x_{ij} = 1} q_{jc&#39;}} ,
+\qquad c \in \mathcal E .
+ \qquad(6)</annotation></semantics></math></span></p>
+<p>This is <a href="#eq-interva" class="quarto-xref">Equation 2</a> restricted to injuries. Every other death has probability 0 for every external cause. A death from illness that also reports an injury, such as an earlier fall, is therefore counted as an injury death. If its answers ruled out all 11 causes, AVA would report it with every cause ruled out. With this probbase they cannot, because two of the 11 have no grade N there.</p>
+<p><strong>Impossible causes.</strong> Cause <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> is impossible for death <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>, written <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\gamma_{ic} = 0</annotation></semantics></math>, if</p>
+<ul>
+<li>the probbase’s grade makes it impossible given the person’s sex (<code>i019a</code>, <code>i019b</code>) or age (<code>i022a</code> to <code>i022n</code>), or whether the baby was stillborn (<code>i114o</code>): grade N with the answer “yes”, or grade I with the answer “no”;</li>
+<li>it is a maternal cause, and the woman was neither pregnant nor recently pregnant (<code>i310o</code> “yes”);</li>
+<li>it is prematurity, and the baby was born after at least 37 weeks (<code>i367a</code> “yes”); or it is birth asphyxia, and the baby was not (<code>i367a</code> “no”).</li>
+</ul>
+<p>A cause that is impossible for every death is left out of the model, and its CSMF is 0.</p>
+<p><strong>A death whose answers rule out every cause.</strong> With the settings above this does not happen in practice. It can in the existing software when the data check is turned off, when the user names impossible combinations of their own, or when a product of very many small numbers becomes 0 in the computer. The existing sampler keeps such a death in the model. Its probabilities are 0 for every cause, and in each iteration it is counted under the first cause in the list, where its answers add to that cause’s counts in <a href="#eq-lik" class="quarto-xref">Equation 7</a>. <strong>AVA differs:</strong> it would leave the death out and say so, because the model has no cause to give it.</p>
+<p><strong>Deaths with no “yes” to any question about the illness</strong> are left out (step 2). AVA keeps this rule as published for both methods, although “no” to every symptom is information too. <strong>AVA differs</strong> in a second way: it lists these deaths with the results. The existing software records them in a part of its output that is not shown when the results are printed.</p>
+<h2 data-number="6.3" id="estimation"><span class="header-section-number">6.3</span> Estimation</h2>
+<p>The posterior is explored by Markov chain Monte Carlo. Define, for the current values, each death’s evidence for cause <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> and the counts of graded and other answers at each level:</p>
+<p><span id="eq-lik"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub><mo>=</mo><msub><mi>γ</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub><munder><mo>∏</mo><mrow><mi>j</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> answered</mtext></mrow></mrow></munder><msubsup><mi>P</mi><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mspace width="0.167em"></mspace><msub><mi>s</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></msubsup><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>P</mi><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><msup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mrow><mn>1</mn><mo>−</mo><msub><mi>s</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>a</mi><mi>ℓ</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>#</mi><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo>:</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ℓ</mi><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>s</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>b</mi><mi>ℓ</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>#</mi><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo>:</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ℓ</mi><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>s</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mtd></mtr></mtable><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>7</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+L_{ic} = \gamma_{ic} \prod_{j \text{ answered}} P_{\ell(j,c)}^{\,s_{ij}} \big(1 - P_{\ell(j,c)}\big)^{1 - s_{ij}},
+\qquad
+\begin{aligned}
+a_\ell &amp;= \#\{(i,j): \ell(j,y_i) = \ell,\ s_{ij} = 1\},\\
+b_\ell &amp;= \#\{(i,j): \ell(j,y_i) = \ell,\ s_{ij} = 0\}.
+\end{aligned}
+ \qquad(7)</annotation></semantics></math></span></p>
+<p>Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>ℓ</mi></msub><annotation encoding="application/x-tex">B_\ell</annotation></semantics></math> for the distribution <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Beta</mtext><mo stretchy="false" form="prefix">(</mo><msub><mi>α</mi><mi>ℓ</mi></msub><mo>+</mo><msub><mi>a</mi><mi>ℓ</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><mi>M</mi><mo>−</mo><msub><mi>α</mi><mi>ℓ</mi></msub><mo>+</mo><msub><mi>b</mi><mi>ℓ</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\text{Beta}(\alpha_\ell + a_\ell,\ M - \alpha_\ell + b_\ell)</annotation></semantics></math>, and take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>0</mn></msub><mo>=</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">P_0 = 10^{-4}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>16</mn></msub><mo>=</mo><mn>0.9999</mn></mrow><annotation encoding="application/x-tex">P_{16} = 0.9999</annotation></semantics></math>.</p>
+<div id="box-insilico" class="algorithm">
+<p><strong>Algorithm 5.</strong> InSilicoVA in AVA: one iteration</p>
+<div class="line-block"><strong>1. Levels.</strong> <strong>for</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">\ell = 1, \dots, 15</annotation></semantics></math>, between the lower neighbour’s new value and the upper neighbour’s old one:<br>
+    <strong>if</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>ℓ</mi></msub><annotation encoding="application/x-tex">B_\ell</annotation></semantics></math> puts less than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup><annotation encoding="application/x-tex">10^{-8}</annotation></semantics></math> of its probability between <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mrow><mi>ℓ</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">P_{\ell-1}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mrow><mi>ℓ</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">P_{\ell+1}</annotation></semantics></math> <strong>then</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>ℓ</mi></msub><mo>←</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mrow><mi>ℓ</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>P</mi><mrow><mi>ℓ</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P_\ell \leftarrow \tfrac12 (P_{\ell-1} + P_{\ell+1})</annotation></semantics></math><br>
+    <strong>else</strong> draw <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>ℓ</mi></msub><mo>∼</mo><msub><mi>B</mi><mi>ℓ</mi></msub></mrow><annotation encoding="application/x-tex">P_\ell \sim B_\ell</annotation></semantics></math>, restricted to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mrow><mi>ℓ</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><mspace width="0.167em"></mspace><msub><mi>P</mi><mrow><mi>ℓ</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(P_{\ell-1},\, P_{\ell+1})</annotation></semantics></math><br>
+<strong>2. Causes.</strong> <strong>for</strong> each death <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>:<br>
+    <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub><mo>←</mo><msub><mi>π</mi><mi>c</mi></msub><msub><mi>L</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub><mi minsize="120%" maxsize="120%" stretchy="true">/</mi><msub><mo>∑</mo><msup><mi>c</mi><mo>′</mo></msup></msub><msub><mi>π</mi><msup><mi>c</mi><mo>′</mo></msup></msub><msub><mi>L</mi><mrow><mi>i</mi><msup><mi>c</mi><mo>′</mo></msup></mrow></msub></mrow><annotation encoding="application/x-tex">p_{ic} \leftarrow \pi_c L_{ic} \big/ \sum_{c&#39;} \pi_{c&#39;} L_{ic&#39;}</annotation></semantics></math>; draw <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>∼</mo><mtext mathvariant="normal">Categorical</mtext><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mrow><mi>i</mi><mn>1</mn></mrow></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>p</mi><mrow><mi>i</mi><mi>C</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">y_i \sim \text{Categorical}(p_{i1}, \dots, p_{iC})</annotation></semantics></math><br>
+<strong>3. CSMFs.</strong> <strong>for</strong> each possible cause <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> in turn, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>c</mi></msub><mo>=</mo><mi>#</mi><mo stretchy="false" form="prefix">{</mo><mi>i</mi><mo>:</mo><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mi>c</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">n_c = \#\{i : y_i = c\}</annotation></semantics></math>:<br>
+    propose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>θ</mi><mi>c</mi><mo>*</mo></msubsup><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mi>c</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><msubsup><mi>τ</mi><mi>c</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\theta_c^* \sim N(\theta_c,\ \tau_c^2)</annotation></semantics></math>, and let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>π</mi><mo>*</mo></msup><annotation encoding="application/x-tex">\pi^*</annotation></semantics></math> be the CSMFs it gives<br>
+    accept with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mrow><mo stretchy="true" form="prefix">{</mo><mn>1</mn><mo>,</mo><mspace width="0.222em"></mspace><msub><mo>∏</mo><mi>k</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="true"><mfrac><msubsup><mi>π</mi><mi>k</mi><mo>*</mo></msubsup><msub><mi>π</mi><mi>k</mi></msub></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>n</mi><mi>k</mi></msub></msup><mi mathvariant="normal">exp</mi><mrow><mo stretchy="true" form="prefix">[</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mi>c</mi></msub><mo>−</mo><mi>μ</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><msubsup><mi>θ</mi><mi>c</mi><mo>*</mo></msubsup><mo>−</mo><mi>μ</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac></mstyle><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">}</mo></mrow></mrow><annotation encoding="application/x-tex">\min\left\{1,\ \prod_{k} \left(\dfrac{\pi_k^*}{\pi_k}\right)^{n_k} \exp\left[\dfrac{(\theta_c - \mu)^2 - (\theta_c^* - \mu)^2}{2\sigma^2}\right]\right\}</annotation></semantics></math><br>
+<strong>4. Spread of the CSMFs.</strong> With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>θ</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar\theta</annotation></semantics></math> the mean of the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mi>c</mi></msub><annotation encoding="application/x-tex">\theta_c</annotation></semantics></math>:<br>
+    draw <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>θ</mi><mo accent="true">‾</mo></mover><mo>,</mo><mspace width="0.222em"></mspace><msup><mi>σ</mi><mn>2</mn></msup><mi>/</mi><mi>C</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mu \sim N(\bar\theta,\ \sigma^2/C)</annotation></semantics></math><br>
+    draw <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>∼</mo><mtext mathvariant="normal">Inverse-Gamma</mtext><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mstyle displaystyle="false"><mfrac><mi>C</mi><mn>2</mn></mfrac></mstyle><mo>−</mo><mn>1</mn><mo>,</mo><mspace width="0.222em"></mspace><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msub><mo>∑</mo><mi>c</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mi>c</mi></msub><mo>−</mo><mi>μ</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sigma^2 \sim \text{Inverse-Gamma}\big(\tfrac C2 - 1,\ \tfrac12 \sum_c (\theta_c - \mu)^2\big)</annotation></semantics></math><br>
+<strong>5.</strong> During the first half of the first run (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">T/2</annotation></semantics></math> of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> iterations), and not after it: every 50 iterations, adjust each <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mi>c</mi></msub><annotation encoding="application/x-tex">\tau_c</annotation></semantics></math> towards 44% acceptance<br>
+<strong>6.</strong> After burn-in, every 10th iteration: keep <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>, and add <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">p_{ic}</annotation></semantics></math> to its running total</div>
+</div>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> in steps 3 and 4 counts the possible causes. Step 1 draws from the exact restricted distribution by adaptive rejection sampling <span class="citation" data-cites="gilks1992">(<a href="#ref-gilks1992" role="doc-biblioref">Gilks and Wild 1992</a>)</span>, on the logarithm of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>ℓ</mi></msub><annotation encoding="application/x-tex">P_\ell</annotation></semantics></math>, where the density has the shape that this method needs (log-concave). Step 4 is the exact draw under the flat prior of <a href="#eq-model" class="quarto-xref">Equation 4</a>; before it, all the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mi>c</mi></msub><annotation encoding="application/x-tex">\theta_c</annotation></semantics></math> are moved by the same amount so that <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>θ</mi><mo accent="true">‾</mo></mover><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\bar\theta = 0</annotation></semantics></math>, which changes no CSMF. Step 5 follows the idea of <span class="citation" data-cites="roberts2009">Roberts and Rosenthal (<a href="#ref-roberts2009" role="doc-biblioref">2009</a>)</span>: each <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mi>c</mi></msub><annotation encoding="application/x-tex">\tau_c</annotation></semantics></math> starts at 0.5 and is multiplied by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">exp</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>r</mi><mi>c</mi></msub><mo>−</mo><mn>0.44</mn><mo stretchy="false" form="postfix">)</mo><mo>×</mo><mn>2</mn><mi>/</mi><msqrt><mi>b</mi></msqrt><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\exp\{(r_c - 0.44) \times 2/\sqrt{b}\}</annotation></semantics></math> after the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>-th batch of 50, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>c</mi></msub><annotation encoding="application/x-tex">r_c</annotation></semantics></math> is the proportion of that batch’s proposals accepted; it stays between <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup><annotation encoding="application/x-tex">10^{-4}</annotation></semantics></math> and 10. Probabilities are computed in logarithms, and a cause whose probability is less than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mn>40</mn></mrow></msup><annotation encoding="application/x-tex">e^{-40}</annotation></semantics></math> times that of the death’s most probable cause gets 0.</p>
+<p>The chain starts with the levels at the experts’ values, moved inside the bounds where they are not (N, E and D− just above <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup><annotation encoding="application/x-tex">10^{-4}</annotation></semantics></math>, each at least 5% above the one below, and I at 0.9), with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mu = 0</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sigma^2 = 1</annotation></semantics></math>, and with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mi>c</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>n</mi><mi>c</mi></msub><mo>+</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\theta_c = \log(n_c + \tfrac12)</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi>c</mi></msub><annotation encoding="application/x-tex">n_c</annotation></semantics></math> counts causes drawn while every cause is equally common. (Were all the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mi>c</mi></msub><annotation encoding="application/x-tex">\theta_c</annotation></semantics></math> equal at first, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math> would be drawn close to 0 and hold them there.)</p>
+<h3 data-number="6.3.1" id="what-the-existing-sampler-does"><span class="header-section-number">6.3.1</span> What the existing sampler does</h3>
+<p>The sampler of InSilicoVA 1.4.2 (Java, <code>InsilicoSampler2</code>) is the method’s own, written by its authors. It draws from the same model with the same four kinds of update, in another order and with other proposals.</p>
+<div id="box-insilico-existing" class="algorithm">
+<p><strong>Algorithm 5E.</strong> InSilicoVA in the existing sampler: one iteration</p>
+<div class="line-block"><strong>1. Causes.</strong> <strong>for</strong> each death <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>: draw <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>∼</mo><mtext mathvariant="normal">Categorical</mtext><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mrow><mi>i</mi><mn>1</mn></mrow></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>p</mi><mrow><mi>i</mi><mi>C</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">y_i \sim \text{Categorical}(p_{i1}, \dots, p_{iC})</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">p_{ic}</annotation></semantics></math> from step 5 of the last iteration<br>
+<strong>2. Spread of the CSMFs.</strong><br>
+    draw <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>θ</mi><mo accent="true">‾</mo></mover><mo>,</mo><mspace width="0.222em"></mspace><msup><mi>σ</mi><mn>2</mn></msup><mi>/</mi><mi>C</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mu \sim N(\bar\theta,\ \sigma^2/C)</annotation></semantics></math><br>
+    draw <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>∼</mo><mtext mathvariant="normal">Inverse-Gamma</mtext><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mstyle displaystyle="false"><mfrac><mrow><mi>C</mi><mo>−</mo><mn>1</mn></mrow><mn>2</mn></mfrac></mstyle><mo>,</mo><mspace width="0.222em"></mspace><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msub><mo>∑</mo><mi>c</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mi>c</mi></msub><mo>−</mo><mi>μ</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sigma^2 \sim \text{Inverse-Gamma}\big(\tfrac{C-1}{2},\ \tfrac12 \sum_c (\theta_c - \mu)^2\big)</annotation></semantics></math><br>
+<strong>3. CSMFs,</strong> all at once. The first possible cause in the list is the reference: its <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> stays at 1<br>
+    propose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>θ</mi><mi>c</mi><mo>*</mo></msubsup><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mi>c</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><msup><mn>0.1</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\theta_c^* \sim N(\theta_c,\ 0.1^2)</annotation></semantics></math> for every other possible cause, and let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>π</mi><mo>*</mo></msup><annotation encoding="application/x-tex">\pi^*</annotation></semantics></math> be the CSMFs they give<br>
+    accept them all, or none, with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mrow><mo stretchy="true" form="prefix">{</mo><mn>1</mn><mo>,</mo><mspace width="0.222em"></mspace><msub><mo>∏</mo><mi>k</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="true"><mfrac><msubsup><mi>π</mi><mi>k</mi><mo>*</mo></msubsup><msub><mi>π</mi><mi>k</mi></msub></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>n</mi><mi>k</mi></msub></msup><mi mathvariant="normal">exp</mi><mrow><mo stretchy="true" form="prefix">[</mo><msub><mo>∑</mo><mi>c</mi></msub><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mi>c</mi></msub><mo>−</mo><mi>μ</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><msubsup><mi>θ</mi><mi>c</mi><mo>*</mo></msubsup><mo>−</mo><mi>μ</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac></mstyle><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">}</mo></mrow></mrow><annotation encoding="application/x-tex">\min\left\{1,\ \prod_{k} \left(\dfrac{\pi_k^*}{\pi_k}\right)^{n_k} \exp\left[\sum_c \dfrac{(\theta_c - \mu)^2 - (\theta_c^* - \mu)^2}{2\sigma^2}\right]\right\}</annotation></semantics></math><br>
+         (here each cause that is impossible for every death adds 1 to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><msup><mi>c</mi><mo>′</mo></msup></msub><msup><mi>e</mi><msub><mi>θ</mi><msup><mi>c</mi><mo>′</mo></msup></msub></msup></mrow><annotation encoding="application/x-tex">\sum_{c&#39;} e^{\theta_{c&#39;}}</annotation></semantics></math>)<br>
+<strong>4. Levels.</strong> <strong>for</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo>=</mo><mn>15</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\ell = 15, \dots, 1</annotation></semantics></math>, between the upper neighbour’s new value and the lower neighbour’s old one:<br>
+    <strong>if</strong> the lower limit is not below the upper <strong>then</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>ℓ</mi></msub><mo>←</mo></mrow><annotation encoding="application/x-tex">P_\ell \leftarrow</annotation></semantics></math> the upper limit<br>
+    <strong>else if</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>ℓ</mi></msub><annotation encoding="application/x-tex">B_\ell</annotation></semantics></math> puts less than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup><annotation encoding="application/x-tex">10^{-8}</annotation></semantics></math> of its probability between them <strong>then</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>ℓ</mi></msub><mo>←</mo></mrow><annotation encoding="application/x-tex">P_\ell \leftarrow</annotation></semantics></math> their midpoint<br>
+    <strong>else</strong> draw <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>ℓ</mi></msub><mo>∼</mo><msub><mi>B</mi><mi>ℓ</mi></msub></mrow><annotation encoding="application/x-tex">P_\ell \sim B_\ell</annotation></semantics></math>, restricted to that interval, by inverting its distribution function<br>
+<strong>5.</strong> <strong>for</strong> each death <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub><mo>←</mo><msub><mi>π</mi><mi>c</mi></msub><msub><mi>L</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub><mi minsize="120%" maxsize="120%" stretchy="true">/</mi><msub><mo>∑</mo><msup><mi>c</mi><mo>′</mo></msup></msub><msub><mi>π</mi><msup><mi>c</mi><mo>′</mo></msup></msub><msub><mi>L</mi><mrow><mi>i</mi><msup><mi>c</mi><mo>′</mo></msup></mrow></msub></mrow><annotation encoding="application/x-tex">p_{ic} \leftarrow \pi_c L_{ic} \big/ \sum_{c&#39;} \pi_{c&#39;} L_{ic&#39;}</annotation></semantics></math>, as plain products<br>
+<strong>6.</strong> After burn-in, every 10th iteration: keep <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math> and the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>ℓ</mi></msub><annotation encoding="application/x-tex">P_\ell</annotation></semantics></math>, and add <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">p_{ic}</annotation></semantics></math> to its running total</div>
+</div>
+<p>The chain starts with each level at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.0001</mn><mo>+</mo><mn>0.9998</mn><mspace width="0.167em"></mspace><msub><mi>v</mi><mi>ℓ</mi></msub></mrow><annotation encoding="application/x-tex">0.0001 + 0.9998\, v_\ell</annotation></semantics></math> (with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v = 0</annotation></semantics></math> for N; the first time step 4 is made, the lower neighbour’s old value is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> itself). It starts with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mu = 0</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sigma^2 = 1</annotation></semantics></math>, the reference cause’s <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> at 1 (and, when the reference is the first of the 61, the next possible cause’s too) and every other <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mi>c</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>100</mn><mspace width="0.167em"></mspace><msub><mi>u</mi><mi>c</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\theta_c = \log(100\,u_c)</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>c</mi></msub><annotation encoding="application/x-tex">u_c</annotation></semantics></math> uniform on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0, 1)</annotation></semantics></math>. The step size 0.1 is the setting <code>jump.scale</code>; it is the same for every cause and stays as set. Two random number generators are started from the one seed: Java’s own, for the causes, the levels and the acceptance, and a Mersenne Twister for the normal and gamma draws. In R a seed therefore fixes the run. In pyOpenVA’s sampler, a C++ version of this one, the seed starts a second generator and the draws come from the first, so every run uses the same random numbers. The two samplers also treat the lowest grade, N, differently: R draws its level and AVA does the same, while in pyOpenVA’s sampler it stays at 0. There a “yes” graded N for a cause rules the cause out; in R and AVA it makes the cause very unlikely.</p>
+<p><strong>Levels set to a midpoint.</strong> In the levels’ update, when less than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup><annotation encoding="application/x-tex">10^{-8}</annotation></semantics></math> of a level’s unrestricted distribution lies between its neighbours, the existing software sets the level to the midpoint between them, and gives no message. This is a sign that the data do not follow the experts’ order. With real deaths it happens to several of the low grades in nearly every iteration. We compared it with drawing every level, on two collections of deaths whose causes are known from elsewhere (hospital diagnoses and physicians’ reviews). Single deaths were assigned about equally well. With every level drawn, the CSMFs were further from the hospital diagnoses, because the low grades then run together, and about as far from the physicians’ causes. So the midpoint serves the method well. What lies behind it is a feature of the model: each grade has one probability, and the probabilities are held in the experts’ order, which these answers do not follow. AVA follows the existing software, and says on the Results page and in the log which levels were set this way.</p>
+<h3 data-number="6.3.2" id="where-ava-differs-and-why-3"><span class="header-section-number">6.3.2</span> Where AVA differs, and why</h3>
+<p><strong>AVA differs</strong> in how the answer is found, not in the model. Three differences can change results:</p>
+<ul>
+<li>Step 3 moves one cause at a time, with a step size that adapts. The existing sampler moves all causes at once with one step size, the setting <code>jump.scale</code>. Its proposals are accepted less and less often as deaths increase: 52% of the time with 200 deaths, 2% with 10,000.</li>
+<li>No cause is the reference. Holding one <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> fixed is a usual way to identify such a model, and does not change it, because only the differences between the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mi>c</mi></msub><annotation encoding="application/x-tex">\theta_c</annotation></semantics></math> matter. But the reference’s CSMF can then rise only if all the other <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mi>c</mi></msub><annotation encoding="application/x-tex">\theta_c</annotation></semantics></math> fall together, which takes many small steps. The reference starts with about 0.1% of the deaths when 50 causes are possible (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mn>1</mn></msup><annotation encoding="application/x-tex">e^1</annotation></semantics></math> against a mean of 50 for each other cause).</li>
+<li>Impossible causes are left out of every sum. In the existing sampler each cause that is impossible for every death counts as 1 in the sums that scale the CSMFs in step 3. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> such causes after it in the list, a small CSMF of the reference settles near <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>e</mi><mo>+</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">e/(e+k)</annotation></semantics></math> of what the deaths assigned to it would give: about 0.6 of it for deaths of all ages (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k = 2</annotation></semantics></math>, the two stillbirth causes), and less when more causes are impossible.</li>
+</ul>
+<p><strong>The first cause in the list.</strong> These last three points act together, and concern above all whichever possible cause is listed first; with some seeds a cause further down was held near zero too. For most files that is sepsis. For 4,100 real deaths in a national sample, the existing sampler gave sepsis at most 0.03% of the deaths in each of five runs, though its own probabilities for those deaths support 0.7%. AVA held no cause near zero there. We tested the reason on 150 made-up deaths, 9% of them from sepsis. With sepsis first, the existing sampler gave it 0.05%. With diarrhoeal diseases put first and nothing else changed, sepsis had 8.7%, and diarrhoeal diseases went from 25% to 3%. The test of convergence looks only at causes above 2%, so it often does not show this.</p>
+<p>The other differences change little or nothing in what is estimated:</p>
+<ul>
+<li>The variance is drawn with shape <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>/</mi><mn>2</mn><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">C/2 - 1</annotation></semantics></math>, which is what the flat prior on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math> in <a href="#eq-model" class="quarto-xref">Equation 4</a> gives. The existing sampler’s <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(C-1)/2</annotation></semantics></math> follows the paper’s own algorithm, which has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">C-1</annotation></semantics></math> degrees of freedom. It is what a flat prior on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math> gives, an equally reasonable choice. With 50 causes the shapes are 24 and 24.5.</li>
+<li>The order of the updates and the way a level is drawn differ. Neither changes what is estimated. Going up the levels or down them decides which neighbour’s value is the new one.</li>
+<li>The seed fixes the run on any machine. Every random number is a function of the seed, the iteration, its purpose and the death, cause or level it is for. The same data, settings and seed give the same results on any number of processors.</li>
+</ul>
+<h2 data-number="6.4" id="sec-convergence"><span class="header-section-number">6.4</span> Run length and convergence</h2>
+<p>By default a run has 4,000 iterations, of which the first half is burn-in, and every 10th of the rest is kept: 200 draws. These are the existing software’s defaults (pyOpenVA’s Customizable mode begins with 3,000 iterations), and AVA takes them over. Convergence is judged for every non-external cause with a mean CSMF above 0.02, by the test of <span class="citation" data-cites="heidelberger1983">Heidelberger and Welch (<a href="#ref-heidelberger1983" role="doc-biblioref">1983</a>)</span>: the retained draws must look stationary at the 5% level, after discarding up to four tenths of them in steps of a tenth, and the half-width of the 95% interval of the mean must be within 10% of the mean. This too is the existing software’s design (<code>csmf.diag</code>, with the test as the R package coda makes it <span class="citation" data-cites="plummer2006">(<a href="#ref-plummer2006" role="doc-biblioref">Plummer et al. 2006</a>)</span>). <strong>AVA differs</strong> in three ways:</p>
+<ul>
+<li>The 0.02 is a fraction of all the deaths analysed. In the existing software it is a fraction of the deaths in the model, without those from injury.</li>
+<li>A run also counts as not converged if no cause was above 0.02. In the existing software the test cannot be made then: the first time, this counts as not converged, and after a lengthening it stops the run.</li>
+<li>A run also counts as not converged if the CSMFs are further than 0.4 (half the sum of the absolute differences) from the average of the deaths’ own probabilities. A chain that is stuck can pass the test of its draws, but not this.</li>
+</ul>
+<div id="box-extend" class="algorithm">
+<p><strong>Algorithm 6.</strong> Automatic lengthening</p>
+<div class="line-block">run <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> iterations (4,000), treat the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">T/2</annotation></semantics></math> as burn-in, and test<br>
+<strong>if</strong> not converged <strong>then</strong> run <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> more, treat the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> as burn-in, and test<br>
+<strong>if</strong> still not converged <strong>then</strong> run <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>T</mi></mrow><annotation encoding="application/x-tex">2T</annotation></semantics></math> more, treat the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>T</mi></mrow><annotation encoding="application/x-tex">2T</annotation></semantics></math> as burn-in, and test<br>
+<strong>if</strong> still not converged <strong>then</strong> stop, and name the causes that did not converge</div>
+</div>
+<p>The test of the draws is what lengthens a run. The comparison with the deaths’ own probabilities is made once, at the end.</p>
+<p>Results come from every 10th iteration of the last part: 200, 400 or 800 draws. Automatic lengthening, and by these amounts, is the existing software’s design. <strong>AVA differs:</strong> a longer run continues the chain exactly where it stopped. The existing software starts a new sampler for each lengthening. It hands over <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math> and the levels’ last values. Only the lower limits of the first levels’ update go back to the experts’ values. Both random number generators start again from the seed. This matters little, because the draws made before the lengthening are not used.</p>
+<h2 data-number="6.5" id="results"><span class="header-section-number">6.5</span> Results</h2>
+<p><strong>Each death.</strong> The probability of cause <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>, written <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>p</mi><mo accent="true">‾</mo></mover><mrow><mi>i</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">\bar p_{ic}</annotation></semantics></math>, is the average of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">p_{ic}</annotation></semantics></math> over the kept iterations. The top cause is the one with the largest average; ties follow the cause list. So far AVA and the existing software do the same. <strong>AVA differs</strong> in three ways:</p>
+<ul>
+<li>It always gives the 2.5% and 97.5% quantiles of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">p_{ic}</annotation></semantics></math> over the same iterations. They show how far the probability depends on what the model learned: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>, and the grades’ probabilities. The existing software gives them on request (<code>get.indiv</code>), worked out again from the kept <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>ℓ</mi></msub><annotation encoding="application/x-tex">P_\ell</annotation></semantics></math>.</li>
+<li>Deaths from injury and external causes have no such interval, because a fixed rule sets their probabilities. A death whose answers rule out every cause has no probabilities, and AVA says so.</li>
+<li>The deaths stay in the order of the file. The existing software lists the injury deaths after the others.</li>
+</ul>
+<p><strong>Few deaths.</strong> With a handful of deaths the model has no stable answer: the flat prior on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math> then leaves the posterior improper, or nearly so, and the results change with the seed and the length of the run. AVA runs InSilicoVA with 20 or more deaths in the model, and warns below 100. The existing R software runs with two deaths or more in the model. pyOpenVA asks for at least 100.</p>
+<p><strong>The population.</strong> With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> deaths in the model and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> injury deaths, whose fixed probabilities are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">w_{ic}</annotation></semantics></math>, each kept draw <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>π</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">\pi^{(t)}</annotation></semantics></math> gives</p>
+<p><span id="eq-combine"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>π</mi><mrow><mi>c</mi><mo>,</mo><mtext mathvariant="normal">all</mtext></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mstyle displaystyle="true"><mfrac><mi>n</mi><mrow><mi>n</mi><mo>+</mo><mi>m</mi></mrow></mfrac></mstyle><mspace width="0.167em"></mspace><msubsup><mi>π</mi><mi>c</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup></mtd><mtd columnalign="left" style="text-align: left"><mi>c</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> not external,</mtext></mrow></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mi>n</mi><mo>+</mo><mi>m</mi></mrow></mfrac></mstyle><munder><mo>∑</mo><mrow><mi>i</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> injury</mtext></mrow></mrow></munder><msub><mi>w</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left"><mi>c</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> external.</mtext></mrow></mtd></mtr></mtable></mrow><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\pi^{(t)}_{c,\text{all}} =
+\begin{cases}
+\dfrac{n}{n+m}\, \pi^{(t)}_c &amp; c \text{ not external,}\\[2ex]
+\dfrac{1}{n+m} \displaystyle\sum_{i \text{ injury}} w_{ic} &amp; c \text{ external.}
+\end{cases}
+ \qquad(8)</annotation></semantics></math></span></p>
+<p>AVA reports the mean and the 2.5% and 97.5% quantiles of these draws <span class="citation" data-cites="hyndman1996">(definition 7 of <a href="#ref-hyndman1996" role="doc-biblioref">Hyndman and Fan 1996</a>)</span>. The CSMFs of external causes have no interval, because the rule that sets them is fixed. The existing software computes the same, and its summary adds the median and the standard deviation.</p>
+<p><strong>Groups by age and sex.</strong> For a group <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> of deaths, the CSMF is the average of the individual probabilities, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>π</mi><mo accent="true">̂</mo></mover><mrow><mi>H</mi><mi>c</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mo stretchy="false" form="prefix">|</mo><mi>H</mi><mo stretchy="false" form="prefix">|</mo></mrow></mfrac><msub><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>H</mi></mrow></msub><msub><mover><mi>p</mi><mo accent="true">‾</mo></mover><mrow><mi>i</mi><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\hat\pi_{Hc} = \frac{1}{|H|} \sum_{i \in H} \bar p_{ic}</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>p</mi><mo accent="true">‾</mo></mover><mrow><mi>i</mi><mi>c</mi></mrow></msub><mo>=</mo><msub><mi>w</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\bar p_{ic} = w_{ic}</annotation></semantics></math> for a death from injury. For all the deaths together AVA reports <a href="#eq-combine" class="quarto-xref">Equation 8</a> instead, so the two differ a little: the model’s own CSMFs leave some room for causes that hardly occur. A group that holds every death is given <a href="#eq-combine" class="quarto-xref">Equation 8</a> too.</p>
+<p><strong>AVA differs:</strong> it adds an interval to a group’s CSMFs that allows for the deaths being a sample. pyOpenVA gives the averages. In R, <code>get.indiv</code> can give an interval for a group: the quantiles, over the kept draws, of the group’s average <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">p_{ic}</annotation></semantics></math>. That shows the uncertainty of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math> and the grades’ probabilities. In AVA, in each kept iteration <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> every one of the group’s <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi>H</mi></msub><annotation encoding="application/x-tex">n_H</annotation></semantics></math> deaths in the model gets a random weight <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mi>i</mi></msub><mo>∼</mo><mtext mathvariant="normal">Exponential</mtext><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\omega_i \sim \text{Exponential}(1)</annotation></semantics></math>, and</p>
+<p><span id="eq-group"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>π</mi><mrow><mi>H</mi><mi>c</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>=</mo><mfrac><msub><mi>n</mi><mi>H</mi></msub><mrow><mo stretchy="false" form="prefix">|</mo><mi>H</mi><mo stretchy="false" form="prefix">|</mo></mrow></mfrac><mspace width="0.167em"></mspace><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>ω</mi><mi>i</mi></msub><mspace width="0.167em"></mspace><mn mathvariant="bold">𝟏</mn><mo stretchy="false" form="prefix">[</mo><msubsup><mi>y</mi><mi>i</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>=</mo><mi>c</mi><mo stretchy="false" form="postfix">]</mo></mrow><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>ω</mi><mi>i</mi></msub></mrow></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>9</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\pi^{(t)}_{Hc} = \frac{n_H}{|H|}\,
+\frac{\sum_{i} \omega_i\, \mathbf 1[y_i^{(t)} = c]}{\sum_{i} \omega_i} .
+ \qquad(9)</annotation></semantics></math></span></p>
+<p>The interval of a cause that is not external runs between the 2.5% and 97.5% quantiles of these. An external cause has the same CSMF in every draw, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mrow><mo stretchy="false" form="prefix">|</mo><mi>H</mi><mo stretchy="false" form="prefix">|</mo></mrow></mfrac><msub><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>H</mi></mrow></msub><msub><mi>w</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\frac{1}{|H|} \sum_{i \in H} w_{ic}</annotation></semantics></math> over the group’s injury deaths, and so no interval. This is the Bayesian bootstrap <span class="citation" data-cites="rubin1981">(<a href="#ref-rubin1981" role="doc-biblioref">Rubin 1981</a>)</span>. It allows for both kinds of uncertainty: which cause each death had, and which deaths happened to be interviewed. So a group’s interval means the same as the interval for all the deaths, and is wider the fewer deaths the group has.</p>
+<h1 data-number="7" id="sec-sizes"><span class="header-section-number">7</span> How far the results are from the existing software’s</h1>
+<p>AVA offers the same methods, with revisions to the conversion, the data check and the sampler, so its results are not the same. How far they move depends on the data. In the first three rows the existing software also converted the file:</p>
+<div id="tbl-sizes" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sizes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 5: The existing software’s data check and method against AVA’s. The distance is half the sum of the absolute differences. InSilicoVA was run with several seeds on each side.
+</figcaption>
+<div aria-describedby="tbl-sizes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Data</th>
+<th style="text-align: left;">Method</th>
+<th style="text-align: right;">Deaths with another most probable cause</th>
+<th style="text-align: right;">Distance between the CSMFs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">About 1,000 made-up interviews, tidy answers</td>
+<td style="text-align: left;">InterVA5</td>
+<td style="text-align: right;">under 1%</td>
+<td style="text-align: right;">0.002</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">The built-in example, 103 made-up interviews, against pyOpenVA</td>
+<td style="text-align: left;">InterVA5</td>
+<td style="text-align: right;">4%</td>
+<td style="text-align: right;">0.04</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">The same example, against pyOpenVA</td>
+<td style="text-align: left;">InSilicoVA</td>
+<td style="text-align: right;">10 to 12%</td>
+<td style="text-align: right;">0.09 to 0.11</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">7,700 hospital deaths of adults, same indicators</td>
+<td style="text-align: left;">InterVA5</td>
+<td style="text-align: right;">12%</td>
+<td style="text-align: right;">0.07</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">The same</td>
+<td style="text-align: left;">InSilicoVA</td>
+<td style="text-align: right;">13%</td>
+<td style="text-align: right;">0.09</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4,100 deaths in a national sample, aged 12 and over, same indicators</td>
+<td style="text-align: left;">InterVA5</td>
+<td style="text-align: right;">7%</td>
+<td style="text-align: right;">0.03</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">The same</td>
+<td style="text-align: left;">InSilicoVA</td>
+<td style="text-align: right;">9%</td>
+<td style="text-align: right;">0.04</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<ul>
+<li>Most of the difference comes from the data check. The existing check can write a screening answer from its follow-up, and AVA’s removes follow-ups that contradict their screening question, where the questionnaire ties the two together (<a href="#sec-check" class="quarto-xref">Section 4</a>). From the same checked answers InterVA5’s probabilities are the same for all the deaths in the last four rows, and InSilicoVA gives another most probable cause for 1% of them. Where a changed grade applies (<a href="#sec-notation" class="quarto-xref">Section 1</a>), InterVA5’s probabilities can differ too.</li>
+<li>The whole existing route can also leave more deaths out. It leaves out deaths whose sex or age is written in a form it does not expect, such as with a capital letter, and deaths with no answer it counts.</li>
+</ul>
+<h1 data-number="8" id="sec-known"><span class="header-section-number">8</span> How close the results are to known causes</h1>
+<p>The two collections of real deaths in <a href="#tbl-sizes" class="quarto-xref">Table 5</a> have causes assigned by others: from hospital records, and by physicians who read the interview. <a href="#tbl-known" class="quarto-xref">Table 6</a> compares both programs with them, over the deaths that both give a result. The website’s page <a href="https://verbalautopsy.org/comparison.html">AVA compared with the R versions</a> explains the measures, and describes and credits the data.</p>
+<div id="tbl-known" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-known-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 6: The existing software → AVA, against the known causes. Bold: the 95% interval of the difference leaves out 0. InSilicoVA is the mean of five seeds on each side.
+</figcaption>
+<div aria-describedby="tbl-known-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<colgroup>
+<col style="width: 19%">
+<col style="width: 16%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Deaths</th>
+<th style="text-align: left;">Method</th>
+<th style="text-align: right;">Most probable cause right</th>
+<th style="text-align: right;">Mean CCC</th>
+<th style="text-align: right;">CSMF accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">7,700 adults in hospital, 31 causes</td>
+<td style="text-align: left;">InterVA5</td>
+<td style="text-align: right;"><strong>29.9 → 32.0%</strong></td>
+<td style="text-align: right;"><strong>0.247 → 0.287</strong></td>
+<td style="text-align: right;">0.803 → 0.801</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">The same</td>
+<td style="text-align: left;">InSilicoVA</td>
+<td style="text-align: right;"><strong>31.6 → 34.1%</strong></td>
+<td style="text-align: right;"><strong>0.278 → 0.332</strong></td>
+<td style="text-align: right;">0.777 → 0.783</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">4,100 deaths in a national sample, aged 12 and over, 31 causes</td>
+<td style="text-align: left;">InterVA5</td>
+<td style="text-align: right;"><strong>46.9 → 46.2%</strong></td>
+<td style="text-align: right;">0.328 → 0.326</td>
+<td style="text-align: right;">0.802 → 0.797</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">The same</td>
+<td style="text-align: left;">InSilicoVA</td>
+<td style="text-align: right;">50.3 → 49.7%</td>
+<td style="text-align: right;">0.370 → 0.365</td>
+<td style="text-align: right;"><strong>0.793 → 0.785</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The measures are those usual for verbal autopsy <span class="citation" data-cites="murray2011">(<a href="#ref-murray2011" role="doc-biblioref">Murray et al. 2011</a>)</span>. Chance-corrected concordance (CCC), in the form corrected in 2014 <span class="citation" data-cites="murray2014erratum">(<a href="#ref-murray2014erratum" role="doc-biblioref">Murray, Lozano, Flaxman, Vahdatpour, et al. 2014</a>)</span>, is about single deaths: 0 is chance and 1 is perfect. CSMF accuracy is about the population: 1 is perfect.</p>
+<p>For single deaths AVA was somewhat closer to the known causes for the adults in hospital, and there was little difference in the national sample. For the CSMFs there was little between the two programs. Nearly all of the difference comes from the data check (<a href="#sec-sizes" class="quarto-xref">Section 7</a>).</p>
+<p>The adults in hospital come from the collection that InterVA5’s authors used for part of the probbase <span class="citation" data-cites="byass2019">(<a href="#ref-byass2019" role="doc-biblioref">Byass et al. 2019</a>)</span>. Both methods use the probbase, so the scores for these deaths may be somewhat better than they would be with new data. This affects the existing software and AVA alike.</p>
+<p>Some of these numbers can be set beside published ones. CCC can be compared where the lists of causes are alike. CSMF accuracy depends on the causes of death in the collection, so it can be compared only between studies that score in the same way. <a href="#tbl-known" class="quarto-xref">Table 6</a> scores each collection once, as it is. Studies of hospital deaths usually take the median over many test sets whose CSMFs are drawn at random <span class="citation" data-cites="murray2011">(<a href="#ref-murray2011" role="doc-biblioref">Murray et al. 2011</a>)</span>. Scored so, over 500 such sets, the adults in hospital give 0.61 with the existing InterVA5 and 0.63 with AVA’s, and 0.61 and 0.64 with InSilicoVA. A published evaluation of InterVA-4 on adults from the same collection found a median of 0.625, and of 0.238 for CCC, when the interviews included what the family knew from health care, and 0.611 and 0.234 when they did not <span class="citation" data-cites="murray2014">(<a href="#ref-murray2014" role="doc-biblioref"><span class="nocase">Murray, Lozano, Flaxman, Serina, et al.</span> 2014</a>)</span>. It used another, shorter list of causes than the collection’s own, so the comparison is rough.</p>
+<p>For scale, if every cause were given the same CSMF, the CSMF accuracy would be about 0.72 for the adults in hospital and 0.48 for the national sample.</p>
+<p>Deaths in another place may give another answer. While AVA was being developed, these same deaths helped to decide some of its details. That may make AVA look a little better here than it would with new data, so the comparison should be repeated with deaths that played no part in its development. With either program the most probable cause was the known one for 30 to 50% of the deaths.</p>
+<h1 data-number="9" id="sec-limits"><span class="header-section-number">9</span> What the results do not tell you</h1>
+<ul>
+<li>Both methods assume that answers are independent once the cause is known. In fact some go together, such as fever and chills, so the probabilities for single deaths are more extreme than they should be.</li>
+<li>Both depend on the experts’ grades. A grade that is off affects every result.</li>
+<li>An InterVA5 probability and an InSilicoVA probability are not comparable. They come from different models, and InterVA5, by design, does not use a “no”.</li>
+</ul>
+<h1 class="unnumbered" id="references">References</h1>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-byass2020guide" class="csl-entry" role="listitem">
+Byass, Peter. 2020. <em><span>InterVA-5.1</span> User Guide</em>. <a href="https://github.com/peterbyass/InterVA-5/blob/master/Download%20of%20InterVA-5%20software/InterVA-5.1%20UG.pdf">https://github.com/peterbyass/InterVA-5/blob/master/Download%20of%20InterVA-5%20software/InterVA-5.1%20UG.pdf</a>.
+</div>
+<div id="ref-byass2012" class="csl-entry" role="listitem">
+Byass, Peter, Daniel Chandramohan, Samuel J. Clark, et al. 2012. <span>‘Strengthening Standardised Interpretation of Verbal Autopsy Data: The New <span>InterVA-4</span> Tool’</span>. <em>Global Health Action</em> 5 (1): 19281. <a href="https://doi.org/10.3402/gha.v5i0.19281">https://doi.org/10.3402/gha.v5i0.19281</a>.
+</div>
+<div id="ref-byass2019" class="csl-entry" role="listitem">
+Byass, Peter, Laith Hussain-Alkhateeb, Lucia D’Ambruoso, et al. 2019. <span>‘An Integrated Approach to Processing <span>WHO-2016</span> Verbal Autopsy Data: The <span>InterVA-5</span> Model’</span>. <em>BMC Medicine</em> 17: 102. <a href="https://doi.org/10.1186/s12916-019-1333-6">https://doi.org/10.1186/s12916-019-1333-6</a>.
+</div>
+<div id="ref-gilks1992" class="csl-entry" role="listitem">
+Gilks, W. R., and P. Wild. 1992. <span>‘Adaptive Rejection Sampling for <span>Gibbs</span> Sampling’</span>. <em>Applied Statistics</em> 41 (2): 337–48. <a href="https://doi.org/10.2307/2347565">https://doi.org/10.2307/2347565</a>.
+</div>
+<div id="ref-heidelberger1983" class="csl-entry" role="listitem">
+Heidelberger, Philip, and Peter D. Welch. 1983. <span>‘Simulation Run Length Control in the Presence of an Initial Transient’</span>. <em>Operations Research</em> 31 (6): 1109–44. <a href="https://doi.org/10.1287/opre.31.6.1109">https://doi.org/10.1287/opre.31.6.1109</a>.
+</div>
+<div id="ref-hussain2019" class="csl-entry" role="listitem">
+Hussain-Alkhateeb, Laith, Lucia D’Ambruoso, Stephen Tollman, et al. 2019. <span>‘Enhancing the Value of Mortality Data for Health Systems: Adding <span>Circumstances Of Mortality CATegories</span> (<span>COMCATs</span>) to Deaths Investigated by Verbal Autopsy’</span>. <em>Global Health Action</em> 12 (1): 1680068. <a href="https://doi.org/10.1080/16549716.2019.1680068">https://doi.org/10.1080/16549716.2019.1680068</a>.
+</div>
+<div id="ref-hyndman1996" class="csl-entry" role="listitem">
+Hyndman, Rob J., and Yanan Fan. 1996. <span>‘Sample Quantiles in Statistical Packages’</span>. <em>The American Statistician</em> 50 (4): 361–65. <a href="https://doi.org/10.1080/00031305.1996.10473566">https://doi.org/10.1080/00031305.1996.10473566</a>.
+</div>
+<div id="ref-leitao2013" class="csl-entry" role="listitem">
+<span class="nocase">Leitao, Jordana, Daniel Chandramohan, Peter Byass, et al.</span> 2013. <span>‘Revising the <span>WHO</span> Verbal Autopsy Instrument to Facilitate Routine Cause-of-Death Monitoring’</span>. <em>Global Health Action</em> 6 (1): 21518. <a href="https://doi.org/10.3402/gha.v6i0.21518">https://doi.org/10.3402/gha.v6i0.21518</a>.
+</div>
+<div id="ref-li2023" class="csl-entry" role="listitem">
+Li, Zehang Richard, Jason Thomas, Eungang Choi, Tyler H. McCormick, and Samuel J. Clark. 2023. <span>‘The <span class="nocase">openVA</span> Toolkit for Verbal Autopsies’</span>. <em>The R Journal</em> 14 (4): 316–34. <a href="https://doi.org/10.32614/RJ-2023-020">https://doi.org/10.32614/RJ-2023-020</a>.
+</div>
+<div id="ref-mccormick2016" class="csl-entry" role="listitem">
+McCormick, Tyler H., Zehang Richard Li, Clara Calvert, Amelia C. Crampin, Kathleen Kahn, and Samuel J. Clark. 2016. <span>‘Probabilistic Cause-of-Death Assignment Using Verbal Autopsies’</span>. <em>Journal of the American Statistical Association</em> 111 (515): 1036–49. <a href="https://doi.org/10.1080/01621459.2016.1152191">https://doi.org/10.1080/01621459.2016.1152191</a>.
+</div>
+<div id="ref-murray2014" class="csl-entry" role="listitem">
+<span class="nocase">Murray, Christopher J. L., Rafael Lozano, Abraham D. Flaxman, Peter Serina, et al.</span> 2014. <span>‘Using Verbal Autopsy to Measure Causes of Death: The Comparative Performance of Existing Methods’</span>. <em>BMC Medicine</em> 12: 5. <a href="https://doi.org/10.1186/1741-7015-12-5">https://doi.org/10.1186/1741-7015-12-5</a>.
+</div>
+<div id="ref-murray2011" class="csl-entry" role="listitem">
+Murray, Christopher J. L., Rafael Lozano, Abraham D. Flaxman, Alireza Vahdatpour, and Alan D. Lopez. 2011. <span>‘Robust Metrics for Assessing the Performance of Different Verbal Autopsy Cause Assignment Methods in Validation Studies’</span>. <em>Population Health Metrics</em> 9: 28. <a href="https://doi.org/10.1186/1478-7954-9-28">https://doi.org/10.1186/1478-7954-9-28</a>.
+</div>
+<div id="ref-murray2014erratum" class="csl-entry" role="listitem">
+Murray, Christopher J. L., Rafael Lozano, Abraham D. Flaxman, Alireza Vahdatpour, and Alan D. Lopez. 2014. <span>‘Erratum to: Robust Metrics for Assessing the Performance of Different Verbal Autopsy Cause Assignment Methods in Validation Studies’</span>. <em>Population Health Metrics</em> 12: 7. <a href="https://doi.org/10.1186/1478-7954-12-7">https://doi.org/10.1186/1478-7954-12-7</a>.
+</div>
+<div id="ref-nichols2018" class="csl-entry" role="listitem">
+Nichols, Erin K., Peter Byass, Daniel Chandramohan, et al. 2018. <span>‘The <span>WHO</span> 2016 Verbal Autopsy Instrument: An International Standard Suitable for Automated Analysis by <span>InterVA</span>, <span>InSilicoVA</span>, and <span>Tariff</span> 2.0’</span>. <em>PLOS Medicine</em> 15 (1): e1002486. <a href="https://doi.org/10.1371/journal.pmed.1002486">https://doi.org/10.1371/journal.pmed.1002486</a>.
+</div>
+<div id="ref-plummer2006" class="csl-entry" role="listitem">
+Plummer, Martyn, Nicky Best, Kate Cowles, and Karen Vines. 2006. <span>‘<span>CODA</span>: Convergence Diagnosis and Output Analysis for <span>MCMC</span>’</span>. <em>R News</em> 6 (1): 7–11. <a href="https://journal.r-project.org/archive/">https://journal.r-project.org/archive/</a>.
+</div>
+<div id="ref-roberts2009" class="csl-entry" role="listitem">
+Roberts, Gareth O., and Jeffrey S. Rosenthal. 2009. <span>‘Examples of Adaptive <span>MCMC</span>’</span>. <em>Journal of Computational and Graphical Statistics</em> 18 (2): 349–67. <a href="https://doi.org/10.1198/jcgs.2009.06134">https://doi.org/10.1198/jcgs.2009.06134</a>.
+</div>
+<div id="ref-rubin1981" class="csl-entry" role="listitem">
+Rubin, Donald B. 1981. <span>‘The <span>Bayesian</span> Bootstrap’</span>. <em>The Annals of Statistics</em> 9 (1): 130–34. <a href="https://doi.org/10.1214/aos/1176345338">https://doi.org/10.1214/aos/1176345338</a>.
+</div>
+</div>
+
+
+
+
+
+</body></html>

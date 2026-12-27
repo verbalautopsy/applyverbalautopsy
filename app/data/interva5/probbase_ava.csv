@@ -1,0 +1,355 @@
+indic,sdesc,subst,samb,a_nrp,a_pend_6w,a_preg,b_0101,b_0102,b_0103,b_0104,b_0105,b_0106,b_0107,b_0108,b_0109,b_0110,b_0111,b_0112,b_0199,b_0201,b_0202,b_0203,b_0204,b_0205,b_0299,b_0301,b_0302,b_0303,b_0401,b_0402,b_0403,b_0499,b_0501,b_0502,b_0601,b_0602,b_0701,b_0801,b_0901,b_0902,b_0903,b_0904,b_0905,b_0906,b_0907,b_0908,b_0999,b_1001,b_1002,b_1003,b_1004,b_1006,b_1099,b_1101,b_1102,b_1201,b_1202,b_1203,b_1204,b_1205,b_1206,b_1207,b_1208,b_1209,b_1210,b_1299,b_9800,c_cult,c_emer,c_hsys,c_inev,c_know,c_resr
+,probbase v19 20210720,,,A+,A-,A-,C+,C+,B,C,E,D-,C,D,B-,D,E,D-,D,C,C,C,C,C,C,C,C+,B-,B+,B,E,B+,B-,C,C-,C,C+,B-,D,C-,C-,C-,D,D,D,E,C,C,B-,C,C,C+,B+,C,C-,B,C,C+,C+,C+,C+,C+,B,B,C,B,B-,A-,A-,A-,A-,A-,A-
+i004a,d wet,Y,B,A,A,A,A-,A-,A,A-,A+,A-,B,A-,A-,A,A-,A+,A-,A,A,A,A,A,A,A-,A,A-,A-,A-,A,A-,A,A,A-,A-,A-,A-,A,A,A,A,A,A,A,A,A,A,A,A-,A-,A-,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A-,A,A,A,A,A,A
+i004b,d dry,Y,B,A,A,A,A,A,A,A,B,A,A,A,A,A,A,A-,A,A,A,A,A,A,A,A,A-,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A,A-,A,A,A-,A,A,A,A,A,A,A,A,A,A,A,A,A,A
+i019a,male,Y,S,N,N,N,A,A,A,A,A,A,A,A,A+,A,A,A,A,A+,A+,A+,N,A-,A,A,A,A,A+,A,A,A,A+,A,A,A+,A,A,N,N,N,N,N,N,N,N,N,A,A,A,A,A,A,A,A,A+,A+,A,A+,A,A,A,A,A+,A,A,A,A,A,A,A,A,A
+i019b,female,Y,S,I,I,I,A,A,A,A,A,A,A,A,A-,A,A,A,A,A,A,A-,I,A+,A,A,A,A,A,A,A,A,A,A,A,A-,A,A,I,I,I,I,I,I,I,I,I,A,A,A,A,A,A,A,A,A-,A-,A,A-,A,A,A,A,A-,A,A,A,A,A,A,A,A,A
+i022a,65+,Y,A,N,N,N,A-,A-,C+,B,B+,D+,B+,B-,A-,N,E,D,A-,A-,A,A,A-,A+,A,A-,B+,A,A,A,C-,A+,A+,A-,A,A-,A,A-,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,B+,A-,A-,B,A-,A-,B+,B+,B,A-,A-,A,B,C,B,A+,B,C
+i022b,50 to 64,Y,A,N,N,N,B+,B+,A-,B,B,D+,B+,B-,A-,D-,D,D,A-,B-,A,A-,B-,A-,A-,B-,B,A-,A-,A-,C-,A-,A-,A-,A-,B,A-,A-,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,A-,B-,B-,B+,B-,B-,B+,A-,A-,B-,A-,A-,B,B,B,B+,B,B
+i022c,15 to 49,Y,A,A+,B,B,B,B,A,B,B,D+,A-,B,A,D,B+,C,A-,B,B,B,B,B,A-,B,B,B+,B,B,B-,B,C+,A-,A-,B,B+,A-,A+,A+,A+,A+,A+,A+,A+,A+,A+,N,N,N,N,C,N,N,N,A,B,B,A,B,B,A,A,A+,B,A,A-,B,B,B,C,C,B
+i022d,5 to 14,Y,A,A+,C,C,B,B,C,C,B+,A-,B,B+,B-,D,A,B+,A-,N,N,N,N,N,D,C+,B+,B-,D+,C,A-,C,D-,B,B,C+,B-,A-,C,C,C,C,C,C-,D,D,D,N,N,N,N,B-,N,N,N,B+,C+,C+,A-,C+,C+,B,B-,B-,C+,B+,C+,B,B+,B,D,B,C
+i022e,1 to 4,Y,A,N,N,N,B+,B+,C,A,A,A,B+,B+,C-,A+,B+,A,B,N,N,N,N,N,D,B+,A,B-,D,D,A,D+,N,B-,B,C+,B-,B-,N,N,N,N,N,N,N,N,N,N,N,N,N,B+,N,N,N,B-,B,B,B+,B,B,B-,N,C+,B,B,D,B-,A-,B,D,A-,D
+i022f,1 to 11m,Y,A,N,N,N,A-,A-,D+,A,B+,A,B+,A-,D-,B+,D,C-,B-,N,N,N,N,N,D,D,B,C-,D-,D,A-,D,N,D-,B-,C-,C+,B-,N,N,N,N,N,N,N,N,N,N,N,N,N,A,N,N,N,C+,D,C,C+,B-,B-,C+,N,C-,C,C+,D,C,A,A-,D,A,D
+i022g,neonate,Y,A,N,N,N,N,N,E,B-,D,B-,B+,A,N,N,E,E,B,N,N,N,N,N,N,N,D,C-,D-,N,D,D,N,N,C+,N,N,B-,N,N,N,N,N,N,N,N,N,I,I,I,I,A,I,I,I,D+,D+,B-,C-,B-,B-,C,N,D-,C,C,N,C,A,A,D,A,D
+i022h,d day0,Y,B,N,N,N,N,N,N,D,N,N,E,E,N,N,N,N,E,N,N,N,N,N,N,E,E,E,E,E,E,E,N,E,E,E,E,E,N,N,N,N,N,N,N,N,N,A+,A+,E,E,C,B,N,N,D,D,D,D,D,D,D,N,D,D,D,E,D,I,A,C,D,D
+i022i,d day1,Y,B,N,N,N,N,N,N,C,N,N,E,E,N,N,N,N,E,N,N,N,N,N,N,E,E,E,E,E,E,E,N,E,E,E,E,E,N,N,N,N,N,N,N,N,N,A-,A-,C,C,D,B,N,N,D,D,D,D,D,D,D,N,D,D,D,E,C,A+,A,C,C,C
+i022j,d day2-6,Y,B,N,N,N,N,N,N,C,N,N,C,C,N,N,N,N,C,N,N,N,N,N,N,D,C,D,D,D,D,D,N,D,D,D,D,D,N,N,N,N,N,N,N,N,N,D,D,A,A,D,B,N,N,D,D,D,D,D,D,D,N,D,D,D,D,C,A,A,C,C,B-
+i022k,d wk2-4,Y,B,N,N,N,N,N,N,C+,N,N,C+,D,N,N,E,E,C,N,N,N,N,N,N,D,C,D,D,D,D,D,N,D,D,D,D,D,N,N,N,N,N,N,N,N,N,E,D,A,A,D,B,N,N,D,D,D,D,D,D,N,N,D,D,D,D,C,B,A,C,C,B-
+i022l,f 12-19,Y,W,A,B+,B+,D,D,D,D,C-,C-,C,D,D,D,D,D,C,C,C,C,C,C,D,D,D,D,D,D,C,C,D,C,C,D,D,C,A-,A+,A-,A-,A,A,A-,A-,A-,N,N,N,N,N,N,N,N,C,C,C,C,C,C,C,C,C,C,D,C,C,A,A,D,C,C
+i022m,f 20-34,Y,W,A,B+,B+,C,C,C+,C,C+,C-,C,C,C,C-,C,D,C,C,C,C,B,C,D,C,C,C,C,C,C,C,C,C,C,C,C,C,A,A-,A-,A,A-,A,A,A-,A-,N,N,N,N,N,N,N,N,C,C,C,C,C,C,C,C,C,C,D,C,C,B,A,D,C,C
+i022n,f 30-49,Y,W,A+,B,B,C,C,C+,C,C,C-,C,C,C+,C-,C,D,D,B,B-,B-,A,B-,D,C,C,C,B,B,C,B,C,C,C,B,B,C,B+,A-,A-,A-,A-,A-,A,A,A-,N,N,N,N,N,N,N,N,C,C,C,C,C,C,C,C,C,C,D,B,B,C,B,C,B,B
+i059o,married,Y,B,A,A+,A+,C,C,C+,C,C,C-,C,C,C,C,C,D-,D,C,C,C,C,C,D,C,C,C,C,C,C,B,C,C,C,C,C,C,A-,A-,A-,A-,A-,A-,A-,A-,A-,N,N,N,N,N,N,N,N,C,C,C,C,C,C,C,C,C,C,D,C,C,B,B+,B+,C,B
+i077o,injury,Y,M,B,B-,B-,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,N,N,I,I,I,I,I,I,I,I,I,I,I,E,D,A,D,B+,D,C
+i079o,inj rta,Y,M,C-,C-,C-,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,N,N,I,D,C,C,C,E,E,C,C,E,E,E,D,A,D,B,D,C
+i082o,inj nrta,Y,M,D,D,D,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,N,N,D,I,D,D,D,E,E,C,D,E,E,E,D,A,D,B,D,C
+i083o,inj fall,Y,M,C+,C+,C+,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,N,N,E,E,I,C,C+,E,E,C,D,E,E,E,D,A,D,B,D,C
+i084o,inj poison,Y,M,C-,C-,C-,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,N,N,E,E,E,E,E,E,I,A,E,E,E,E,C,A,D,B,C,C
+i085o,inj drown,Y,M,C,C,C,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,N,N,E,E,E,I,E,E,E,C,D,D,E,E,C,A,D,B,C,C
+i086o,inj venom,Y,M,D-,D-,D-,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,N,N,E,E,E,E,E,I,E,E,E,E,E,E,C,A,D,B,C,C
+i087o,inj anim,Y,M,C,C,C,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,D,D,E,D,N,N,N,E,E,E,C,N,D,A,D,B,D,C
+i089o,inj burn,Y,M,C,C,C,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,C,C,E,E,A,E,E,E,E,E,E,N,D,A,D,B,D,C
+i090o,inj viol,Y,M,C,C,C,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,N,N,E,E,E,D-,D-,E,E,E,I,E,E,E,D,A,D,B,D,C
+i091o,inj gun,Y,M,C,C,C,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,E,E,E,E,E,E,E,A,B,E,E,N,D,A,D,B+,D,C
+i092o,inj stab,Y,M,C,C,C,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,E,E,E,E,E,E,E,A-,B,C,E,N,D,A,D,B+,D,C
+i093o,inj strng,Y,M,C,C,C,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,E,E,E,E,E,E,E,A,E,D,E,N,D,A,D,B,D,C
+i094o,inj blfor,Y,M,C,C,C,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,C,D,C,E,E,E,E,E,A,C,D,N,D,A,D,B,D,C
+i095o,inj nature,Y,M,D-,D-,D-,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,N,N,E,E,E,E,E,E,E,E,E,I,E,E,D,A,D,B,D,C
+i096o,inj elec,Y,M,C,C,C,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,B,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,C,C,C,C,N,D,A,D,B,D,C
+i098o,inj accid,Y,M,C,C,C,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,A,A,A,A,A,A,A,N,N,A,B,N,D,A,D,B,D,C
+i099o,inj suic,Y,M,C-,C,C,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,E,E,E,E,E,E,E,I,E,E,E,E,B,A,D,B,D,C
+i100o,inj int,Y,M,D-,D-,D-,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,N,N,E,E,E,E,E,E,E,E,I,E,E,E,D,A,D,B+,D,C
+i104o,ever cry,N,M,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,A,A,N,N,E,N,A,A,N,N,N,N,N,N,N,N,N,N,N,N,D,D,C,A,D,D
+i105o,cry little,Y,M,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,A-,D,D,D,D,B,N,N,N,N,N,N,N,N,N,N,N,N,N,N,D,D,C,C,D,D
+i106a,cry 5+m,Y,M,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,C,B-,C,C,C,E,N,N,N,N,N,N,N,N,N,N,N,N,N,N,D,D,C,C,D,D
+i107o,cry stop,Y,M,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,E,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,B-,B,B-,B-,B-,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,D,D,C,C,D,D
+i108a,cry st 1+d,Y,M,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,E,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,C,C+,C-,C+,C,E,N,N,N,N,N,N,N,N,N,N,N,N,N,N,D,D,D,D,D,D
+i109o,ever move,N,M,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,B,B,N,N,E,N,A,A,N,N,N,N,N,N,N,N,N,N,N,N,D,D,C,A,D,D
+i110o,ever breathe,N,M,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,B,B,N,N,E,N,A-,A-,N,N,N,N,N,N,N,N,N,N,N,N,D,D,C,A,D,D
+i111o,brth little,Y,M,N,N,N,N,N,N,N,N,N,E,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,B,D,E,E,D,D,N,N,E,E,E,E,E,E,E,N,E,E,E,N,D,D,D,D,D,D
+i112o,brth prob,Y,M,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,B,I,D,E,C,E,N,N,N,N,N,N,N,N,N,N,N,N,N,N,D,D,D,D,D,D
+i113o,brth assis,Y,M,N,N,N,N,N,N,D,N,N,D,D,N,E,N,N,D,N,N,N,N,N,N,N,D,N,D,D,D,D,N,D,D,D,D,D,N,N,N,N,N,N,N,N,N,A-,I,C-,C-,C-,D,N,N,E,E,E,E,E,D,E,N,D,E,D,E,D,D,D,D,D,D
+i114o,born dead,Y,M,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,I,A,N,N,N,N,N,N,N,N,N,N,N,N,C,D,B,A,C,D
+i115o,bruised,Y,M,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,E,C,N,N,C,D,B,C,N,N,N,N,N,N,N,N,N,N,N,N,D,D,D,B,D,D
+i116o,macerated,Y,M,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,A+,N,N,N,N,N,N,N,N,N,N,N,N,D,D,D,A,D,D
+i120a,ill <3w,Y,M,A,A,A-,A,A,C,A,A+,A,A+,A,D,B-,A+,I,A+,D,D,D,D,D,D,D,D,A-,A+,A,C,B,D,A+,A-,A-,A-,A,A+,A,A+,A+,A+,A,A-,A+,A,A+,A+,A+,A+,B,A+,I,I,A+,A+,A+,A+,A+,A+,A+,A+,A+,A+,A+,D,A,A,A,A,A,A-
+i120b,ill 3+w,Y,M,A,B+,B+,B,B,A+,B+,E,B+,E,C,A+,A+,D,E,C,A+,A+,A+,A+,A+,A+,A,A,A,C,B,A,A,A+,A-,A-,A,A,A,C,B,C,C,D,B,B,D,A-,D,N,D,D,B,C,N,N,C,C,C,D,C,C,C,C,C-,C,C,A+,A,D,A,A,A,A+
+i123o,sudden,Y,M,A-,A-,A+,B,B,C+,C,B,B-,A-,C,C,N,B,B-,B,D,D,D,D,D,D,B,C-,C,A+,A,C,A,D,A,A,C,C,A+,A,A,A+,A+,A,A-,A-,A,A,A,A,B,B,B,A,I,I,A+,A+,A+,A+,A+,A,A-,A-,A+,A,A+,B,C,A+,D,A+,E,D
+i125o,dia tb,Y,M,C,C,C,D,D,D,D,D,D,D,D,A+,D,D,D-,D-,D,D,E,D,D,D,C,D,C,C,C,D,D,D,D,C,C,C,C,C,C,C,C,C,C,C,C,C,D,N,D,D,D,N,N,N,D,D,D,D,D,D,D,D,D,D,D,D,C,D,B,C,B,C
+i127o,dia HIV,Y,M,B,B,B,C,D,I,D,D,C,C,C,D,C,D,D-,D-,C,C,C,C,C,C,C,D,B,B,C,D,D,C,B,B,B,B,B,B,B,B,B,B,B-,B,B,C,D,D,D,D,D,N,N,N,C,D,D,C,D,D,C,B+,C,D,C,E,B,D,B,B,B,C
+i128o,dia mal+,Y,M,C+,C+,B-,E,D,D,C,A+,D,D-,D,D,D,E,E,D-,D,D,D,D,D,D,C+,C-,C-,C-,D,D,D,C-,C-,C-,C,C-,C-,C,C,C,C,C,C,C,C,C,D,D,D,D,C-,N,N,N,D,D,D,D,D,D,D,D,D,D,C,C-,C,A,B,D,B,C
+i129o,dia mal-,Y,M,B,B-,B-,B,B,B,B,D,B,C,C,C,C,B+,B,B+,D,D,D,D,D,D,A-,B+,B,B,B,B+,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,D,D,D,D,D,N,N,N,B,B,B,B,B,B,B,B,B,B,B,C,C,D,B,B,C,C
+i130o,dia deng,Y,M,A,C,C,E,E,E,E,E,E,E,E,E,E,N,I,N,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,D,E,D,E,E,E,E,E,E,E,E,E,E,E,N,N,E,E,E,E,E,E,E,E,E,E,E,E,C,A,A,D,B,C
+i131o,dia meas,Y,M,C-,C-,C-,C+,E,E,E,E,I,D,D,D,D,D,D-,E,D,D,D,D,D,D,D,E,D,D,D,D,D,C-,C-,C-,E,C-,C-,D,D,D,D,D,D,D,D,D,N,N,N,N,D,N,N,N,D,D,D,D,D,D,D,D,D,D,D,E,C,A,C,D,C,C
+i132o,dia hypt,Y,M,B,B,A-,C,C,D,D,D,D,D,D,D,D,C,D-,D-,D-,D-,D-,D-,D-,D-,B,C,B,A-,A+,B,A,C,B,B,B,B,B,C,C,A+,C,C,C,C,C,C,D,D,D,D,D,N,N,N,B,B,B,B,B,B,B,B,B,B,B,C,C,B,B,C,C,C
+i133o,dia cvd,Y,M,B,B+,B+,D,D,E,C,D,D,D,D,D,D,D,D-,D-,D-,D-,D-,D-,D-,D-,C+,D,B,A+,C,A,A+,C+,C+,C+,C+,C+,C+,C,C,C,C,C,C,B,C,C,C,C,C,C,B,N,N,N,D,D,D,D,D,D,D,D,D,D,D,C+,C,A,B,B+,C,C
+i134o,dia diab,Y,M,C,C,B,C,C,D,C,C,C,C,C+,D,D-,D,D-,D-,D-,D-,D-,D-,D-,D-,C,D,I,B-,C,D,C,C,C,C,C,C+,C,C,C,C,C,C,C,C,C,C,D,D,D,D,D,N,N,N,D,D,D,D,D,D,D,D,D,D,D,C,C,A,B,B+,C,C
+i135o,dia asth,Y,M,C+,C+,C+,D,C,D,D,D,C+,D,D,C,D,D,D-,D-,E,E,E,E,E,E,C+,D,C+,C+,C+,D,D,D,I,C+,C+,C+,C+,C,C,C,C,C,C,C,C,C,D,D,D,D,D,N,N,N,D,D,D,D,D,D,D,D,D,D,D,C+,C,A,B,C+,C,C
+i136o,dia epil,Y,M,C-,C-,C-,D,D,D,D,D,D,D,D,D,D,D,D-,D-,D,D,D,D,D,C,C-,D,C-,C-,C-,D,D,C-,C-,C-,C-,C-,I,C,C,C,C,C,C,C,C,C,C,D,D,D,C,D,N,N,D,D,C,D,C,D,D,D,D,D,D,C-,B+,A,B,C+,C,C
+i137o,dia canc,Y,M,C+,C,C,D,D,E,D,D,D,D,D,E,D,D,D-,D-,I,I,I,I,I,I,C,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,C,N,N,N,N,D,N,N,N,D,D,D,D,D,D,D,C,D,D,D,D,B,E,B,A+,B,C
+i138o,dia copd,Y,M,B-,B-,B,D,D,D,D,D,D,D,D,D,D,D,D-,D-,E,E,E,E,E,E,C-,D,D,D,D,D,D,A+,B-,C-,C-,C-,C-,D,D,D,D,D,D,D,D,C,N,N,N,N,N,N,N,N,D,D,D,D,D,D,D,D,D,D,D,C-,D,D,B,B+,D,D
+i139o,dia demt,Y,M,B,C,C,D,D,D,D,D,D,D,D,D,D,D,D-,D,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,N,N,N,N,C,N,N,N,C,C,C,C,C,C,C,B,C,C,C,C,B,E,C,B,C,C
+i140o,dia depr,Y,M,B,C,C,D,D,D,D,D,D,D,D,D,D,D,D-,D,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,N,N,N,N,C,N,N,N,B,B,B,B,B,C,B,A,C,C,C,C,B,E,C,D,C,C
+i141o,dia strk,Y,M,C+,C+,C+,C+,C+,D,D,D,D,D,D,D,D,D,D-,D-,D-,D-,D-,D-,D-,D-,C+,D,C+,C+,I,B,D,C+,C+,C+,C+,C+,C-,D,D,B,D,D,D,D,D,C,D,D,D,D,C+,N,N,N,D,D,D,D,D,D,D,D,D,D,D,C-,B,A,B,B,B,C
+i142o,dia scd,Y,M,C-,C-,C,C-,C-,D,C-,D,C-,C-,D,D,D-,D,D-,D-,D,D,D,D,D,D,C-,D,C-,C-,C+,A+,D,C-,C-,C-,C-,C-,C-,C,C,C,C,C,C,C,C,C,D,D,D,D,D,N,N,N,D,D,D,D,D,D,D,D,D,D,D,C-,B,B,B,C,B,C
+i143o,dia kidn,Y,M,C-,C,C,D,D,D,D,D,D,D,D,D,D-,D,D-,D-,D,D,D,D,D,D,C-,D,C,C-,C,D,D,C-,C-,C-,C-,I,C-,C,C,C,C,C,C,C,C,C,D,D,D,D,D,N,N,N,D,D,D,D,D,D,D,D,D,D,D,C-,C,D,B,B,C,C
+i144o,dia liver,Y,M,C-,C,C,D,D,D,D,D,D,D,D,D,D,D,D-,D-,D,B,D,D,D,C,C-,C-,C-,C-,C-,C+,D,C-,C-,C-,I,C-,C-,C,C,C,C,C,C,C,C,C,D,D,D,D,D,N,N,N,D,D,D,D,D,D,C-,D,D,D,C,C-,C,D,B,B,C,C
+i147o,fever,Y,M,B,B,B,A,A,B+,C,A+,A,A+,B+,B+,B+,A+,I,A,C,C,C,C,C,C-,C,C,C,C+,C+,C+,C+,D,D,A-,C,C,C,C,B,C,C,C,A,C,C,C,D,D,A,A+,D,C,N,N,C,D,D,D,D,C,D,D,D,D,D,C,B,B,C,D,B,D
+i148a,fev <1w,Y,M,C,B,B,A+,A+,C,B+,I,A,A+,A-,C,C,A,A-,A+,B,B,B,B,B,B,C,C,C,B,B,B,B,C,D,A-,C,B,C,A,A,B,B+,B,A-,B,B,C,D,D,A,A-,D,D,N,N,B+,B,B,D,D,C,D,D,D,D,D,B,B,C,C,D,B,D
+i148b,fev 1-2w,Y,M,C,A,A,A,D,C+,B+,A-,B,B,A-,C,B,A+,A+,A,B,B,B,B,B,B,C,C,C,B,B,B,B,C,D,D,C,B,C,B,B,C,C,C,A,C,C,C,D,D,B,B,D,D,N,N,D,D,D,D,D,D,D,D,D,D,D,B,B,C,C,D,B,D
+i148c,fev 2+w,Y,M,C,B,B,C,C,A-,B-,B-,B-,C,B+,A,A,D,E,A-,B,B,B,B,B,B,B,B,B,B,B,B,B,C,C,D,B,B,B,C,C,C,C,C,C,C,C,C,D,D,B,B,B,N,N,N,D,D,D,D,D,D,D,D,D,D,D,B,B,D,B,C,B,D
+i149o,fev death,Y,M,C,B,B,A,A,C,B,A,A,A,A,C,C,A,A,A,B,B,B,B,B,B,C,C,C,B,B,B,B,C,D,B,C,B,C,B,A,B,B,B,A,B,B,C,D,D,B,B,D,D,N,N,B,B,B,D,D,C,D,D,D,D,D,C,B,C,C,D,B,D
+i150a,fev sev,Y,M,C,B,B-,C,D,C+,C,C,D+,C-,D,C,D,C,A,C,D-,C-,D+,C-,D+,C,C,C,C,D+,C+,C,C,C-,D-,C,C-,C,D+,B,A,D,D-,D-,B,D,C,D,N,N,N,N,N,E,N,N,C-,D,C-,D-,D+,D,D-,D+,D,D,D-,C,B,C,B,C,B,C
+i151a,fev cont,Y,M,C,B,B-,C,D,C+,C,E,D,C,D,C,D,C,B,C,E,E,E,E,E,E,D,D,D,D,D,D,D,D,D,D,D,D,D,B,D,D,D,C,C,D,D,D,N,N,N,N,N,E,N,N,D,D,D,D,D,D,D,D,D,D,D,D,B,C,B,C,B,C
+i152o,fev nsw,Y,M,C-,C,C,C-,C-,C+,D,C+,D,D,D,A,D,D,D,D,B,B,B,B,B,B,C-,C-,C-,C-,C-,C-,C-,C-,C-,C-,C-,C-,C-,D,C,D,D,D,C,D,D,D,N,N,D,D,N,N,N,N,D,D,D,D,D,C-,C-,D,D,D,D,C-,C,C,C,C,C,C
+i153o,cough,Y,M,B,B,B,B-,A,A-,C,A-,A-,C,C,A+,A+,C,C,B,D,D,A,C-,D,B,A,B,C,C,C,B,A-,I,C,C,C,C,C,C,C,C,C,C,C,C,C,C,D,B-,A,B,D,C,N,N,D,D,D,D,D,D,D,D,D,D,D,B,C,C,C,C,C,C
+i154a,cou <3w,Y,M,B+,B+,B+,B-,A+,C,B,A-,A-,D,C,C,A-,C,C,B+,B+,C,C,B+,C,C,A,C,B+,B,C,A-,B+,B,A+,B+,B+,B+,B+,D,D,D,D,D,C,D,D,D,D,C-,B+,D,D,C,N,N,D,D,D,D,D,D,D,D,D,D,D,B+,C,C,C,D,C,C
+i154b,cou 3+w,Y,M,B,B,B,D,C,A,C,C,C,D,C,A+,A+,D,E,B+,B-,B-,A,B-,B-,B,B,B+,B,B,B+,B,A-,I,B,B,B,B,B,D,D,D,D,D,D,C,D,D,D,D,C,D,D,N,N,N,D,D,D,D,D,D,D,D,D,D,D,B,C,D,B,D,B,C
+i155o,cou prod,Y,M,B-,B-,B-,D,A,C,C,C,C+,D,C,A+,A,D,E,B-,B-,B,B,B-,B,B-,B-,C,B-,B,C,C,C,A+,A-,B-,B-,B-,B-,D,D,D,D,D,D,D,D,D,D,D,N,N,D,D,N,N,D,D,D,D,D,D,D,D,D,D,D,B-,B,C,B,C,B,C
+i156o,cou sev,Y,M,D,D,D,C,C,C-,C,C-,C,C,D,B,A,D+,E,C,E,E,B,E,E,C-,C,C,D,E,D,D,C,B,B,E,D,E,E,D,D,D,D,D,C,D,D,D,N,N,N,N,N,N,N,N,E,E,D,C,D,D,D,D,E,D,E,C,C,C,B,C,C,C
+i157o,cou bld,Y,M,C+,C+,C+,D,C,B-,D-,D-,D-,D-,D-,A,D-,B,C,D,C+,B,A,C+,B,B-,C+,C,C+,C+,C+,C,C,B-,C+,C+,C+,C+,C+,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,N,N,B,B,C,D,D,D,C+,D,D,D,D,C+,B,B,B,D,B,D
+i158o,cou whoop,Y,M,D,D,D,E,E,E,E,E,E,E,E,E,I,N,N,E,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,N,N,N,N,N,N,N,N,D,D,D,D,D,D,D,D,D,D,D,D,C,C,B,D,B,D
+i159o,dif br,Y,M,D,C,C+,C,A,B-,B-,C,D+,C,C,B-,B,B,B-,C+,D+,C,B,C+,C-,C+,C,C,B-,B-,B-,C,B-,C+,C-,C,C+,B-,C-,C,C,C-,C-,D-,C-,C-,C,C,A-,A,B+,C+,E,D,N,N,C,C,C,D-,C,C,C-,C,D,C,D+,B-,C,D,C,C,C,C
+i161a,dif br 3d,Y,M,D,C,C+,C,A,B-,C,D+,N,D-,C,B+,B,D,D,C,D+,C,A,C+,C-,C+,C,C,C+,C+,C+,C,B-,C+,C-,C,C+,C+,D+,C,C,D+,D,D-,C-,D+,C,C-,A-,A,B+,C+,E,D,N,N,C-,C,C-,D-,D+,D+,D-,C-,D,C-,D-,C+,C,D,C,D,C,D
+i165a,dif br con,Y,M,D,C,C+,C,C,B-,C+,C-,N,N,C,C+,B,D,D,C+,D,C,B,C+,C-,C+,C,C,C+,B-,B-,C,B-,C+,D+,C,C+,B-,C-,C,C,C-,C,D,C-,C-,C,C,N,N,N,N,N,N,N,N,C+,C,C,D-,C-,C,C-,C,D,C-,C-,C+,D,D,C,C,D,D
+i166o,br fast,Y,M,A+,D,D,C,A+,B,D,A-,A-,B+,B+,B,B,B+,C,B+,D,D,D,B,C,D,B,B,C-,C,C-,C+,C,B,C,C,C,C,C,D,D,D,D,D,D,D,D,D,D,A,A,D,D,D,N,N,D,D,D,D,C,C,C,D,D,D,D,C,C,D,C,C,C,C
+i167a,br fs <2w,Y,M,A+,D,D,B-,A,D,D,A-,A-,B+,D,D,C,D,C,B+,D,D,D,B,C,D,B+,B,D,C,C-,B,B,B,B,C,C,C,C,D,D,D,D,D,D,D,D,D,D,B,A,D,D,D,N,N,D,D,D,D,C,C,C,D,D,D,D,C,B,D,C,C,B,C
+i167b,br fs 2+w,Y,M,A+,D,D,D,B,B+,D,D,D,E,C,C,B,C,E,C,D,D,D,B,C,D,B-,C+,C-,D,D-,C,B+,B,D,C,C,C,C,D,D,D,D,D,D,D,D,D,D,N,N,N,D,D,N,N,D,D,D,D,D,D,D,D,D,D,D,C,C,D,B,D,B,D
+i168o,brless,Y,M,B+,B+,A-,B,A,B+,D,B+,B,B,B,A+,B,C,C,B+,B,B,A,B,B,B,B,C+,C,B,C,C,B,I,B,C,C,C,C,C,C,C,C,C,C,C,C,C,D,A,A,D,D,D,N,N,C,C,C,C,C,C,C,D,D,D,D,C,C,D,C,D,C,D
+i169a,brl <2w,Y,M,B,B,B+,B,A,B,D,B+,B,B,B,C,C,C,C,B+,B,B,A-,B+,B,B,A-,C+,D,B+,B-,C+,B-,D,B+,D,D,D,D,C,C,C,C+,C,C,B,C,C,D,A,A,D,D,D,N,N,D,D,D,D,C,C,C,D,D,D,D,D,C,D,C,D,C,C
+i169b,brl 2+w,Y,M,B,B,B+,C,C,B+,D,D,D,E,D,A+,B,D,E,C,D,D,A+,D,D,C,B,C+,C,D,D,C-,B+,I,D,D,D,D,D,C,C,C,C,C,C,B-,C,C,D,N,N,N,D,D,N,N,D,D,D,D,D,D,D,D,D,D,D,C,C,D,B,C,B,D
+i170o,brl unab,Y,M,C,C,C+,C,C,C+,D,D,D,D,D,C+,D-,D,D,D,C,C,A-,C,C,C+,C,C,C,B,C,B,A+,I,A,C,C,C,C,D,D,D,C+,D,C,C+,D,D,D,N,N,N,D,D,N,N,D,D,D,D,D,D,D,D,D,D,D,C,C,D,C,C,C,C
+i171o,brl flat,Y,M,C,C,C+,C,C,C,D,D,D,D,D,C,D-,D,E,D,C,C,A-,C,C,C,C,C,C,B,C,C,A+,A+,A+,C,C,C,C,D,D,D,C,D,C,C+,D,D,D,N,N,N,D,D,N,N,D,D,D,D,D,D,D,D,D,D,D,C,C,D,C,B,C,D
+i172o,indraw,Y,M,D,D,D,C,A+,C-,D,D,D,D,D,C-,C,D,E,C-,N,N,N,N,N,N,C-,C-,C-,C-,C-,C-,C-,C-,C-,C-,C-,C-,C-,D,D,D,D,D,D,D,D,D,C-,A+,A,B,D,C+,N,N,D,D,D,D,D,D,D,D,D,D,D,C-,B,C,B,D,B,D
+i173a,whz grun,Y,M,C,C,C,C,C,C,D,C+,D,D,D,C,B,C,E,B,C,C,A,C,C,C,C,C,C,D,C,C,D,A,I,C,C,C,C,D,D,D,D,D,D,D,D,D,C,A,A,C,D,B,N,N,D,D,D,D,D,D,D,D,D,D,D,C,C,C,C,C,C,C
+i174o,ch pain,Y,M,B-,B+,B+,B,B+,C+,D,B,B,C,B,B,B,D,E,C,B,B-,A,B,B-,B+,C,B-,C,A+,C,B+,A-,D,D,D,D,D,D,D,D,D,D,D,D,C,D,D,N,N,N,N,D,N,N,N,B+,B+,C,D,C,C,D,D,D,C,D,B,B,A,C,B,B,D
+i175o,chp sev,Y,M,B-,B+,B+,B,B+,C+,D,B,B,C,B,B,B,D,E,C,B,B-,A,B,B-,B+,C,B-,C,A+,C,B+,A-,D,D,D,D,D,D,D,D,D,D,D,D,C,D,D,N,N,N,N,D,N,N,N,B,B,C,D,C,C,D,D,D,C,D,C,B,A,C,B,B,D
+i176a,chp 3d,Y,M,D,C,C,C,D,C,E,D,D,D,D,C,C,E,E,D,E,E,C,C,E,E,D,E,D,A+,C,B,B,C,D,E,E,E,E,D,D,D,D,D,D,D,D,D,N,N,N,N,N,N,N,N,D,D,D,D,D,D,D,D,D,D,D,E,B,B,B,B,B,D
+i178a,chp 30m,Y,M,D,C,C,E,D,E,E,E,E,E,E,D,E,E,E,D,E,C-,C-,C,D,D,D,D,C-,A+,C-,C,C+,C-,D+,E,C-,C,D,D,D,D,D,D,D+,D,D,D-,N,N,N,N,N,N,N,N,D+,D,D+,D,D,D-,D,D-,D,D-,D-,C-,B,A,B,B,B,D
+i181o,diarr,Y,M,B,B,B,C,C,A-,I,C,B,C,C,C,C,C,D,B,C,A-,D,C,A,B,C,A,C,C,C,C,C,C,C,B,B,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C+,C,C+,N,N,C,C,C,C,C,C,B,C,C,C,C,A,C,D,C,D,C,D
+i182a,drr <2w,Y,M,B+,B+,B+,C,C,C+,I,B,B,C,C,C,C,B,D,B-,B-,A-,E,C+,C+,C,B-,B,B,C,B+,B,C,C,B-,B+,B-,B-,B+,C,C,C,C,C,C,C,C,C,C,C,B+,B+,B-,C-,N,N,C,C-,C-,C-,C-,C+,C+,C,C,C,C,C,D,C,C,D,D,D
+i182b,drr 2-4w,Y,M,B-,B-,B-,C,C,B-,I,C,C,C,C,C,C,D,E,B-,B-,A-,D,C+,C+,C,B-,A-,B-,C,B-,B-,C,C,B-,B,B-,B-,B-,C,C,C,C,C,C,C,C,C,C,D,B-,B-,B-,N,N,N,C,C,C,C,C,C,C,C,C,C,C,B+,D,D,C,D,D,D
+i182c,drr 4+w,Y,M,B,B,B,C,C,A+,I,C,C,C,C,C,C,D,E,B,B,A,D,C+,C+,C,B,A,B,C,B,B,C,C,B,B+,B,B,B,C,C,C,C,C,C,C,C,C,C,D,B,B,B,N,N,N,C,C,C,C,C,C,C,C,C,C,C,B+,C,D,B,B,B,D
+i183a,4+ stls,Y,M,N,N,N,E,E,D+,A,E,D,D,E,D-,E,D,E,E,N,N,N,N,N,D,C,B,D,E,E,D,C-,N,E,E,N,N,N,N,N,N,N,N,N,N,N,N,D,N,D,D+,D-,N,N,N,E,E,E,E,D+,D,E,N,E,E,E,D,C,C,C,D,C,D
+i184a,drr 3d,Y,M,N,N,N,D,D,C-,A+,D,D,D,E,D,E,D,E,D,N,N,N,N,N,D,D,B,D,D,E,D,C,N,E,E,N,N,N,N,N,N,N,N,N,N,N,N,D,N,D,D,D,N,N,N,E,E,E,E,E,E,E,N,E,E,E,C,C,C,C,D,C,D
+i185o,drr to d,Y,M,N,N,N,D,D,D+,A+,D,D,D,E,D,E,D,E,D,N,N,N,N,N,D,D,C,D,D,E,E,C-,N,N,E,N,N,N,N,N,N,N,N,N,N,N,N,D,N,D,D,D,N,N,N,E,E,E,E,D+,E,E,N,E,E,E,C-,C,C,C,C,C,D
+i186o,drr bld,Y,M,C,C,C,C,C,C+,I,C,C,C,C,C,C,B,B-,D,C,A-,D,C,C,C,C,C,C,C,C,C,C,C,C,B,C,C,C,D,D,D,D,D,D,D,D,D,D,D,D,D,D,C-,N,N,D,D,D,D,D,D,D,D,D,D,D,C,B,B,B,B,B,D
+i187o,dr bld d,Y,M,D,D,D,E,D,C-,A,D-,E,E,E,D+,E,B-,C+,D+,N,C-,D,D+,D+,C-,D,D,C-,D+,D-,D,D+,N,D-,D,C,C-,D,D,D,D,D,D,D-,D,D,D,N,N,N,N,N,N,N,N,E,E,D-,E,E,D,D-,D,E,E,E,C-,B,B,C,C,B,D
+i188o,vomit,Y,M,B+,B+,B+,B,B,B,A,A-,B,A,B+,B+,A+,A-,A-,A-,B+,A-,C,B+,B,B+,B+,C,B+,A-,B,B+,B+,C,B+,A-,A-,C,C,B,B,B,B,B,B-,B,B,B,C,C,B+,B+,B+,C,N,N,B,B,B,B,D,B,A,B+,B+,D,A-,B+,C,C,C,C,C,D
+i189o,vom bd,Y,M,B+,B+,B+,B,B,B,A,B,B,A,B,B,A,B,B,B,B,B,C,B,B,B,B,C,B,A,B,B,B,C,B,B,B,C,C,B,B,B,B,B,C,B,B,B,C,C,B,B,B,C,N,N,B,B,B,B,D,B,A,B,B,D,B,B,C,C,C,C,C,D
+i190o,vom 3d,Y,M,D,D,C,E,D,C+,C,C-,E,E,E,C,E,B,B,C,D-,C,D+,C-,C-,C,D,D,C-,C-,C,E,C,D+,D,D,C,C,D-,D,D,D-,D,D-,D+,D,D,D+,N,N,N,N,N,N,N,N,D,E,E,E,D+,D,D,D-,E,D,D,C-,C,C,C,C,C,D
+i191o,vom bld,Y,M,C,C,C,D,D,C,C,C,C,C,C,C,C,A,C,C,C,A-,C,C,C,C,C,D,C,C,C,C,C,C,C,B,B,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,N,N,C,C,D,D,D,D,D,D,D,D,D,B,B,B,B,C,B,D
+i192o,vom blck,Y,M,D,D,D,E,D,C-,C-,E,E,E,E,D+,E,B-,C,D+,E,C-,D-,D+,D+,C-,D,D,C-,C-,C-,E,D+,D,D-,E,C,C-,E,E,E,E,D-,E,E,D,E,D-,N,N,N,N,N,N,N,N,D,E,E,E,D-,D-,D,D-,E,D+,E,C-,B,C,B,C,B,D
+i193o,abdom,Y,M,B,B,B,C,D,C,A,C,C,C,C,D,C,B,B,B,C,A,C,C,A,B+,C,C,C,C,C,C,C,D,C,I,A,A,C,A,A,C,C,C,A,C,A,A+,D,D,D,D,C,B,N,N,C,C,C,C,C,C,C,C,C,C,B,B+,C,C,C,D,C,D
+i194o,abd pain,Y,M,B,B+,B,C,D,B-,A,A-,B,C,B+,D,B+,B,B,A-,C,A,D,B,A+,C,B,A-,B,B,B,B+,C,D,C,A+,A,A-,C,A+,A+,B-,B,A+,B+,B-,A+,A,N,N,N,N,D,N,N,N,B,B,C,D,D,B,A-,B,B,D,B,B,C,C,C,D,B,D
+i195o,abd p sev,Y,M,B,B,B,C,D,C,B,B,B,C,B,D,B,B,B,B,C,A,D,B,A,C,B,B,B,B,B,B,C,D,C,A,A,B,C,A,A,C,B,A,B,C,A,A,N,N,N,N,D,N,N,N,B,B,C,D,D,B,B,B,B,D,B,B,C,C,C,D,B,D
+i197a,abd p <2w,Y,M,B-,B+,B+,B,D,B-,A+,A,B,C,B-,D,D,B,B,B+,C+,B,D,D,B,B,B,B,B-,B+,B,B,C,D,C,I,B+,A,C,A+,A+,B-,B+,A+,A-,B-,A+,A+,N,N,N,N,D,N,N,N,B+,B+,B,D,D,B,A,B,B,D,B,C,C,C,C,D,C,D
+i197b,abd p 2+w,Y,M,C+,B+,B+,D,D,B-,C,C,C,C,C,D,D,E,E,C,D,A+,D,D,A+,D,B,A-,B,C,C,A-,C,D,D,A-,A,B,C,C,C,B-,C,D,C,C,C,C,N,N,N,N,D,N,N,N,D,D,D,D,D,D,D,C,C,D,B,B,C,D,B,B,B,D
+i199a,abd p up,Y,M,D,C,C,E,D,D-,E,E,E,E,E,E,E,E,E,E,E,D,D-,D-,D-,E,E,E,D,E,E,E,D-,E,E,E,E,D-,E,C,C,C,C,C,C,C,C,C,N,N,N,N,N,N,N,N,E,E,E,E,E,E,E,E,E,E,E,E,C,D,C,D,C,D
+i199b,abd p lo,Y,M,D,C+,B,E,D,D+,C+,E,E,E,E,D-,E,E,E,D,E,C-,D,D+,D-,C-,E,E,D+,D+,D,E,D+,D-,E,E,C-,D+,E,A,A,A,A,A,A,A,A,A,N,N,N,N,N,N,N,N,E,E,D-,E,E,E,D,E,E,E,E,C-,C,D,C,D,C,D
+i200o,abd prot,Y,M,C,B,B,D,D,C,B,C+,C,D,C,D,D,B,C,C,D,B,D,C,B,C,C,C,C,D,D,C,D,D,D,A,A-,C,D,B,B+,D,C,C,C,D,C,C,D,D,D,D,C,C,N,N,D,D,D,D,D,D,D,D,D,D,D,C,C,C,C,C,C,D
+i201a,abd pr <2w,Y,M,C,B,C,D,D,C-,B,C,C,D,D,D,D,B,C,C,D,C,D,D,C,D,C,B+,C,D,D,C,D,D,D,A,B,C,D,B,B+,D,C,C,C,D,C,C,C,D,D,D,D,C,N,N,D,D,D,D,D,D,C,D,D,D,D,D,C,C,C,C,C,D
+i201b,abd pr 2+w,Y,M,C,C,B,D,D,C+,D,C-,C,D,D,D,D,C,E,C,D,A,D,C,B+,B,C,C,C,D,D,B-,D,D,D,C,A-,C,D,D,D,D,D,D,D,D,D,D,D-,D,D,D,C,D,N,N,D,D,D,D,D,D,D,D,D,D,D,C,C,C,C,C,B,D
+i203a,abd pr rap,Y,M,C,C,C,E,D,C-,C-,D-,E,E,E,D+,E,C,C,C-,E,C,D+,C,D+,C-,E,E,C-,C-,C-,E,C-,D+,E,E,C+,C,D-,D,D,D,D+,D,D-,D-,D,D,N,N,N,N,N,N,N,N,D-,E,D+,E,D,E,E,D,E,D-,D-,C-,C,C,C,D,C,D
+i204o,abd mass,Y,M,C-,C+,C+,D,D,C+,C,C-,C-,D,D,D,D,D,E,C-,D,A,D,C-,A+,C,C-,C-,C-,D,D,C-,D,D,D,A-,B+,C+,D,B,C,D,D,C,D,D,D,D,D,D,D,D,C-,C,N,N,D,D,D,D,D,D,D,D,D,D,D,C,C,C,C,B,C,D
+i205a,ab ms <2w,Y,M,C-,B-,C+,D,D,C-,C,C,C-,D,D,D,D,D,E,C-,D,C,D,D,B,D,C-,C-,C-,D,D,C-,D,D,D,A-,B,C+,D,B,C,D,D,C,D,D,C,D,C,D,D,D,D,C,N,N,D,D,D,D,D,D,D,D,D,D,D,D,C,C,C,C,C,D
+i205b,ab ms 2+w,Y,M,C-,C,C+,D,D,B-,C,C-,C-,D,D,D,D,D,E,C-,D,A,D,C,A+,B,C-,C-,C-,D,D,C+,D,D,D,C,A-,C+,D,C,D,D,D,D,D,D,D,D,D-,D,D,D,C-,D,N,N,D,D,D,D,D,D,D,D,D,D,D,C,C,D,B,B,B,D
+i207o,headache,Y,M,A-,A-,A,A-,A-,A-,A-,A+,B,A+,A-,B,B,A-,A-,A,B,C,C,C,C,B+,A,A-,A-,A-,A,B,B,B,A-,A-,A-,A-,A,B,B,A,B,C,B,C,C,C,N,N,N,N,B,N,N,N,B,B,B,B,B,B,B,B,B,B,B,A-,C,C,D,D,C,D
+i208o,st neck,Y,M,C-,C-,C-,D,D,D,D,D,D,I,B,D,D,D,D,D,B,D,D,D,D,D,C-,C-,C-,C-,C-,C-,C-,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,N,N,N,N,D,N,N,N,C,C-,C-,D,D,D,D,C-,C-,D,C-,D,C,C,C,D,B,B
+i209a,st n <1w,Y,M,C-,C-,C-,D,D,D,D,D,D,I,A,D,D,D,D,C,D,D,D,D,D,D,C-,C-,C-,C-,B,C-,C-,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,N,N,N,N,D,N,N,N,C+,C,C-,D,D,D,D,C-,C-,D,C-,D,B,B,C,D,B,B
+i209b,st n 1+w,Y,M,C-,C-,C-,D,D,D,D,D,D,C,C,D,D,D,E,C,B,D,D,D,D,D,C-,C-,C-,C-,C,C,C-,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,N,N,N,N,D,N,N,N,D,D,D,D,D,D,D,D,D,D,D,D,C,C,B,D,C,C
+i210o,pain neck,Y,M,C-,C-,C-,D,D,D,D,D,D,C,C,D,D,D,D,D,A,B,D,D,D,D,C-,C-,C-,C-,C-,C-,C-,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,N,N,N,N,N,N,N,N,C,C,C,D,D,D,D,C,D,D,D,D,C,C,C,D,C,C
+i211a,pa n 1+w,Y,M,C-,C-,C-,D,D,D,D,D,D,C,C,D,D,D,D,D,A,B,D,D,D,D,C,C,C,C,C,C,C,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,N,N,N,N,N,N,N,N,C,C,C,D,D,D,D,C,D,D,D,D,C,C,C,D,C,C
+i212o,ment conf,Y,M,B-,C,C,D,D,D,D,D,D,D,D,D,D,E,E,D,D,D,D,D,D,C,C+,C,D,D,B,D,C+,C-,C-,C-,C-,C-,C-,D,D,D,D,D,D,D,D,D,N,N,N,N,N,N,N,N,C,D,D,D,D,D,C,D,D,D,D,A,B,D,D,C,D,C
+i213o,menc 3+m,Y,M,B-,C,C,D,D,D,D,D,D,D,D,D,D,E,E,D,D,D,D,D,D,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,N,N,N,N,N,N,N,N,C,C,C,C,C,C,C,C,C,C,C,B,B,E,D,B,D,D
+i214o,uncons,Y,M,B,B,B,C,C,C,C,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,A,B,B,B,B,C,B,B,B,B,B,B,B,B,C,C,B,C,B,B,E,E,E,D,E,E,N,N,B,B,B,B,B,B,B,B,B,B,B,B,B,C,B,B,B,C
+i215o,unc 24+h,Y,M,B,B,B,B-,B-,B,B-,A-,B,A-,A-,B-,B-,B+,B-,B,B-,B-,B-,B-,B-,B-,B,B,A+,B,B,B,B,C,B,B,A-,A-,A-,B-,B-,B-,C+,C+,B,C+,B-,B,D,D,D,D,B,D,N,N,B+,B,B,B,B,B,A-,B,B+,B,B+,B,B,C,B,B,B,C
+i216a,unc 6+h,Y,M,B,B,B,C+,D,C-,C+,C,C-,B-,E,E,E,B,B,C+,E,E,E,E,E,C-,E,E,C,E,A-,E,C-,E,E,E,E,E,E,B,B,B+,B,B,B,C,C,B,N,N,N,N,N,N,N,N,C,E,C,E,C-,C-,E,D+,E,D+,E,C-,B,C,C,C,C,C
+i217o,unc sudd,Y,M,C,C,C,D,D,D,D,D,D,B,D,D,D,D,D,D,D,D,D,D,D,D,D,D,B,A,B+,D,D,D,C,D,D,D,A,D,D,A,C,D,D,D,D,D,D,C,D,D,D,D,N,N,B,B,B,C,C,D,D,D,D,D,D,D,B,B,C,B,B,C
+i218o,unc to d,Y,M,B,B,B,E,D,C+,C,C-,E,E,E,C-,E,D,D,C+,D,C-,D,C,C-,C-,E,E,C+,C,B-,E,C+,C,D,E,C,C+,C-,C,C,C-,C-,C,C-,D+,C,C-,N,N,N,N,N,N,N,N,C+,E,C,D,C-,C-,D+,C,E,C-,D+,C+,B,C,C,A,B,C
+i219o,conv,Y,M,C+,C+,B,B,C+,B-,C,B+,C,A-,C+,C,C,B+,B+,B-,C,C,C,C,C,C,C,B-,B-,C,B-,C+,C,D,C+,C,C,C,I,D,D,A,D,D,D,D,D,C,A,B,C,C,C,B,N,N,C+,C+,C+,B-,C+,C+,B-,C+,C,C+,B-,C,B,A,C,C,B,C
+i220o,conv gen,Y,M,C,C,B,B,C,B,C,B,C,B,C,C,C,B,B,B,C,C,C,C,C,C,C,B,B,B,B,B,C,D,B,C,C,C,A,D,D,B,D,D,D,D,D,D,A,B,C,C,C,C,N,N,C,C,C,C,C,C,C,C,C,C,C,C,N,B,C,C,B,C
+i221a,conv <10m,Y,M,C+,C+,B,B,C+,B-,C,B+,C,B,C+,C,C,B,B,B,C,C,C,C,C,C,C,B,B,B,B,B-,C,D,B,C,C,C,A,D,D,B,D,D,D,D,D,D,A,B,C,C,C,C,N,N,C+,C+,C+,C+,C+,C+,B-,C+,C,C+,C,C,B,B,C,C,C,C
+i221b,conv 10+m,Y,M,C+,C+,B,B,C+,B-,C,B+,C,A,B,C,C,C,C,C,C,C,C,C,C,C,C,B-,C,D,C,C,C,D,C,C,C,C,A+,D,D,A+,D,D,D,D,D,D,B,C,C,C,C,C,N,N,C+,C+,C+,C+,C+,C+,C,C,C,C+,C,C,B,B,B,B,B,C
+i222o,conv unc,Y,M,C+,C+,B-,B,C,C,C,C,C,B,C,C,C,D,D,C,C,C,C,C,C,C,C,C,B,B,B,C,C,D,C,C,C,C,A,D,D,A,D,D,D,D,D,D,B,C,C,C,C,C,N,N,C+,C+,C+,C+,C+,C+,C,C,C,C+,C,C,B,A,C,B,B,C
+i223o,urine,Y,M,B,B,B,B,C,C,C,C,C,C,C,C,C,B,B-,A,C,C,C,C,B,B,C,C,C,C,C,C,C,D,C,C,C,A+,C,C,C,C,C,C,C,C,C,C,D,D,D,D,C,B,N,N,D,D,D,D,D,D,D,D,D,D,C,B,C,D,C,D,C,D
+i224o,uri none,Y,M,C-,C-,C-,C-,C-,C-,C-,C-,C-,C-,C-,C-,C-,D,E,B,C-,C,C,C-,B+,C,C-,B,C-,C-,C-,C-,C-,D,C-,C-,C-,B+,C-,D,D,D,D,D,D,D,D,D,D,D,D,D,C-,C,N,N,D,D,D,D,D,D,D,D,D,D,D,C-,C,C,C,D,B,C
+i225o,uri more,Y,M,C,C,C+,C,C,C,C,C,C,C,C,C,C,D,E,B,C,C-,C-,C,C-,C-,C,C,A+,C,C,C,C,D,C,C,C,D,C,D,D,D,D,D,D,D,D,D,D,D,D,D,C-,D,N,N,D,D,D,D,D,D,D,D,D,D,D,C,C,C,C,D,C,C
+i226o,uri bld,Y,M,C-,C-,C-,C-,C-,C,C-,C-,C-,C-,C-,C-,C-,A,C+,C,C-,C,C,C-,B+,C+,C-,C-,C-,C-,C-,C-,C-,D,C-,C-,C-,B+,C-,C,C,D,C,D,C,D,C,D,D,D,D,D,C-,C,N,N,D,D,D,D,D,D,D,D,D,D,D,C-,C,C,B,C,B,C
+i227o,skin,Y,M,B,B,B,C,C,B-,C,C,A+,B,C,C,C,B,B,A,C,C,D,C,C,B,C,B,A,C,C,C,B,D,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,D,D,D,C,B,N,N,D,D,D,D,A,D,D,D,D,D,B,B,C,D,C,D,C,C
+i228o,sk sores,Y,M,D,D,D,C,D,B,C-,E,E,E,E,C-,E,E,E,C-,D,C-,D+,C,D+,C,E,E,C,D+,C,E,C-,C-,D,E,C-,C-,D,D,D,D-,D,D-,D-,D,D,D,N,N,N,N,N,N,N,N,D+,E,D+,D-,D+,E,E,E,E,D-,D,C-,C,D,C,D,C,C
+i229o,sk s pus,Y,M,D,D,D,C,D,C-,D+,E,E,E,E,D+,E,E,E,C-,D-,D+,D-,C-,D,C-,E,E,C,D-,D+,E,D+,D+,D-,E,C-,D+,D-,D,D,D,D,D-,D,D,D,D,D-,D-,N,D-,D-,N,N,N,D-,E,D,E,D+,E,E,E,E,E,E,D,C,C,B,D,B,C
+i230o,sk ul ft,Y,M,C,C,C,D,D,D,D,D,D,D,D,D,D,E,E,C,D,D,D,D,D,D,C,B-,A+,D,D,C,D,D,D,D,D,D,D,C,C,C,C,C,C,C,C,C,D,D,D,D,D,D,N,N,D,D,D,D,D,D,D,D,D,D,D,D,C,D,C,D,C,C
+i231o,sk ul pus,Y,M,D,D,D,B,D,D-,D,E,E,E,E,D-,E,E,E,D+,E,D-,D-,D-,D-,D-,E,E,C,E,D+,E,D+,D,E,E,D+,D-,E,D,D,D,D,D,C,D,D,D,N,N,N,N,N,N,N,N,E,E,E,E,E,E,E,E,E,E,E,D+,C,C,C,D,C,C
+i232a,sk ul 2+w,Y,M,D,D,D,B,D,E,D-,E,E,E,E,D-,E,E,E,D,E,E,E,E,D-,D-,E,E,C,E,D,E,D+,E,E,E,D,E,E,D,D,D,D,D,D,D,D,D,N,N,N,N,N,N,N,N,E,E,E,E,E,E,E,E,E,E,E,D-,C,D,C,D,C,C
+i233o,sk rash,Y,M,C,C,C,C,C,B,D,D,D,A,D,D,D,B+,B,C+,D,D,D,D,D,C,C,B,C,D,C,C,C,D,C,D,C,C,D,D,D,D,D,D,C,D,D,D,D,D,C,C,D,C-,N,N,D,D,D,D,D,D,B+,D,D,D,C,C,C,D,C,D,C,C
+i234a,sk ra <1w,Y,M,C,C,C,B,C+,D,D,D,D,A,D,D,D,B+,B,B-,D,D,D,D,D,D,C,B-,C,D,C,C,C,D,C,D,D,D,D,D,D,D,D,D,C,D,D,D,D,D,C,C,D,C,N,N,D,D,D,D,D,C,C,D,D,D,D,D,C,D,C,D,C,C
+i234b,sk ra 1+w,Y,M,C,C,C,D,C-,B+,D,D,D,C,D,D,D,C,E,D,D,D,D,D,D,C,C,B+,C,D,C,B,C+,D,C,D,C,C,D,D,D,D,D,D,C,D,D,D,D,D,D,D,D,D,N,N,D,D,D,D,D,D,D,D,D,D,D,C,C,D,C,D,C,C
+i235a,sk ra face,Y,M,C,C,C,D,D,D+,E,E,A,B,E,D-,E,D,D,E,E,D-,D,D,D-,D,E,C,D-,N,D,D,E,D-,E,E,D-,D,D-,D,D,D,D,D,D,D,D,D,N,N,N,N,N,N,N,N,D-,E,E,E,D-,E,E,D,E,D-,E,D,D,D,D,D,D,D
+i235b,sk ra abd,Y,M,C,C,C,D,D,C-,D-,E,A,B,E,D-,E,D,D,D+,E,D,D,D+,E,D+,E,C,D-,D,D+,E,D,D-,D-,E,D+,D+,E,D,D,D,D,D,D,D-,D,D,N,N,N,N,N,N,N,N,D-,E,D-,E,D-,E,E,E,E,D-,E,D,D,D,D,D,D,D
+i235c,sk ra ext,Y,M,C,C,C,D,D,C-,D+,D-,A-,A-,E,D+,E,D,D,D-,D-,D-,E,E,D,D+,E,E,C-,D,C-,E,D+,E,E,E,D+,D+,E,D,D,D,D-,D,D,D,D,D,N,N,N,N,N,N,N,N,D-,E,E,E,E,D-,D,D-,E,D-,E,D,D,D,D,D,D,D
+i235d,sk ra all,Y,M,C,C,C,D,D,C,D-,D-,A,C,E,D+,E,C,C,D+,E,D+,E,D+,E,C-,E,C,D,D+,D+,D,D-,E,E,E,D+,C-,D-,D,D,D,D,D,D,D,D,D-,N,N,N,N,N,N,N,N,D-,E,E,E,D,E,E,E,E,D-,E,C,C,C,C,D,C,C
+i236o,sk ra meas,Y,M,C-,C-,C-,E,E,N,N,E,I,E,E,E,E,N,N,N,E,E,E,E,E,E,E,N,E,E,D,C-,E,E,E,E,E,E,E,D,D,D,D,D,D,D,D,D,E,E,E,E,E,E,N,N,D,D,D,D,D,D,D,D,D,D,D,E,C,B,C,D,B,C
+i237o,sk ra herp,Y,M,C-,C-,C-,D,D,A,D,D,D,D,D,D,D,N,N,D,D,D,D,D,D,D,C-,D-,C-,C-,C-,C-,C-,D,C-,C-,C-,C-,C-,D,D,D,D,D,D,D,D,D,N,N,N,N,D,N,N,N,D,D,D,D,D,D,D,D,D,D,D,C-,D,D,D,D,D,D
+i238o,sk flake,Y,M,C,C,C,C,C,C,D,D,D,B,D,D,D,B,C,C,D,D,D,D,D,D,D,B,C,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,B,D,D,D,N,N,N,D,D,D,N,N,D,D,D,D,D,D,D,D,D,D,D,D,C,B,C,D,C,C
+i239o,sk black,Y,M,C,C,C,A-,C,C,D,D,D,B,D,D,D,B,C,C,D,D,D,D,D,D,D,B,A-,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,B,D,D,D,D,D,D,D,D,D,N,N,D,D,D,D,D,D,D,D,D,D,D,D,C,B,C,D,C,C
+i240o,sk red,Y,M,C,C,C,A-,C,C,D,D,D,B,D,D,D,B,C,C,D,D,D,D,D,D,D,B,C,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,B,D,D,D,D,D,D,D,D,D,N,N,D,D,D,D,D,D,D,D,D,D,D,D,C,B,C,D,C,C
+i241o,bleed,Y,M,D,C,B,C,D,D-,D+,D,E,D+,E,C-,E,A,B-,C-,E,E,E,E,E,C-,E,E,E,E,D,E,C-,E,E,E,E,E,E,D,D,D,B,D,D,D,D,D,D,D,D,D,E,D,N,N,C,E,C,D,C-,D+,E,C-,E,D+,E,D,C,B,C,C,B,C
+i242o,bld orif,Y,M,D,D,D,D,D,C,C,D,D,D,D,D,D,A,B-,D,B,B,D,D,D,C,C,C,D,D,C,C,D,D,D,D,D,D,D,D,D,C,B,D,D,D,D,D,D,D,D,D,D,D,N,N,C,C,C,D,D,C,D,C,C,C,C,D,C,B,B,C,B,C
+i243o,wt loss,Y,M,A-,B,B,B-,B-,A-,A+,B,B,B,A-,A,D-,D,D-,A-,A,A,A,A,A,A,B,I,A-,B-,B,A,D,D,D,C,B,B,C,C,C,C,C,C,C,C,C,C,B+,D,C,C,D,D,N,N,A-,A-,A-,A-,A-,A-,A-,A-,A-,A-,A-,B,D,D,D,D,D,C
+i244o,wt waste,Y,M,A+,B-,B-,D,D,A,A-,C,B,E,D,A,E,D,E,E,A,A,A,A,A,A,D,I,E,D,C,D,D,D,E,E,D,D,D,E,E,E,E,E,E,E,E,D,N,N,E,E,N,N,N,N,E,E,E,E,E,E,E,E,E,E,D,C,C,C,B,B,B,C
+i245o,wht rash,Y,M,C+,C+,C+,D,D,B,D,D,B,D,D,D,D,E,E,C,B,C+,B,B,B,B,C+,D,C+,D,D,D,D,D,D,D,D,D,C+,D,D,D,D,D,D,D,D,D,D,D,D,D,C+,D,N,N,D,D,D,D,D,D,D,D,D,D,D,C+,D,D,D,D,D,D
+i246o,stiff,Y,M,C-,C-,C-,D,D,D,D,D,D,C+,I,D,D,C-,C,C-,D,D,D,D,D,D,D,D,D,D,C+,D,D,D,D,D,D,D,C+,D,D,C,D,D,D,D,D,D,D,D,D,D,C-,D,N,N,D+,D+,D,D,D,C-,C-,C-,C-,D+,C,D,D,C,D,C,B,D
+i247o,sw pu face,Y,M,C,B,B,C-,C-,C-,C-,C-,C-,C-,C-,C-,C-,C-,E,C-,C-,D,D,C-,D,D,C-,C-,C-,D,D,C-,C-,D,D,D,A-,A,D,C,C,C,C,C,C,C,C,C,D,D,D,D,D,D,N,N,D,D,D,D,D,D,D,D,D,D,D,C,D,D,D,D,D,D
+i248a,sw p f 1+w,Y,M,C,B,B,D,D,C-,D,D+,E,E,E,C,E,E,E,C-,D,D+,D+,C-,D+,C,E,D,C,C-,C-,E,C+,C-,D,E,C,C+,D,D,D,B,D,D,D+,D+,D,D,N,N,N,N,N,N,N,N,C-,E,D+,E,D+,D,E,D,E,D,E,C,D,D,D,D,D,D
+i249o,sw lg ft,Y,M,C,B,A-,C+,D,B,C+,D+,D,C-,C,C,C,D,E,C+,C,C,C,C,C,C-,B-,C,C,C,C,C,C,C,C,C,C,C,C,C,C,A,C,B,C,C,C,C,N,N,N,N,N,N,N,N,D+,D,C-,D,C,D+,D,D,D,D,D,C,D,D,D,C,D,D
+i250a,sw lf 3+d,Y,M,C,B,A-,C+,D,C-,C,D+,D,C-,E,C,C,D,E,C,E,E,E,E,E,C-,C,C,E,E,C,E,C,E,E,E,E,E,E,D,D,D,D,D,D,D,D,D,N,N,N,N,N,N,N,N,D,E,C-,E,C-,D,E,E,E,E,E,C,D,D,D,C,D,D
+i251o,sw lf bth,Y,M,B-,B,B+,C,C,B,C,C,C,C,C,C,C-,D,E,B-,C,C,D,C,C,B-,B-,B+,B-,B-,B-,B-,A,C,B-,B-,B+,B+,B-,C,C,A,C,B,C,C,C,C,D,D,D,D,D,D,N,N,D,D,D,D,D,D,D,D,D,D,D,B-,D,D,D,C,D,D
+i252o,sw puf all,Y,M,C,C,C,E,D,C-,C-,D+,E,E,E,C-,E,E,E,C-,E,C-,D+,C-,D+,C,E,E,C,C-,C,E,C+,C-,D,E,C,B+,D-,D,D,B,D+,D-,C-,D+,D,D+,N,N,N,N,N,N,N,N,C-,E,D+,E,C-,D+,D+,D+,E,D,E,C,D,D,D,C,D,D
+i253o,lumps,Y,M,C+,C,C,D,D,C,D,D,D,D,D,C,D,D,D,C,A,C,C,C,C,C,C,C,D,D,D,D,D,D,D,C,B,C,D,C,C,A,C,C,C,C,C,C,N,N,D,D,C,C,N,N,C,C,C,D,D,C,D,D,C,D,B,C,D,D,C,B,C,D
+i254o,lm mou,Y,M,C+,C,C,D,D,C,D,D,D+,D,D+,D,D-,E,E,D,I,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,C,C,C,C,C,C,C,C,C,D,D,D,D,C,D,N,N,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,B+,D,C
+i255o,lm nck,Y,M,C+,D,D,C+,C+,A-,D,D,C+,C+,C+,B,D-,E,E,A,A,A,D,D,D,C,D,C+,D,D,D,D,D,D,D,D,D,D,D,C,B,C,C,C,B,C,C,C,D,D,D+,D+,C+,N,N,N,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,B+,D,C
+i256o,lm arm,Y,M,C,C,C,D,D,C,D+,D,D+,D,D+,C,D+,E,E,D+,C,D-,C,A+,C,B,D,D+,D,D,D,D,D,D,D,D,D,D,D,D+,D+,D+,D+,D+,D+,D+,D+,D+,N,N,D,D,D,N,N,N,D,D,D,D,D,D,D,D,D,D,D,D+,D,D,D,B+,D,C
+i257o,lm grn,Y,M,B,B,B,D,D,C,D,D,D,D,C-,D+,N,E,E,C+,D,D-,E,D,I,D,D,D,D,D,D,D,D,D,D,D,D,D,D,C,C,C,C,C,C,C,C,C,N,N,N,N,D,N,N,N,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,B+,D,C
+i258o,paral,Y,M,C,C,C,D,D,C,D+,D,D,D,D,D+,D,E,E,D,D-,C-,D,C-,D,C,C,C,C,C-,B,C,C,D,D-,D,D,C-,D+,D,D,C,D,D,D,D,D,D-,N,N,N,N,N,N,N,N,C-,C-,C-,D,D-,D,D,D+,D,D,D,C-,C,C,C,B,B,D
+i259o,par 1 side,Y,M,C+,C-,C-,D,D,D,D,C,C,C+,C+,D,D-,N,N,C,C-,C-,C-,C-,C-,C,C+,C+,C+,D,A+,C+,D-,D,D,D,D,D,C+,D,D,B,D,D,D,D,D,D,D,D,D,D,C+,D,N,N,C+,C+,C+,D,D,C+,D,D,D,D,D,C+,C,B,B,B,B,C
+i260a,par rs,Y,M,C,C,C,E,D,D+,D-,D-,E,E,E,D,E,E,E,D-,E,D-,E,D,E,D,E,E,D+,D,B,E,D,E,E,E,E,D,D,D,D,B,D,D,D,D,D,D,N,N,N,N,N,N,N,N,D-,E,D+,E,E,E,E,E,E,D-,N,D+,D,B,C,B,C,C
+i260b,par ls,Y,M,C,C,C,E,D,D+,D,E,E,E,E,D,E,E,E,D,E,D,D-,E,D-,D+,E,E,C-,D+,B,E,C-,D-,D-,E,E,D-,D-,D,D,B,D,D,D,D,D,D,N,N,N,N,N,N,N,N,D,E,E,E,E,E,E,E,E,E,E,D,D,B,C,B,C,C
+i260c,par lo,Y,M,C,C,C,E,D,D,D-,E,E,E,E,D-,E,E,E,E,D-,D,D-,D,D-,D+,E,E,D-,D,C,E,D,D-,E,E,D-,D-,D-,D,D,D,D,D,D,D,D,D,N,N,N,N,N,N,N,N,D,E,D+,E,E,E,E,E,E,E,D-,D,D,B,C,B,C,C
+i260d,par up,Y,M,C,C,C,E,D,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,C,E,E,E,E,E,E,E,E,D,D,D,D,D,D,D,D,D,N,N,N,N,N,N,N,N,D,E,E,E,E,E,E,E,E,E,E,D,D,B,C,B,C,C
+i260e,par leg,Y,M,C,C,C,E,D,D,E,E,E,E,E,E,E,E,E,E,E,D,E,D-,D-,D,E,E,D-,D-,C,E,D-,E,E,E,D,E,E,D,D,D,D,D,D,D,D,D,N,N,N,N,N,N,N,N,E,E,D-,E,E,E,E,E,E,E,E,D,D,B,D,B,C,C
+i260f,par arm,Y,M,C,C,C,E,D,D-,D-,E,E,E,E,E,E,E,E,E,E,E,D-,D+,E,D-,E,E,D-,D-,C,E,D-,E,E,E,E,E,E,D,D,D,D,D,D,D,D,D,N,N,N,N,N,N,N,N,E,E,E,E,E,E,E,D-,E,E,D-,D,D,B,D,B,C,C
+i260g,par all,Y,M,C,C,C,E,D,D,E,E,E,E,B,E,E,E,E,E,E,E,E,D,D-,D,E,E,D-,D+,C-,E,D,E,E,E,E,D,D-,D,D,D,D,D,D,D,D,D,N,N,N,N,N,N,N,N,D+,E,D+,E,D-,D,E,D,E,D-,D-,D+,C,B,B,A,B,C
+i261o,swallow,Y,M,C,C,C,C,D,B-,C+,C-,C,C,C,C+,C,E,E,C+,B-,B,C,C+,C-,B-,C,C,C+,C,B,C,C+,C,C-,C,C+,B-,C-,C,C,C-,D,C,C-,D,C,C-,N,N,N,N,C,N,N,N,C,E,C-,D-,C-,C-,D+,D+,C,C-,D-,C+,D,C,D,B,D,C
+i262a,swa 1+w,Y,M,C,C,C,E,D,B-,C,D+,E,E,E,C+,E,E,E,C,C-,C+,C-,C,C-,B-,E,E,C,C-,C,E,C+,C,D+,E,C,C+,D+,D,D,D,D-,D,D+,D,D,D,N,N,N,N,N,N,N,N,C-,E,D+,E,D+,D,E,D+,E,D,D-,C,D,C,D,B,D,C
+i263a,swa sol,Y,M,C,C,C,E,D,C+,C-,D+,E,E,E,C,E,E,E,C-,D+,C-,C-,C,D+,C+,E,E,C,C-,B,E,C,C-,D+,E,C,C,D+,D,D,D,D,D,D+,D-,D,D+,N,N,N,N,N,N,N,N,D,E,D+,D-,D+,D,D-,D,E,D,D-,C,D,C,D,B,D,C
+i263b,swa liq,Y,M,C,C,C,C,C,C,C,C,C,C,C,C,C,E,E,C,B,A,C,C,C,B,C,C,C,C,A,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,N,N,N,N,C,N,N,N,C,C,C,C,C,C,C,C,C,C,C,C,D,C,D,B,D,C
+i264o,swa pain,Y,M,C,C,C,E,D,B-,C,C-,E,E,E,C+,E,E,E,C-,C-,C+,C-,C,C-,C+,E,E,C,C-,C,E,C,C-,D,E,C,C+,D+,D,D,D,D,D,D,D,D,D-,N,N,N,N,N,N,N,N,C-,E,D+,D,C-,D,D-,D+,E,D+,D-,C,D,C,D,C,D,D
+i265o,yellow,Y,M,C,C,C,C,C,C,C,B,C,C,C,C,C,B,D,B,C,A,B,C,C,A,C,B-,C,D,D,B+,D,D,D,C+,A+,C,D,C,C,C,C,C,B,C,C,C,B-,C-,C,B,B-,C-,N,N,D,D,D,D,D,D,C,D,D,D,D,C,D,C,D,C,D,D
+i266a,yell 3+w,Y,M,C,C,C,E,D,C,D+,D,D,E,E,C-,E,E,E,C-,D-,C-,C-,C-,D+,C,E,E,C,D+,C-,E,C,D+,E,E,E,C,D-,D,D,D,D,E,D,D-,D,D,N,N,N,N,N,N,N,N,D-,E,D+,E,D,D,D-,D-,E,D-,D-,B,D,C,C,B,B,D
+i267o,hair,Y,M,C,C,C,C,C,B,C+,C,C+,C,C,C,D,C,E,C,C,C,C,C,C,C,C,A+,C,C,C,C,C,D,C,C,C,C,C,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,N,N,D,D,D,D,C,D,D,D,D,D,D,C,D,D,D,C,D,C
+i268o,pale,Y,M,B,B+,B+,C,C,C+,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,B+,I,A-,C,C,C,A-,B+,C,C,C,C,C,C,B,A,C,B+,C,C,I,B,C,E,E,E,E,E,E,N,N,C+,C+,C,C,C,C,C,C,C,C,C,C,D,D,D,C,D,C
+i269o,eyes sunk,Y,M,N,N,N,B,B,B+,A-,B-,B,C,D,B+,C,D,E,B,D,D,D,D,D,D,D,A+,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,C-,C-,B,B,D,C-,N,N,D,D,D,D,D,D,D,D,D,D,D,C,D,D,D,D,D,D
+i270o,drink ++,Y,M,C,C,C,C,C,C,C+,C,C,C,C,C,D,C,D,C,C,C-,C-,C,C-,C-,D,D,A+,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,N,N,N,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D
+i271o,suckle,N,M,N,N,N,N,N,N,N,N,N,C,D,E,E,E,E,E,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,A+,A,D,D,D,D,A,A,E,E,E,E,E,D,E,N,D,E,D,N,D,D,D,C,D,D
+i272o,suck ev,N,M,N,N,N,N,N,N,N,N,N,C,D,N,N,N,E,E,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,A+,A,D,D,D,D,A,A,E,E,E,E,E,D,E,N,D,E,D,N,D,D,D,C,D,D
+i273o,suck st,Y,M,N,N,N,N,N,N,N,N,N,N,N,N,N,N,E,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,C+,C+,C+,B,C+,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,D,D,D,C,D,D
+i274a,suck st d1+,Y,M,N,N,N,N,N,N,D,N,N,D,D,N,N,N,E,D,N,N,N,N,N,N,N,D,N,D,D,D,D,N,D,D,D,D,D,N,N,N,N,N,N,N,N,N,D,D,A,A,D,D,N,N,E,E,E,E,E,D,E,N,D,E,D,E,D,D,D,C,D,D
+i275o,conv d0,Y,M,N,N,N,N,N,N,D,N,N,N,D,N,E,N,E,D,N,N,N,N,N,N,N,D,N,D,D,D,D,N,D,D,D,D,B,N,N,N,N,N,N,N,N,N,B,B,D,C,D,C,N,N,E,E,E,E,E,D,E,N,D,E,D,E,D,B,C,C,D,D
+i276o,conv d1+,Y,M,N,N,N,N,N,N,D,N,N,A,C,N,E,N,E,D,N,N,N,N,N,N,N,D,N,D,D,D,D,N,D,D,D,D,B,N,N,N,N,N,N,N,N,N,B,B,D,C,D,C,N,N,E,E,E,E,E,D,E,N,D,E,D,E,D,C,C,C,D,D
+i277o,stiff,Y,M,N,N,N,N,N,N,D,N,N,B,A-,N,N,N,E,D,N,N,N,N,N,N,N,D,N,D,D,D,D,N,D,D,D,D,D,N,N,N,N,N,N,N,N,N,D,N,D,D,D,D,N,N,E,E,E,E,E,D,E,N,D,E,D,E,D,C,C,C,D,D
+i278o,font up,Y,M,N,N,N,C,C,C,C-,C,C-,A,C-,N,E,N,E,D,N,N,N,N,N,N,N,D,N,D,D,D,D,N,D,D,D,D,D,N,N,N,N,N,N,N,N,N,D,D,D,D,C-,D,N,N,E,E,E,E,E,D,E,N,D,E,D,E,B,B,B,C,B,D
+i279o,font lo,Y,M,N,N,N,D,D,D,A,C,C+,D-,D,N,E,N,E,C,N,N,N,N,N,N,N,C+,N,D,D,D,D,N,D,D,D,D,D,N,N,N,N,N,N,N,N,N,C,D,D,D,C,C,N,N,E,E,E,E,E,D,E,N,D,E,D,E,C,C,C,D,C,D
+i281o,unresp,Y,M,N,N,N,N,D,D,D,B,D,B+,C,N,N,E,E,D,N,N,N,N,N,N,N,D,N,D,D,D,D,N,D,D,D,D,D,N,N,N,N,N,N,N,N,N,B,C,D,B,D,B,N,N,N,N,N,N,N,N,N,N,N,N,N,E,D,B,B,C,D,D
+i282o,unc d0,Y,M,N,N,N,N,N,N,E,N,N,N,N,N,N,N,E,D,N,N,N,N,N,N,N,D,N,D,D,D,D,N,D,D,D,D,D,N,N,N,N,N,N,N,N,N,B,C,D,B,D,B,N,N,N,N,N,N,N,N,N,N,N,N,N,E,D,B,B,C,D,D
+i283o,unc d1+,Y,M,N,N,N,N,E,D,E,C,D,C,D,N,N,E,E,E,N,N,N,N,N,N,N,D,N,D,D,D,D,N,D,D,D,D,D,N,N,N,N,N,N,N,N,N,B,D,C,B,C,B,N,N,E,E,E,E,E,D,E,N,D,E,D,E,D,C,C,C,D,D
+i284o,cold,Y,M,N,N,N,E,N,N,D,D,N,D,D,N,N,N,N,D,N,N,N,N,N,N,N,D,N,D,D,D,D,N,D,D,D,D,D,N,N,N,N,N,N,N,N,N,B,B,D,D,D,C,N,N,E,E,E,E,E,D,E,N,D,E,D,E,D,C,C,C,D,D
+i285a,cold 3+d,Y,M,N,N,N,E,N,N,D,D,N,D,D,N,N,N,N,D,N,N,N,N,N,N,N,D,N,D,D,D,D,N,D,D,D,D,D,N,N,N,N,N,N,N,N,N,B,B,D,D,D,C,N,N,E,E,E,E,E,D,E,N,D,E,D,E,D,C,C,C,D,D
+i286o,lethargy,Y,M,N,N,N,D,E,E,E,D,D,D,E,N,N,E,E,D,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,B-,B,B-,B+,B-,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,D,C,C,C,D,D
+i287o,umbil dis,Y,M,N,N,N,N,N,N,D,D,D,D,A-,N,N,N,N,B,N,N,N,N,N,N,N,D,N,D,D,D,D,N,D,D,D,D,D,N,N,N,N,N,N,N,N,N,D,D,C,A,D,D,N,N,E,E,E,E,E,D,E,N,D,E,D,E,D,B,C,D,D,D
+i288o,sk ulcer,Y,M,N,N,N,D,N,E,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,D+,C-,N,B,E,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,D,B,C,D,D,D
+i289o,yellow,Y,M,N,N,N,E,N,E,D,C,D,D,D,N,E,N,N,D,N,N,N,N,N,N,N,D,N,D,D,D,D,N,D,D,C,D,D,N,N,N,N,N,N,N,N,N,D,D,C,C,D,C,N,N,E,E,E,E,E,D,E,N,D,E,D,E,D,D,D,D,D,D
+i290o,sudd d,Y,M,N,N,N,D,N,N,N,D,E,B,N,N,N,D,D,D,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,B-,B-,C+,B-,C+,E,N,N,N,N,N,N,N,N,N,N,N,N,N,N,E,B,E,B,E,D
+i294o,sw lm bre,Y,M,C-,B+,B,D-,D-,D,D-,D-,D-,D-,D-,D-,D-,N,N,D-,E,E,E,I,E,E,D-,D-,D-,D-,D-,D-,D-,D-,D-,D-,D,D-,D-,C,C,C,C,C,C,C,C,C+,N,N,N,N,N,N,N,N,D,D,D,D,D,D,D,D,D,D,D,D-,D,D,C,B+,D,C
+i295o,sw ul bre,Y,M,C,C,C,E,D,D,D,E,E,E,E,D,E,E,E,E,E,E,E,B,E,E,E,E,D,E,D+,E,D+,D,E,E,E,D+,E,D,D,D,D,D,D,D+,D,D,N,N,N,N,N,N,N,N,N,E,E,E,E,E,E,E,E,E,E,D,D,D,C,B+,D,C
+i296o,menstr,Y,M,B,B,B,C,D,C,C,C,C,C,C,C,C,C,C,C,C,D,D,D,A,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,B,C,C,C,C,C,C,C,N,N,N,N,N,N,N,N,C,E,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C
+i297o,men betw,Y,M,D,B,B,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,A,D,C,D,D,D,D,D,D,D,D,D,D,D,D,C,B,D,D,D,C,D,D,D,N,N,N,N,N,N,N,N,D,D,D,D,D,D,D,D,D,D,D,D,C,C,C,C,C,C
+i298o,men exc,Y,M,D,B,B,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,A,D,C,D,D,D,D,D,D,D,D,D,D,D,D,C,B,D,D,D,C,D,D,D,N,N,N,N,N,N,N,N,D,D,D,D,D,D,D,D,D,D,D,D,C,C,C,C,C,C
+i299o,men mpse,Y,M,B,N,N,C,C,C,C,C,C,C,C,C,C,D,E,C,C,D,D,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C
+i300o,men mp bl,Y,M,B,N,N,C,C,C,C,C,C,C,C,C,C,D,D,C,C,D,D,C,A+,C,B,C,C,C,C,C,C,C,C,C,C,C,C,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C
+i301o,vb <1w,Y,M,C,A-,A-,E,D,D+,E,D+,E,E,E,E,E,C,D,D,E,D,E,C-,C-,C-,E,E,E,E,D,E,E,E,E,E,D+,C-,E,C,C,C-,B+,D,C-,C,C,C,N,N,N,N,N,N,N,N,D,E,E,E,E,E,E,E,E,D,E,C-,C,B,C,C,C,C
+i302o,men late,Y,M,C,B,B+,E,D,C,C-,C-,E,E,E,C-,E,E,E,C-,E,C-,E,C-,C-,C-,E,E,C,E,D+,E,C,D,D,E,D+,C,E,A,A,C,D,D+,E,E,E,C-,N,N,N,N,N,N,N,N,D,E,D+,E,E,D,E,E,E,E,D,C-,C,C,C,C,C,C
+i303a,men l 4+w,Y,M,C,B,A,E,D,C-,D,D+,E,E,E,D+,E,E,E,C-,E,E,E,E,C,D,E,E,C,E,D,E,D+,D,E,E,E,C,E,A,A,C-,C,D+,C-,E,E,C-,N,N,N,N,N,N,N,N,E,E,E,E,E,D,E,E,E,E,E,D+,C,C,C,C,C,C
+i304o,obs pain,Y,M,D,A,A,E,D,C-,D+,E,E,E,E,D+,E,E,E,D,E,D+,E,D,D+,E,E,E,E,E,E,E,D,E,E,E,D,D,E,B,B,D,C-,D,C-,C-,B,D+,N,N,N,N,N,N,N,N,E,E,D,E,E,E,E,E,E,E,E,C-,C,C,C,C,B,C
+i305o,pregnant,Y,M,E,E,I,N,C-,C,C-,B-,C-,C-,C-,C-,D,C-,D,C,C,C,C,C,C,C,N,C,B,C+,C,B-,C,C-,C-,D,C,C,C,A-,C,A-,A-,A-,C,A-,A-,A-,N,N,N,N,N,N,N,N,C-,C-,C-,C-,C-,C-,C-,C-,C,C-,D,C,C,B,B,D,B,C
+i306o,d <6w pend,Y,M,E,I,E,N,C-,C-,C-,B-,C-,C-,C-,C-,D-,C-,D,C,C,C,C,C,C,C,N,C-,B,C+,C-,B-,C,C-,C-,D,C,C-,C-,N,A,D,A-,B,B,A,B,A-,N,N,N,N,N,N,N,N,C-,C-,C-,C-,C-,C-,C-,C-,C-,C-,D,C,C,B,B,D,B,C
+i309o,d <6m pr,Y,M,E,I,E,N,D,D,D,D,D,D,C,D,D-,C-,D,C,C,C,C,C,C,C,N,D,D,D,D,D,C,D,D,D,D,D,D,A,A,D,C,N,B,C,N,A-,N,N,N,N,N,N,N,N,D,D,D,D,D,D,D,D,D,D,D,C,C,B,B,D,B,C
+i310o,not preg,Y,M,I,N,N,A+,A+,A+,A+,A+,A+,A+,A+,A+,A+,A+,A+,A+,A+,A+,A+,A+,A+,A+,B,B,B,B,B,B,B,B,B,A-,B,B,B,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,A+,A+,A+,A+,A+,A+,A+,A+,A+,A+,D,B,D,D,D,D,D,D
+i312o,d lab,Y,M,D-,D+,I,N,C-,D,D,C,D,D,D,C,N,E,E,D,D,D,D,D,D,D,N,D,D,B,C,B,C,C,C,D,D,D,C,N,N,A-,A,A+,N,A,A+,C,N,N,N,N,N,N,N,N,D,D,D,D,D,D,D,D,D,D,D,C,C+,A,B,D,D,C
+i313o,d aft del,Y,M,N,I,N,E,D,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,D,D,E,C,E,E,E,E,E,E,E,E,B,A,D,A,B,A,C,N,N,N,N,N,N,N,N,E,E,E,E,E,E,E,E,E,E,E,E,C+,A,B,D,D,C
+i314o,d <24h del,Y,M,D-,I,D,N,C,C,C,C,C,C,C,C,D-,E,E,D,D,D,D,D,D,D,N,D,D,C,C,C,C,C,C,D,D,D,D,A-,A-,B,A+,A,D,A-,A+,B,N,N,N,N,N,N,N,N,D,D,D,D,D,D,D,D,D,D,D,C,C+,A,B,D,D,C
+i315o,d <6w chb,Y,M,D-,I,D,N,C,C,C,C,C,C,C,C,D,E,E,D,D,D,D,D,D,D,N,D,D,C,C,C,C,C,C,D,D,D,D,B,B,B,A,A,D,B,A,B,N,N,N,N,N,N,N,N,D,D,D,D,D,D,D,D,D,D,D,C,C,A,B,D,D,C
+i316o,live baby,Y,M,D,A+,D-,N,D,D,D,D,D,D,D,D,D,E,E,C,C,C,C,C,C,D,C,C,C,C,C,C,D,C,C,D,C,C,C,N,N,C,B,D,C,A,D,B,N,N,N,N,N,N,N,N,D,D,D,D,D,D,D,D,D,D,D,C,C+,C,D,D,D,D
+i317o,mult pr,Y,M,C,B,B,N,C,C,C,C,C,C,C,C,C,E,E,D,D,D,D,C,D,D,D,C,C,C,C,C,C,C,C,C,C,C,C,B-,B-,B,B,A-,B,B,A-,B-,N,N,N,N,N,N,N,N,C,C,C,C,C,C,C,C,C,C,D,C,D+,B,B,D,D,D
+i318o,br feed,Y,M,A-,A+,C,N,C,C,C,C,C,C,C,C,C,E,E,D,D,D,D,C,D,D,C,C,C,C,C,C,C,C,C,C,C,C,C,D,D,D,C,D,B,B,D,B,N,N,N,N,N,N,N,N,C,C,C,C,C,C,C,C,C,C,D,C,D,D,D,D,D,D
+i319a,1st pr,Y,M,C,A-,A-,N,C,C,C,C,C,C,C,C,C,E,E,D,D,D,D,C,D,D,C,C,C,C,C,C,C+,C,C,C,C,C,C,B+,A-,B+,B,A,B+,B,C,B,N,N,N,N,N,N,N,N,C,C,C,C,C,C,C,C,C,C,D,C,D,D,D,D,C,D
+i319b,4+ pr,Y,M,A-,A-,A-,N,C,C,C,C,C,C,C,C,C,E,E,D,C,C,C,C,C,D,C,C,C,C,C,C,C,C,C,C,C,C,C,B+,B+,A-,B+,B+,B+,B+,A,B-,N,N,N,N,N,N,N,N,C,C,C,C,C,C,C,C,C,C,D,C,D,D,D,D,C,C
+i320o,prev cs,Y,M,B,B+,B+,N,C,C,C,C,C,C,C,C,C,E,E,D,D,D,D,C,D,D,C,C,C,C,C,C,C,C,C,C,C,C,C,B,B-,B,B,B+,C,B-,A,B-,N,N,N,N,N,N,N,N,C,C,C,C,C,C,C,C,C,C,D,C,D,B,C,D,C,C
+i321o,pr hypt,Y,M,D,B+,B+,N,C,C,C,C,C,C,C,C,C,E,E,D,D,D,D,C,D,D,D,C,C,C,C+,C,C,C,C,C,C,C,C,B-,B-,I,B-,B-,B-,B-,D,D,N,N,N,N,N,N,N,N,C,C,C,C,C,C,C,C,C,C,D,C,D,B,C,D,D,D
+i322o,pr disch,Y,M,C+,B,C+,N,C,C,C,C,C,C,C,C,C,E,E,D,D,D,D,D,B,D,D,C,C,C,C,C,C,C,C,C,C,C,C,B,A,B,B,B+,A,B,D,D,N,N,N,N,N,N,N,N,D,D,D,D,D,D,D,D,D,D,D,C,D,C,D,D,D,D
+i323o,pr conv,Y,M,D,B+,B+,N,C,C,C,C,C,C,C,C,C,E,E,D,D,D,D,C,D,D,D,C,C,C,C,C,C,C,C,C,C,C,N,C+,C+,A,C+,C+,B-,C+,D,D,N,N,N,N,N,N,N,N,C,C,C,C,C,C,C,C,C,C,D,C,D,B,D,D,D,D
+i324o,pr bl vis,Y,M,B,B,B+,N,C,C,C,C,C,C,C,C,C,E,E,D,C,C,C,C,C,D,D,C,C,C,C+,C,C,C,C,C,C,C,C+,C-,C-,A,C-,C-,B,B,D,D,N,N,N,N,N,N,N,N,C,C,C,C,C,C,C,C,C,C,D,C,D,C,D,D,D,D
+i325o,pr bleed,Y,M,N,A,A,N,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,C,D,D,D,D,D,D,D,C,C,C,I,B,D,A,A,D,N,N,N,N,N,N,N,N,D,D,D,D,D,D,D,D,C,D,D,D,C,A,B,D,B,C
+i326o,pr bl <6m,Y,M,N,B,B,N,D,D,D,D,D,D,D,D,D,D+,D+,D,D,D,D,D,D+,D,D,D,D,D,D,C,D,D,D,D,D,D,D,B,B,C,A+,C,D,A,C,D,N,N,N,N,N,N,N,N,D,D,D,D,D,D,D,D,C,D,D,D,C,A,B,D,C,C
+i327o,pr bl 6+m,Y,M,N,B,B,N,D,D,D,D,D,D,D,D,D,D+,D+,D,D,D,D,D,D,D,D,D,D,D,D,C,D,D,D,D,D,D,D,N,N,C,A+,C,D,A,C,D,N,N,N,N,N,N,N,N,D,D,D,D,D,D,D,D,D,D,D,D,C,A,B,D,C,C
+i328o,pr bl lab,Y,M,N,B,A,N,D,D,D,D,D,D,D,D,D,D+,D+,D,D,D,D,D,D,D,D,D,D,D,D,C,D,D,D,D,D,D,D,N,N,C-,A+,A-,D,A,B,D,N,N,N,N,N,N,N,N,D,D,D,D,D,D,D,D,D,D,D,D,C,A,B,D,C,C
+i329o,pr bl ppt,Y,M,N,A,N,N,D,D,D,D,D,D,D,D,D,C,C,D,D,D,D,D,D,D,D,D,D,D,D,C,D,D,D,D,D,D,D,N,N,D,A+,C,D,A,B,D,N,N,N,N,N,N,N,N,D,D,D,D,D,D,D,D,D,D,D,D,C,A,B,D,C,C
+i330o,plnta del,N,M,N,A-,N,N,C,C,C,C,C,C,C,C,C,E,E,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,C,C,A,B,B,B,B-,D,N,N,N,N,N,N,N,N,D,D,D,D,D,D,D,D,D,D,D,D,D,B,B,D,D,D
+i331o,del ab pos,Y,M,N,A-,B,N,C,C,C,C,C,C,C,C,C,E,E,D,D,D,D,D,D,D,D,C,C,C,C,C,C,C,C,C,C,C,C,N,N,C+,B,A-,B,C+,B,C,N,N,N,N,N,N,N,N,C,C,C,C,C,C,C,C,C,C,D,C,D,B,B,D,C,D
+i332a,lab 24+h,Y,M,N,A-,A-,N,C,C,C,C,C,C,C,C,C,E,E,D,D,D,D,D,D,D,D,C,C,C,C,C,C,C,C,C,C,C,C,N,D,B-,B,A+,A-,B-,A,D,N,N,N,N,N,N,N,N,C,C,C,C,C,C,C,C,C,C,D,C,D,B,C,D,C,C
+i333o,term att,Y,M,N,B+,B+,N,C,C,C,C,C,C,C,C,C,E,E,D,D,D,D,D,D,D,D,C,C,C,C,C,C,C,C,C,C,C,C,C+,A+,C+,B,C-,C,C,C,D,N,N,N,N,N,N,N,N,D,D,D,D,D,D,D,D,D,D,D,C,B,B,C,D,D,D
+i334o,abort,Y,M,N,B+,N,N,D,D,D,D,D,D,D,D,D,E,E,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,N,I,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,D,D,D,D,D,D,D,D,D,D,D,D,B,A,B,D,D,D
+i335o,d in abort,Y,M,N,I,B,N,D,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,D,D,E,N,N,N,N,N,N,N,C,A+,N,D+,N,D,D,N,D,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,B,A,B,D,D,D
+i336o,d after ab,Y,M,N,I,N,N,D,D,E,E,E,E,E,D,E,D,D,E,E,E,E,E,E,E,E,E,D,E,D,E,D,E,E,E,E,D,E,E,I,D+,D+,D,C-,C-,N,D+,N,N,N,N,N,N,N,N,E,E,E,E,E,E,E,E,E,E,E,E,B,B,B,D,D,D
+i337a,del hfac,N,M,N,A,B,N,C,C,C,C,C,C,C,C,C,C,C,D,D,D,D,D,D,D,D,C,C,C,C,C,C,C,C,C,C,C,C,N,N,B+,A-,B+,A,B+,B,A-,N,N,N,N,N,N,N,N,C,C,C,C,C,C,C,C,C,C,D,C,D,D,C,D,B,D
+i337b,del home,Y,M,N,A,B,N,C,C,C,C,C,C,C,C,C,E,E,D,D,D,D,D,D,D,D,C,C,C,C,C,C,C,C,C,C,C,C,N,N,A-,A,A,A,B+,C,A-,N,N,N,N,N,N,N,N,C,C,C,C,C,C,C,C,C,C,D,C,B,C,D,D,B,C
+i337c,del else,Y,M,N,A,B,N,C,C,C,C,C,C,C,C,C,E,E,D,D,D,D,D,D,D,D,C,C,C,C,C,C,C,C,C,C,C,C,N,N,A-,A,A,A,B+,C,A-,N,N,N,N,N,N,N,N,C,C,C,C,C,C,C,C,C,C,D,C,D,B,D,D,D,D
+i338o,del prof,Y,M,N,A,B,N,C,C,C,C,C,C,C,C,C,E,E,D,D,D,D,D,D,D,D,C,C,C,C,C,C,C,C,C,C,C,C,N,N,B+,A-,A-,B,B+,C,C,N,N,N,N,N,N,N,N,C,C,C,C,C,C,C,C,C,C,D,C,D,C,D,D,D,D
+i340o,hyster,Y,M,B-,B+,N,N,C,C,C,C,C,C,C,C,C,E,E,D,D,D,D,D,B,D,D,C,C,C,C,C,C,C,C,C,C,C,C,N,B-,C-,B,B-,C+,D,A,D,N,N,N,N,N,N,N,N,C,C,C,C,C,C,C,C,C,C,D,C,D,B,D,D,D,D
+i342o,del norm,N,M,N,I,N,N,C,C,C,C,C,C,C,C,C,C,C,D,D,D,D,D,D,D,D,C,C,C,C,C,C,C,C,C,C,C,C,N,N,D,A-,A-,A-,B,B+,B,N,N,N,N,N,N,N,N,C,C,C,C,C,C,C,C,C,C,D,C,E,D,B,C,D,D
+i343o,del assist,Y,M,N,B+,N,N,C,C,C,C,C,C,C,C,C,E,E,D,D,D,D,D,D,D,D,C,C,C,C,C,C,C,C,C,C,C,C,N,N,B-,B,A-,B+,C+,B-,C,N,N,N,N,N,N,N,N,C,C,C,C,C,C,C,C,C,C,D,C,D,C,B,D,D,D
+i344o,del cs,Y,M,N,B,N,N,C,C,C,C,C,C,C,C,C,E,E,D,D,D,D,D,D,D,D,C,C,C,C,C,C,C,C,C,C,C,C,N,N,A-,B+,A-,B+,C+,C,C,N,N,N,N,N,N,N,N,C,C,C,C,C,C,C,C,C,C,D,C,D,B,B,D,D,D
+i347o,del >1m ea,Y,M,N,C,N,N,C,C,C,C,C,C,C,C,C,E,E,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,N,N,B,C,D,D,D,D,D,N,N,N,N,N,N,N,N,C,C,C,C,C,C,C,C,C,C,D,C,C,C,C,D,C,C
+i354o,mult bir,Y,M,N,N,N,C,C,D,C-,D,D,C-,C-,N,E,N,N,D,N,N,D,D,D,D,N,D,N,D,D,D,D,N,D,D,D,D,D,N,N,N,N,N,N,N,N,N,A,B+,C-,C-,C-,B,A-,B,E,E,E,E,E,D,E,N,D,E,D,E,D,B,D,C,D,D
+i355a,mult fir,N,M,N,N,N,N,N,N,N,N,N,E,E,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,B,B,B,B,E,B,A,B,N,N,N,N,N,N,N,N,N,N,N,N,D,B,D,B,D,D
+i356o,moth aliv,N,M,N,N,N,C,D,B+,B-,C+,C-,C+,E,D+,E,E,E,C,N,N,N,N,N,N,D,B,E,E,E,E,D,N,D,E,N,N,E,N,N,N,N,N,N,N,N,N,D,D,B-,B-,E,C,B+,B+,D,D,D,D,D,D,D,N,D,D,D,D,D,C,D,C,D,D
+i357o,moth d del,Y,M,N,N,N,D,E,D,D,D,D,D,E,E,E,E,E,E,N,N,N,N,N,N,D,D,E,E,E,E,E,N,E,E,N,N,N,N,N,N,N,N,N,N,N,N,D,B,D,B+,E,D,B+,B+,E,E,E,E,E,E,E,N,E,E,E,N,D,C,D,B,D,D
+i358a,moth d y1,Y,M,N,N,N,D,E,C,D,D,D,D,D,D,E,E,E,D,N,N,N,N,N,N,D,D,E,E,E,E,E,N,E,E,N,N,N,N,N,N,N,N,N,N,N,N,D,D,D,D,E,C,N,N,E,E,E,E,E,D,E,N,E,E,E,N,D,C,C,C,C,C
+i360a,born fac,N,M,N,N,N,N,N,N,C,N,N,C,D,N,N,N,N,E,N,N,N,N,N,N,N,D,N,D,E,D,D,N,E,D,D,D,D,N,N,N,N,N,N,N,N,N,E,C,C,B,D,D,A,A,E,E,E,E,E,E,E,N,E,E,E,E,B,D,C-,C,C,C
+i360b,born home,Y,M,N,N,N,N,N,N,D,N,N,D,D,N,N,N,N,D,N,N,N,N,N,N,N,D,N,D,E,D,D,N,E,D,D,D,D,N,N,N,N,N,N,N,N,N,E,D,C,B,D,D,A,A,E,E,E,E,E,E,E,N,E,E,E,E,B,D,D,D,D,D
+i360c,born on way,Y,M,N,N,N,N,N,N,D,N,N,D,D,N,N,N,N,C,N,N,N,N,N,N,N,D,N,D,E,D,D,N,E,D,D,D,D,N,N,N,N,N,N,N,N,N,E,D,C,B,D,C,A,A,E,E,E,E,E,E,E,N,E,E,E,E,D,C,D,D,D,D
+i361o,born prof,Y,M,N,N,N,N,N,N,D,N,N,D,D,N,N,N,N,D,N,N,N,N,N,N,N,D,N,D,E,D,D,N,E,D,D,D,D,N,N,N,N,N,N,N,N,N,C,D,D,D,D,E,B,B,E,E,E,E,E,E,E,N,E,E,E,E,D,D,D,D,D,D
+i362o,bwt norm,N,M,N,N,N,D,D,D,D,D,D,C,D,N,E,N,N,D,N,N,N,N,N,N,N,D,N,D,E,D,D,N,D,D,D,D,C,N,N,N,N,N,N,N,N,N,B,C,C,C,D,D,B,B,E,E,E,E,E,D,E,N,D,E,D,E,D,D,C,C,D,C
+i363o,bwt small,Y,M,N,N,N,C,C,D,D,D,D,C,D,N,E,N,N,D,N,N,N,N,N,N,N,D,N,D,E,D,D,N,D,D,D,D,C,N,N,N,N,N,N,N,N,N,A+,C,C,C,D,A,B+,B+,E,E,E,E,E,D,E,N,D,E,D,E,D,C,D,C,D,C
+i364o,bwt vsmall,Y,M,N,N,N,C,C,D,D,D,D,C,D,N,E,N,N,D,N,N,N,N,N,N,N,D,N,D,E,D,D,N,D,D,D,D,C,N,N,N,N,N,N,N,N,N,I,C,C,B,D,C,A,A,E,E,E,E,E,D,E,N,D,E,D,E,D,C,D,C,D,D
+i365o,bwt big,Y,M,N,N,N,C,C,D,D,D,D,C,D,N,E,N,N,D,N,N,N,N,N,N,N,D,N,D,E,D,D,N,D,D,D,D,D,N,N,N,N,N,N,N,N,N,N,D,D,D,D,B,B,B,E,E,E,E,E,D,E,N,D,E,D,E,D,D,D,C,D,D
+i367a,gest 9m,N,M,N,N,N,D,D,D,D,D,D,C+,D,N,E,N,N,D,N,N,N,N,N,N,N,D,N,D,E,D,D,N,D,D,D,D,D,N,N,N,N,N,N,N,N,N,A-,B,C,C,E,B,B,B,E,E,E,E,E,D,E,N,D,E,D,E,C,C,C,C,C,C
+i367b,gest 8m,Y,M,N,N,N,C,C,D,D,D,C,C+,D,N,E,N,N,D,N,N,N,N,N,N,N,C,N,D,E,D,D,N,D,D,D,D,D,N,N,N,N,N,N,N,N,N,A+,C,B-,C,E,C,A,A,E,E,E,E,E,D,E,N,D,E,D,E,D,D,D,D,D,D
+i367c,gest 7m,Y,M,N,N,N,C,C,D,D,D,D,D,D,N,E,N,N,D,N,N,N,N,N,N,N,C,N,D,E,D,D,N,D,D,D,D,D,N,N,N,N,N,N,N,N,N,I,D,C-,B-,E,D,A,A,E,E,E,E,E,D,E,N,D,E,D,E,D,C,C,C,D,D
+i368o,cmp bf lab,Y,M,N,N,N,E,E,E,E,E,E,E,E,E,E,E,E,E,N,N,N,N,N,E,E,E,E,E,E,E,E,N,E,E,E,E,E,N,N,N,N,N,N,N,N,N,B-,B,C+,B-,D,C,A,A,E,E,E,E,E,E,E,N,E,E,E,E,D,C,D,C,D,D
+i369o,cmp in lab,Y,M,N,N,N,C,C,D,C-,D,D,C-,C,N,E,N,N,D,N,N,D,D,D,D,N,D,N,D,E,D,D,N,D,D,D,D,C-,N,N,N,N,N,N,N,N,N,B,A,C-,B,C-,A,A,A,E,E,E,E,E,D,E,N,D,E,D,E,D,C,C,C,D,D
+i370o,abnorm,Y,M,N,N,N,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,D,D,C,E,D,C-,N,D,D,D,D,D,N,N,N,N,N,N,N,N,N,N,N,N,N,I,N,A-,A-,D,D,D,D,D,D,D,N,C,D,D,E,B,D,C,B,D,D
+i371o,abn back,Y,M,N,N,N,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,N,E,E,E,E,E,N,N,N,N,N,N,N,N,N,N,E,E,E,A+,E,B,B,D,D,D,D,D,D,D,N,C,D,D,E,B,D,C,B,D,D
+i372o,abn lg hd,Y,M,N,N,N,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,N,E,E,E,E,E,N,N,N,N,N,N,N,N,N,N,E,E,E,A+,E,B,B,D,D,D,D,D,D,D,N,C,D,D,E,B,D,C,B,D,D
+i373o,abn sm hd,Y,M,N,N,N,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,N,E,E,E,E,E,N,N,N,N,N,N,N,N,N,N,E,E,E,A+,E,B,B,D,D,D,D,D,D,D,N,C,D,D,E,B,D,C,B,D,D
+i376o,bab mov,N,M,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,E,E,E,E,E,E,A+,A+,N,N,N,N,N,N,N,N,N,N,N,N,D,D,D,B,D,D
+i377o,bab st mov,Y,M,N,N,N,N,N,N,D,N,N,C,D,N,E,N,N,D,N,N,N,N,N,N,N,D,N,D,E,D,D,N,D,D,D,D,D,N,N,N,N,N,N,N,N,N,E,E,E,E,C,E,A+,A+,E,E,E,E,E,D,E,N,D,E,D,E,D,C-,D,C,D,D
+i382a,lab 24+h,Y,M,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,D,A,C,B,C,D,A,A,N,N,N,N,N,N,N,N,N,N,N,N,D,D,D,C,D,D
+i383o,born 24+h w,Y,M,N,N,N,N,N,N,C,N,N,C,C,N,E,N,N,D,N,N,N,N,N,N,N,D,N,D,E,D,D,N,D,D,D,D,D,N,N,N,N,N,N,N,N,N,D,D,B,A,D,B,A,A,E,E,E,E,E,D,E,N,D,E,D,E,D,D,D,C,D,D
+i384o,liq smell,Y,M,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,C,C,C-,B,D,C,B,A,N,N,N,N,N,N,N,N,N,N,N,N,D,D,D,C,D,D
+i385a,liq gr-br,Y,M,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,C,C,D,B,D,D,B,A,N,N,N,N,N,N,N,N,N,N,N,N,D,D,D,C,D,D
+i387o,born n del,N,M,N,N,N,N,N,N,D,N,N,D,E,N,N,N,N,E,N,N,N,N,N,N,N,D,N,D,E,D,D,N,E,D,D,D,D,N,N,N,N,N,N,N,N,N,D,A,E,B,D,E,B,B,E,E,E,E,E,E,E,N,E,E,E,E,D,C,D,D,D,D
+i388o,born as del,Y,M,N,N,N,N,N,N,D,N,N,D,D,N,N,N,N,D,N,N,N,N,N,N,N,D,N,D,E,D,D,N,E,D,D,D,D,N,N,N,N,N,N,N,N,N,E,D,D,C,D,D,A,A,E,E,E,E,E,E,E,N,E,E,E,E,D,C,C,D,D,D
+i389o,born cs,Y,M,N,N,N,N,N,N,D,N,N,D,D,N,N,N,N,D,N,N,N,N,N,N,N,D,N,D,E,D,D,N,E,D,D,D,D,N,N,N,N,N,N,N,N,N,E,E,D,D,D,C,B,B,E,E,E,E,E,E,E,N,E,E,E,E,D,B,B,D,D,D
+i391o,moth vacc,N,M,N,N,N,N,N,N,D,D,D,B,B,E,C,E,E,E,N,N,N,N,N,N,E,E,E,E,E,D,E,N,E,D,E,N,N,N,N,N,N,N,N,N,N,N,B,B+,B,B,D,C,B+,B+,E,E,E,E,E,E,E,N,E,E,E,N,B,D,C,D,B,D
+i393o,moth ttv,N,M,N,N,N,N,N,N,D,N,N,D,C,N,N,N,N,N,N,N,N,N,N,N,D,D,D,D,E,D,D,N,D,D,D,D,D,N,N,N,N,N,N,N,N,N,B,D,C,C,A-,C,B,B,E,E,E,E,E,E,E,N,E,E,E,E,B,D,C,D,B,D
+i394a,born 1st pr,Y,M,N,N,N,N,N,N,D,N,N,D,E,N,N,N,N,E,N,N,N,N,N,N,N,D,N,D,E,D,D,N,E,D,D,D,D,N,N,N,N,N,N,N,N,N,D,D,D,D,D,D,A,A,E,E,E,E,E,E,E,N,E,E,E,E,D,D,D,D,D,D
+i394b,born 4+ pr,Y,M,N,N,N,N,N,N,D,N,N,D,E,N,N,N,N,E,N,N,N,N,N,N,N,D,N,D,E,D,D,N,E,D,D,D,D,N,N,N,N,N,N,N,N,N,D,D,D,D,D,D,A,A,E,E,E,E,E,E,E,N,E,E,E,E,D,D,D,D,D,D
+i395o,moth fev,Y,M,N,N,N,N,N,N,D,N,N,D,E,N,N,N,N,E,N,N,N,N,N,N,N,D,N,D,E,D,D,N,E,D,D,D,D,N,N,N,N,N,N,N,N,N,D,D,D,C,D,D,B,A,E,E,E,E,E,E,E,N,E,E,E,E,D,D,D,D,D,D
+i396o,moth hypt,Y,M,N,N,N,N,N,N,D,N,N,D,E,N,N,N,N,E,N,N,N,N,N,N,N,D,N,D,E,D,D,N,E,D,D,D,D,N,N,N,N,N,N,N,N,N,D,D,E,E,D,D,A,A,E,E,E,E,E,E,E,N,E,E,E,E,D,D,D,D,D,D
+i397o,moth diab,Y,M,N,N,N,N,N,N,D,N,N,D,E,N,N,N,N,E,N,N,N,N,N,N,N,D,N,D,E,D,D,N,E,D,D,D,D,N,N,N,N,N,N,N,N,N,D,D,E,E,E,D,A,A,E,E,E,E,E,E,E,N,E,E,E,E,D,D,D,D,D,D
+i398o,moth disch,Y,M,N,N,N,N,N,N,D,N,N,D,E,N,N,N,N,B,N,N,N,N,N,N,N,D,N,D,E,D,D,N,E,D,D,D,D,N,N,N,N,N,N,N,N,N,E,D,B,A,D,D,B,A,E,E,E,E,E,E,E,N,E,E,E,E,D,D,D,D,D,D
+i399o,moth conv,Y,M,N,N,N,N,N,N,D,N,N,D,E,N,N,N,N,E,N,N,N,N,N,N,N,D,N,D,E,D,D,N,E,D,D,D,D,N,N,N,N,N,N,N,N,N,D,D,D,D,D,D,A,A,E,E,E,E,E,E,E,N,E,E,E,E,D,D,D,D,D,D
+i400o,moth bl vis,Y,M,N,N,N,N,N,N,D,N,N,D,E,N,N,N,N,E,N,N,N,N,N,N,N,D,N,D,E,D,D,N,E,D,D,D,D,N,N,N,N,N,N,N,N,N,E,D,D,D,D,D,A,A,E,E,E,E,E,E,E,N,E,E,E,E,D,D,D,D,D,D
+i401o,moth anaem,Y,M,N,N,N,N,N,N,D,N,N,D,E,N,N,N,N,E,N,N,N,N,N,N,N,D,N,D,E,D,D,N,E,D,D,D,D,N,N,N,N,N,N,N,N,N,C,C,D,D,D,D,A,A,E,E,E,E,E,E,E,N,E,E,E,E,D,D,D,D,D,D
+i402o,moth bleed,Y,M,N,N,N,N,N,N,D,N,N,D,E,N,N,N,N,D,N,N,N,N,N,N,N,D,N,D,E,D,D,N,E,D,D,D,D,N,N,N,N,N,N,N,N,N,E,D,C,C,D,D,A,A,E,E,E,E,E,E,E,N,E,E,E,E,D,D,D,D,D,D
+i403o,breech,Y,M,N,N,N,N,N,N,D,N,N,C,D,N,E,N,N,D,N,N,N,N,N,N,N,D,N,D,E,D,D,N,D,D,D,D,D,N,N,N,N,N,N,N,N,N,B,B,C,B,D,B,A,A,E,E,E,E,E,D,E,N,D,E,D,E,D,C,C,C,D,D
+i404o,cord wrap,Y,M,N,N,N,N,N,N,D,N,N,D,D,N,E,N,N,D,N,N,N,N,N,N,N,D,N,D,E,D,D,N,D,D,D,D,D,N,N,N,N,N,N,N,N,N,D,A,D,D,D,B,A,B,E,E,E,E,E,D,E,N,D,E,D,E,D,C,D,D,D,D
+i405o,cord first,Y,M,N,N,N,N,N,N,D,N,N,D,D,N,E,N,N,D,N,N,N,N,N,N,N,D,N,D,E,D,D,N,D,D,D,D,D,N,N,N,N,N,N,N,N,N,B,A,D,D,D,D,A,C,E,E,E,E,E,D,E,N,D,E,D,E,D,C,D,D,D,D
+i406o,born blue,Y,M,N,N,N,N,N,N,D,N,N,D,D,N,E,N,N,D,N,N,N,N,N,N,N,D,N,C,E,D,C,N,D,D,D,D,D,N,N,N,N,N,N,N,N,N,B,A+,C-,C-,C-,D,A,B,E,E,E,E,E,D,E,N,D,E,D,E,D,C,C,C,D,D
+i408o,grow norm,N,M,N,N,N,C-,C-,B+,C-,C-,C-,C-,C-,D,C-,E,E,D,E,E,E,E,E,E,D,B,D,D,D,C,D,N,D,D,D,D,C-,N,N,N,N,N,N,N,N,N,B+,C-,C-,C-,A,D,N,N,D,D,D,D,D,D,D,N,D,D,D,E,D,D,D,C,D,D
+i411o,alco,Y,B,B+,B,B-,B+,B+,C,C,C,C,C,C,B+,D,C,D,B,A,A,B-,B,B-,B,C,C,B,B+,B,C-,B+,C,C,A-,A-,C,C,C,C,C,C,C,C,C,C,C,N,N,N,N,N,N,N,N,B+,B,B,B+,B,B,A-,B+,B+,B,A-,B,D,C,C,D,C,D
+i412o,tobac,Y,B,B,B,B,B,B,C,C,C,C,C,C,C,D,C,D,B,B,B,A,B,B,B,C,C,C,B,B,C,B,A,C,C,C,C,C,C,C,C,C,C,C,C,C,C,N,N,N,N,N,N,N,N,B,B,B,B,B,B,B,B,B,B,B,B,D,C,C,C,C,D
+i413o,smoke,Y,B,B+,B,B-,B+,B+,C,C,C,C,C,C,B+,D,C,D,B,B,B+,A,B,B+,B+,C,C,C,A-,B+,C-,A-,A+,C,C,C,C,C,C,C,C,C,C,C,C,C,C,N,N,N,N,N,N,N,N,B,B,B,B,B,B,B,B,B,B,B,B,D,C,C,C,C,D
+i414a,tobac ns,Y,B,B+,B,B-,E,C-,C+,C,C-,E,E,E,C+,E,D,D,C,D+,C,C,C-,D+,C+,E,E,C+,C+,B-,E,C+,C,D+,E,C+,C+,D+,D,D,D-,D-,D,D,D-,D,D,N,N,N,N,N,N,N,N,C,E,C+,C-,C-,D+,C-,C,C,C-,C-,C+,D,C,C,D,C,D
+i415a,cigs >10,Y,B,B+,B,B-,E,C,C,C-,D,E,E,E,C,E,E,E,C-,D,C-,A,D+,D,C-,E,E,C,C,C+,E,C-,C,D-,E,C,C,D,D,D,D,D,D,D,D-,D,D,N,N,N,N,N,N,N,N,C,E,C-,D+,D+,D-,C-,C-,C,D+,C-,C-,D,C,C,C,C,D
+i418o,treat,Y,B,A,A+,A+,A,A,A,B,B,B,B,B,B,B,B,B,B,A,A,A,A,A,A,B,B,A,B,B,A,A,A,A,A,A,A,B,B,C,B,B,B,B,B,B,B,B,B,B,B,B,B,N,N,C,C,C,C,C,C,C,C,C,C,C,A,E,D,D,D,D-,C
+i419o,tr ors,Y,B,B,B,B,C,C,C,A,B,C,C,C,C,C,B,B,C,D,D,D,D,D,D,D,B,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,N,N,D,D,D,D,D,D,D,D,D,D,D,D,E,D,D,D,D-,C
+i420o,tr drip,Y,B,B,B,B,B,B,B,B,B,B,B,B,B,B,A,A,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,D,D,B,B,B,B,N,N,B,B,B,B,B,B,B,B,B,B,B,B,E,D,D,D,D-,B
+i421o,tr blood,Y,B,B-,A,B+,C,C,C,C,B,C,C,C,C,D,A,A,C,C,C,C,C,C,B,A,C,C,C,C,B+,C,C,C,C,C,C,C,A,A,B-,I,B+,B,I,A+,C,N,N,C,C,N,N,N,N,B,C,C,C,C,C,C,C,C,C,B,C,E,C,D,D,D-,B
+i422o,tr ngt,Y,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,A,B,B,A-,B,B,B,B,B,B,B,B,C,C,C,C,C,C,C,C,C,B,B,B,B,B,B,N,N,C,C,C,C,C,C,C,C,C,C,C,B,E,D,D,D,D-,B
+i423o,tr inj ab,Y,B,B-,B+,B+,B,B,B,C,C,C,A,C,C,A,E,E,A,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C+,C,B,C,A+,A,B+,B+,A,I,B+,A,A-,C,C,C,B,D,C,N,N,B,C,C,C,C,C,C,C,C,C,B,C,E,D,D,D,D-,B
+i424o,tr art,Y,B,B+,C,C,E,E,A+,E,E,E,E,E,D,E,D,D,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,D,D,D,D,D,D,D,D,D,N,N,N,N,N,N,N,N,D,D,D,D,D,D,D,D,D,D,D,E,E,D,D,D,D-,D
+i425o,tr oper,Y,B,C-,C,C+,D,D,C-,D,D,D,D,D,D,N,D,D,D,B+,B+,B+,B+,B+,B+,C-,C-,C-,C-,C-,C-,C-,C-,C-,B,C-,C-,C,B,B,C,B,B,D,D,B+,D,N,N,E,D,D,C,N,N,B,C-,C-,C-,C-,C-,C-,C-,C-,C-,B-,C-,E,C,D,D,D-,B
+i426o,tr op <1m,Y,B,C-,C,C,D,D,D,D,D,D,D,D,D,D,N,N,D,B,B,B,B,B,B,C-,C-,C-,C-,C-,C-,C,C-,C-,B,C-,C-,C-,B,B,C,B,B,D,D,B+,C,N,N,N,N,C-,N,N,N,B,C-,C-,C-,C-,C-,C-,C-,C-,C-,C,C-,E,C,D,D,D-,D
+i427o,tr disc ill,Y,B,C+,C+,C+,C+,C+,A,C+,C-,C+,D,C+,C+,N,E,E,C-,B+,B+,B+,B+,B+,B+,C+,C+,C+,C+,B-,C+,C+,B,D-,C+,A-,C+,B+,C,C,C,C,C,C,C,C,C,D,N,N,N,C+,N,N,N,C+,C+,C+,C+,C+,C+,C+,C+,C+,C+,C+,C+,A,E,D,A+,B,A
+i428o,immun,N,B,A,E,E,B,B,D,B,B,B,B,C,E,C,D,D,D,E,E,E,E,E,E,D,B,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,A,C,C,C,C,C,C,C,D,D,D,D,D,D,D,N,D,D,D,E,A,D,C,D,A,D
+i450o,q trav,N,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,A,B,D,B,C,B
+i451o,q trans,N,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,D,D,C,D,A
+i452o,q admit,Y,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,C,E,A,C,C,D
+i453o,q treat,Y,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,C,D,A,B,C,D
+i454o,q meds,Y,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,D,C,A,B,D,B
+i455o,q dist,Y,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,C,A,B,C,C,C
+i456o,q doubt,Y,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,A,C,E,B,A+,D
+i457o,q tmed,Y,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,A+,D,E,B,A,D
+i458o,q phone,N,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,C,C,D,C,B,B
+i459o,q costs,Y,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,D,D,D,C,D,A+

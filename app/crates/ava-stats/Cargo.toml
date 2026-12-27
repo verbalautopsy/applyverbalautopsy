@@ -1,0 +1,15 @@
+[package]
+name = "ava-stats"
+description = "Distributions, samplers and the one seedable random number generator"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+libm = "0.2"

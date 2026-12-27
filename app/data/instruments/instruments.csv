@@ -1,0 +1,9 @@
+id,title,support,sex,ages,consent,ids,one_of
+who2016,WHO 2016,now,Id10019,ageInDays ageInYears ageInMonths isNeonatal isChild isAdult age_group age_neonate_days age_child_days age_child_months age_child_years age_adult ageInDaysNeonate,Id10013,instanceID KEY,
+who2012,WHO 2012,now,1A110 1A110A 1A110B,1A240 1A250 1A260 1A260A 1A260B 1A260C 1A260D 1A260E 1A260F 1A260G 1A260H 1A260I 1A260J 1A260K,,ID,1A110A 1A110B|1A260A 1A260B 1A260C 1A260D 1A260E 1A260F 1A260G
+interva5,InterVA5 indicators,now,i019a i019b,i022a i022b i022c i022d i022e i022f i022g i022h i022i i022j i022k,,ID,i019a i019b|i022a i022b i022c i022d i022e i022f i022g
+who2022,WHO 2022,later,Id10019,ageInDays ageInYears ageInMonths isNeonatal isChild isAdult age_group age_neonate_days age_neonate_hours age_child_days age_child_months age_child_years age_adult,Id10013,instanceID KEY,
+who2014,WHO 2014,no,id1A110,ageInDays ageInYears ageInMonths isNeonatal isChild isAdult age_group age_adult,,instanceID KEY,
+phmrc-short,PHMRC (shortened questionnaire),no,,,,,
+phmrc,PHMRC,no,g5_02,g5_04a,,newid,
+interva4,InterVA4 indicators,no,male female,elder midage adult child under5 infant neonate,,ID,

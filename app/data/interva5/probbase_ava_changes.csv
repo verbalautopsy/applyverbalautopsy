@@ -1,0 +1,39 @@
+indicator,column,name,was,is,register
+i220o,c_cult,Culture,,N,DR-010
+i368o,b_0101,Sepsis (non-obstetric),N,E,DR-042
+i368o,b_0102,Acute resp infect incl pneumonia,N,E,DR-042
+i368o,b_0103,HIV/AIDS related death,N,E,DR-042
+i368o,b_0104,Diarrhoeal diseases,N,E,DR-042
+i368o,b_0105,Malaria,N,E,DR-042
+i368o,b_0106,Measles,N,E,DR-042
+i368o,b_0107,Meningitis and encephalitis,N,E,DR-042
+i368o,b_0108,Tetanus,N,E,DR-042
+i368o,b_0109,Pulmonary tuberculosis,N,E,DR-042
+i368o,b_0110,Pertussis,N,E,DR-042
+i368o,b_0111,Haemorrhagic fever (non-dengue),N,E,DR-042
+i368o,b_0112,Dengue fever,N,E,DR-042
+i368o,b_0199,Other and unspecified infect dis,N,E,DR-042
+i368o,b_0299,Other and unspecified neoplasms,N,E,DR-042
+i368o,b_0301,Severe anaemia,N,E,DR-042
+i368o,b_0302,Severe malnutrition,N,E,DR-042
+i368o,b_0303,Diabetes mellitus,N,E,DR-042
+i368o,b_0401,Acute cardiac disease,N,E,DR-042
+i368o,b_0402,Stroke,N,E,DR-042
+i368o,b_0403,Sickle cell with crisis,N,E,DR-042
+i368o,b_0499,Other and unspecified cardiac dis,N,E,DR-042
+i368o,b_0502,Asthma,N,E,DR-042
+i368o,b_0601,Acute abdomen,N,E,DR-042
+i368o,b_0602,Liver cirrhosis,N,E,DR-042
+i368o,b_0701,Renal failure,N,E,DR-042
+i368o,b_0801,Epilepsy,N,E,DR-042
+i368o,b_1201,Road traffic accident,N,E,DR-042
+i368o,b_1202,Other transport accident,N,E,DR-042
+i368o,b_1203,Accid fall,N,E,DR-042
+i368o,b_1204,Accid drowning and submersion,N,E,DR-042
+i368o,b_1205,Accid expos to smoke fire & flame,N,E,DR-042
+i368o,b_1206,Contact with venomous plant/animal,N,E,DR-042
+i368o,b_1207,Accid poisoning & noxious subs,N,E,DR-042
+i368o,b_1209,Assault,N,E,DR-042
+i368o,b_1210,Exposure to force of nature,N,E,DR-042
+i368o,b_1299,Other and unspecified external CoD,N,E,DR-042
+i368o,b_9800,Other and unspecified NCD,N,E,DR-042

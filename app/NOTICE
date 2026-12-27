@@ -1,0 +1,47 @@
+AVA ("apply verbal autopsy"), the desktop program
+
+Copyright (c) 2026 Samuel J. Clark (https://samclark.net; ORCID 0000-0002-4929-6231)
+
+Licensed under the GNU General Public License, version 3 or (at your option) any later version
+(SPDX: GPL-3.0-or-later); see LICENSE. Contact for licences: work@samclark.net.
+
+Work of others in AVA
+---------------------
+
+AVA's code is new. It contains tables that come from other software, adjusted for AVA. Their authors hold the
+copyright in them. Apart from Samuel J. Clark, none of them is involved in AVA.
+
+- InterVA5 (R package, GPL-3): the experts' table (probbase, version 19), its data check rules and the cause list, in
+  data/interva5 and data/check. The values are from Peter Byass's InterVA-5 model. Authors of the package: Zehang Li,
+  Jason Thomas, Peter Byass, Tyler McCormick, Matthew Boyas, Sam Clark.
+- pyCrossVA (Python package, GPL-3.0-or-later): the tables that turn the WHO questionnaires into the methods' questions,
+  from which data/conversion was written. Authors: ekarpinskiMITRE, pkmitre, owentrigueros, Peter Choi, Yue Chu, Jason
+  Thomas; maintained by the openVA Team.
+- pyOpenVA (Python program, GPL-3): the built-in example of made-up interviews, crates/ava-app/assets/example-who2016.csv.
+  Changed on 22 December 2026: the four name fields were emptied. The openVA Team.
+- The World Health Organization's verbal autopsy questionnaires: AVA uses the question numbers and answer codes. It does not
+  contain the questionnaires. The experts' table of InterVA5 has a short text for each of its questions, and many of
+  those texts are worded as WHO's questions are.
+- Inter, the typeface (SIL Open Font License 1.1): crates/ava-app/assets/fonts.
+- The open-source libraries compiled into AVA: crates/ava-app/assets/third-party-notices.txt has their licences.
+- Rust's standard library (MIT or Apache License 2.0), compiled into AVA: its notices are in the same file.
+- The AppImage runtime (MIT; with libfuse, LGPL 2.1), only in the AppImage download:
+  packaging/assets/appimage-runtime-licence.txt.
+
+data/LICENSES.md and fixtures/README.md give the versions.
+
+Names and logo
+--------------
+
+The names "AVA", "apply verbal autopsy" and "applyverbalautopsy", the domain verbalautopsy.org and
+the AVA logo identify the official project of Samuel J. Clark. The GPL covers the code; it grants
+no rights to these names or to the logo. As additional terms under section 7 of the GNU General
+Public License, version 3:
+
+- the licence grants no rights under trademark law to these names or to the logo (section 7(e));
+- a modified version must be marked as different from the original: it must not use these names or
+  the logo, or anything confusingly similar, as its name or in a way that suggests it is the
+  original or is endorsed by its author (section 7(c)).
+
+The logo files here (crates/ava-app/assets/icon.png and packaging/assets) are not licensed under the GPL; their terms
+are in brand/LICENSE.md at the top of the repository, https://github.com/verbalautopsy/applyverbalautopsy.

@@ -1,0 +1,31 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "packaging"]
+
+[workspace.package]
+version = "0.0.5"
+edition = "2024"
+license = "GPL-3.0-or-later"
+authors = ["Samuel J. Clark <work@samclark.net>"]
+repository = "https://github.com/verbalautopsy/applyverbalautopsy"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.dependencies]
+csv = "1"
+serde = { version = "1", features = ["derive"] }
+# float_roundtrip: every number is read back exactly.
+serde_json = { version = "1", features = ["float_roundtrip"] }
+thiserror = "2"
+
+# Their tests read about a thousand files or run whole chains.
+[profile.dev.package.ava-intake]
+opt-level = 2
+[profile.dev.package.ava-insilico]
+opt-level = 3
+[profile.dev.package.ava-stats]
+opt-level = 3
+[profile.dev.package.libm]
+opt-level = 3

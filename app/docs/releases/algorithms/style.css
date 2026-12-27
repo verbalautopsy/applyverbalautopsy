@@ -1,0 +1,40 @@
+/* The page has no other style: nothing here comes from anyone else's. */
+html { color-scheme: light; }
+body { font: 17px/1.6 system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #1f2933;
+  background: #fff; margin: 0 auto; max-width: 58rem; padding: 1.5rem; }
+h1, h2, h3 { line-height: 1.25; margin: 2.2rem 0 .6rem; }
+h1 { font-size: 1.6rem; border-bottom: 1px solid #c9d1d9; padding-bottom: .3rem; }
+h1.title { font-size: 2.1rem; border: 0; margin: 1rem 0 0; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.05rem; }
+.subtitle, .author, .date { margin: .2rem 0; color: #52606d; }
+a { color: #1f5f8b; }
+nav#TOC { background: #f8fafb; border: 1px solid #c9d1d9; border-radius: 4px; margin: 1.5rem 0; padding: .6rem 1rem; }
+nav#TOC h2 { font-size: 1rem; margin: 0; }
+nav#TOC ul { list-style: none; margin: .2rem 0; padding-left: 1rem; }
+nav#TOC > ul { columns: 2; padding: 0; }
+nav#TOC li { break-inside: avoid; }
+nav#TOC a { text-decoration: none; }
+.header-section-number { padding-right: .5em; }
+code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; }
+table { border-collapse: collapse; margin: 1rem 0; width: 100%; }
+th, td { padding: .35rem .6rem; border-bottom: 1px solid #d9e0e6; vertical-align: top; }
+thead th { border-bottom: 2px solid #9aa5b1; }
+figure { margin: 1rem 0; }
+figcaption, caption { color: #52606d; font-size: .94rem; text-align: left; margin-bottom: .4rem; }
+.csl-entry { margin-bottom: .6rem; padding-left: 1.5rem; text-indent: -1.5rem; }
+@media (max-width: 40rem) { nav#TOC > ul { columns: 1; } }
+@media print { nav#TOC { display: none; } }
+.algorithm { border: 1px solid #c9d1d9; border-left: 4px solid #1f5f8b; border-radius: 4px;
+  background: #f8fafb; padding: .7rem 1rem .4rem; margin: 1.4rem 0; overflow-x: auto; }
+.algorithm .line-block { line-height: 1.75; font-size: .97rem; white-space: normal; }
+.algorithm > p:first-child { border-bottom: 1px solid #c9d1d9; padding-bottom: .4rem; margin-bottom: .6rem; }
+.pending { border-left: 4px solid #b7791f; background: #fffaf0; padding: .6rem 1rem; margin: 1rem 0; }
+table { font-size: .94rem; }
+math[display="block"] { margin: .8rem 0; font-size: .96em; }
+p:has(> math[display="block"]), span:has(> math[display="block"]) { display: block; overflow-x: auto; }
+.quarto-float table td, .quarto-float table th { text-align: left; }
+th { text-align: left; }
+/* On a narrow screen a wide table scrolls by itself, and the page does not. */
+figure.quarto-float { overflow-x: auto; }
+td code { overflow-wrap: anywhere; }

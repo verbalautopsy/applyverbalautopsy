@@ -1,0 +1,30 @@
+[package]
+name = "ava-output"
+description = "The files AVA writes for people: the user's own data, with what AVA found in each interview"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ava-check = { path = "../ava-check" }
+ava-core = { path = "../ava-core" }
+ava-data = { path = "../ava-data" }
+ava-insilico = { path = "../ava-insilico" }
+ava-intake = { path = "../ava-intake" }
+ava-interva = { path = "../ava-interva" }
+ava-transform = { path = "../ava-transform" }
+csv.workspace = true
+# Writes the big sheet row by row, so that a large file does not fill the memory. Its temporary
+# file has no name and goes when it is closed, even if AVA stops.
+rust_xlsxwriter = { version = "0.107", features = ["constant_memory"] }
+thiserror.workspace = true
+
+[dev-dependencies]
+# Reads the workbooks again in the tests.
+calamine = "0.40"

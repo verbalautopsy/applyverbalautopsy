@@ -1,0 +1,90 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, please cite it as below, and the paper of the method you ran. Developed with the assistance
+  of Claude (Anthropic) as a research assistant; every scientific and software development decision is the author's, and
+  the author reviewed everything it produced.
+title: "AVA (apply verbal autopsy)"
+type: software
+version: 0.0.5
+date-released: "2026-12-27"
+doi: 10.5281/zenodo.25070919
+license: GPL-3.0-or-later
+url: "https://verbalautopsy.org"
+repository-code: "https://github.com/verbalautopsy/applyverbalautopsy"
+authors:
+  - family-names: Clark
+    given-names: Samuel J.
+    email: work@samclark.net
+    affiliation: "Department of Sociology, The Ohio State University"
+    orcid: "https://orcid.org/0000-0002-4929-6231"
+references:
+  - type: article
+    title: >-
+      An integrated approach to processing WHO-2016 verbal autopsy data: the InterVA-5 model
+    authors:
+      - family-names: Byass
+        given-names: Peter
+      - family-names: Hussain-Alkhateeb
+        given-names: Laith
+      - family-names: D'Ambruoso
+        given-names: Lucia
+      - family-names: Clark
+        given-names: Samuel
+      - family-names: Davies
+        given-names: Justine
+      - family-names: Fottrell
+        given-names: Edward
+      - family-names: Bird
+        given-names: Jon
+      - family-names: Kabudula
+        given-names: Chodziwadziwa
+      - family-names: Tollman
+        given-names: Stephen
+      - family-names: Kahn
+        given-names: Kathleen
+      - family-names: Schiöler
+        given-names: Linus
+      - family-names: Petzold
+        given-names: Max
+    journal: BMC Medicine
+    volume: 17
+    start: 102
+    year: 2019
+    doi: 10.1186/s12916-019-1333-6
+  - type: article
+    title: "Probabilistic cause-of-death assignment using verbal autopsies"
+    authors:
+      - family-names: McCormick
+        given-names: Tyler H.
+      - family-names: Li
+        given-names: Zehang Richard
+      - family-names: Calvert
+        given-names: Clara
+      - family-names: Crampin
+        given-names: Amelia C.
+      - family-names: Kahn
+        given-names: Kathleen
+      - family-names: Clark
+        given-names: Samuel J.
+    journal: Journal of the American Statistical Association
+    volume: 111
+    issue: 515
+    start: 1036
+    end: 1049
+    year: 2016
+    doi: 10.1080/01621459.2016.1152191
+  - type: software
+    title: "InterVA5 (R package)"
+    authors:
+      - {family-names: Li, given-names: Zehang}
+      - {family-names: Thomas, given-names: Jason}
+      - {family-names: Byass, given-names: Peter}
+      - {family-names: McCormick, given-names: Tyler}
+      - {family-names: Boyas, given-names: Matthew}
+      - {family-names: Clark, given-names: Sam}
+    version: 1.1.4
+  - type: software
+    title: "pyCrossVA (Python package)"
+    authors:
+      - name: "The openVA Team"
+    version: "1.01"

@@ -1,0 +1,17 @@
+[package]
+name = "ava-data"
+description = "The probbase: InterVA5's experts' judgements, as AVA corrects them"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ava-core = { path = "../ava-core" }
+csv.workspace = true
+thiserror.workspace = true

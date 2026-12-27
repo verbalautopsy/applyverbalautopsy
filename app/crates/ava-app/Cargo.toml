@@ -1,0 +1,48 @@
+[package]
+name = "ava-app"
+description = "AVA's desktop program"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "AVA"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[features]
+default = ["gpu", "gl"]
+# Direct3D, Metal or Vulkan, with Windows's own software renderer when there is no good driver.
+gpu = ["eframe/wgpu"]
+# OpenGL, tried if the first does not start.
+gl = ["eframe/glow"]
+
+[dependencies]
+ava-check = { path = "../ava-check" }
+ava-core = { path = "../ava-core" }
+ava-insilico = { path = "../ava-insilico" }
+ava-intake = { path = "../ava-intake" }
+ava-interva = { path = "../ava-interva" }
+ava-output = { path = "../ava-output" }
+ava-transform = { path = "../ava-transform" }
+csv.workspace = true
+eframe = { version = "0.38.1", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "system_fonts", "links", "wayland", "x11"] }
+rayon = "1"
+rfd = "0.18"
+thiserror.workspace = true
+
+# Already there through the window's library. AVA uses it to make “Quit” ask about unsaved work.
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSMenu", "NSMenuItem", "NSResponder"] }
+
+[dev-dependencies]
+egui_kittest = { version = "0.38.1", features = ["snapshot", "wgpu", "eframe"] }
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"

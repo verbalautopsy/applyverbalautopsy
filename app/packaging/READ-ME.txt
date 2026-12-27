@@ -1,0 +1,56 @@
+AVA 0.0.5 (apply verbal autopsy)
+https://verbalautopsy.org
+
+AVA turns verbal autopsy interviews into causes of death, with the InterVA5 and InSilicoVA methods. It needs nothing
+else on your computer and no internet connection. Your data stay on your computer.
+
+
+INSTALL
+
+macOS 11 or later
+  1. Open the .dmg file and drag AVA to the Applications folder.
+  2. Open AVA from Applications. macOS asks once whether to open a program from the internet: click Open.
+  Choose the file with "arm64" in its name for a Mac with Apple silicon (M1 or later), and "x86_64" for an Intel Mac.
+
+Windows 10 or 11, 64-bit
+  1. Run the file that ends in -setup.exe. It needs no administrator rights.
+  2. This version is not signed, so Windows shows "Windows protected your PC". Click "More info", then "Run anyway".
+     Your browser may also say that the file is not commonly downloaded: choose to keep it.
+  Or unpack the .zip file anywhere and start AVA.exe.
+  Some new Windows 11 computers have Smart App Control turned on. It blocks every unsigned program, and there is no
+  way to make an exception for one. AVA will not run on them until it is signed. To see whether it is on: Windows
+  Security, "App & browser control", "Smart App Control". Please do not turn it off for AVA.
+
+Linux, 64-bit, from 2019 or later (glibc 2.28)
+  AppImage: make the file executable (chmod +x AVA-*.AppImage) and start it. If it says that FUSE is missing, start it
+  with --appimage-extract-and-run, or use the .tar.gz file.
+  .tar.gz: unpack it and start AVA.
+
+CHECK YOUR DOWNLOAD
+  SHA256SUMS lists a code for every file. Yours should be the same:
+  macOS: shasum -a 256 <file>     Windows: certutil -hashfile <file> SHA256     Linux: sha256sum <file>
+
+IF THE WINDOW DOES NOT OPEN
+  Start AVA from a terminal with the option --self-test. It runs both methods without a window and says whether this
+  copy of AVA works on your computer. On a Mac:
+  /Applications/AVA.app/Contents/MacOS/AVA --self-test. On Windows, name a file for the answer:
+  AVA.exe --self-test answer.txt. On Linux: ./AVA --self-test, or the AppImage with --self-test. If it works, the problem is the computer's graphics: update the graphics driver.
+
+
+REMOVE
+
+macOS: move AVA from Applications to the Trash.
+Windows: Settings, Apps, AVA, Uninstall; or delete the folder you unpacked.
+Linux: delete the file or the folder.
+AVA keeps no other files on your computer, except those you save, and the pages it opens in your browser, which are in
+the system's temporary folder (on Linux, in your Downloads folder).
+
+
+HELP
+
+The Guide inside AVA describes every page and has worked examples. Questions: help@verbalautopsy.org. Problems:
+issue@verbalautopsy.org; please say which version of AVA you use and what happened.
+
+AVA is made by Samuel J. Clark. It is free software under the GNU General Public License, version 3 or later, with no
+warranty. Its source is at https://github.com/verbalautopsy/applyverbalautopsy, in the folder "app"; the tag
+ava-v0.0.5 is this version. Causes of death from verbal autopsy are estimates for populations, not a diagnosis of a person.
