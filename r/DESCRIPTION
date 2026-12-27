@@ -1,6 +1,6 @@
 Package: applyverbalautopsy
 Title: Accuracy Measures for Verbal Autopsy Methods
-Version: 0.0.3
+Version: 0.0.5
 Authors@R: c(
     person("Samuel J.", "Clark", email = "work@samclark.net",
            role = c("aut", "cre", "cph"),

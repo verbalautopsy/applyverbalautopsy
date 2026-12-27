@@ -1,6 +1,6 @@
 [package]
 name = "applyverbalautopsy"
-version = "0.0.3"
+version = "0.0.5"
 edition = "2024"
 rust-version = "1.85"
 description = "AVA (apply verbal autopsy): scores how well verbal autopsy methods assign causes of death, with AVA's metric set and the standard measures, CSMF accuracy and chance-corrected concordance. AVA's home is verbalautopsy.org."

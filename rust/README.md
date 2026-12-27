@@ -39,7 +39,7 @@ Both measures depend on the cause list as well as on the deaths: CSMF accuracy t
 
 ```toml
 [dependencies]
-applyverbalautopsy = "0.0.3"
+applyverbalautopsy = "0.0.5"
 ```
 
 ### Scoring a method

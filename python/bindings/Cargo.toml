@@ -3,7 +3,7 @@
 # as a crate. It converts arguments and results; every computation is the crate's.
 [package]
 name = "ava-python"
-version = "0.0.3"
+version = "0.0.5"
 edition = "2024"
 rust-version = "1.85"
 description = "Python bindings of applyverbalautopsy (built by maturin; not published as a crate)"

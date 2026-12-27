@@ -3,7 +3,7 @@
 # every computation is the crate's.
 [package]
 name = "ava-r"
-version = "0.0.3"
+version = "0.0.5"
 edition = "2024"
 rust-version = "1.85"
 description = "R bindings of applyverbalautopsy (built by the R package; not published as a crate)"
@@ -25,7 +25,7 @@ path = "document.rs"
 [dependencies]
 # The engine, from crates.io at exactly the package's version. In the source repository,
 # `r/.cargo/config.toml` replaces it with the engine in `rust/`, so the two are developed together.
-applyverbalautopsy = "=0.0.3"
+applyverbalautopsy = "=0.0.5"
 # Results (Rust values that serialise) as R lists and vectors.
 extendr-api = { version = "0.9", features = ["serde"] }
 serde = "1"

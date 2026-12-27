@@ -1,5 +1,9 @@
 # Changes in the packages applyverbalautopsy
 
+## 0.0.5 (2026-12-27)
+
+The same functions and results as in 0.0.3, with a new version number, so that the packages and the desktop program are released together from the same source. There was no version 0.0.4 of the packages.
+
 ## 0.0.3 (2026-12-26)
 
 This version follows 0.0.1. Version 0.0.2 was withdrawn the day after its release, so everything it held is described here again, with what has changed since. The changes for code written for 0.0.2 are at the end.

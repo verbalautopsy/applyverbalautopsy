@@ -4,7 +4,7 @@ version = 4
 
 [[package]]
 name = "applyverbalautopsy"
-version = "0.0.3"
+version = "0.0.5"
 dependencies = [
  "libm",
  "rand_chacha",
@@ -17,7 +17,7 @@ dependencies = [
 
 [[package]]
 name = "ava-r"
-version = "0.0.3"
+version = "0.0.5"
 dependencies = [
  "applyverbalautopsy",
  "extendr-api",

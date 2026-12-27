@@ -5,8 +5,8 @@ message: >-
   the author reviewed everything it produced.
 title: "AVA (apply verbal autopsy)"
 type: software
-version: 0.0.4
-date-released: "2026-12-26"
+version: 0.0.5
+date-released: "2026-12-27"
 doi: 10.5281/zenodo.25070919
 license: GPL-3.0-or-later
 url: "https://verbalautopsy.org"

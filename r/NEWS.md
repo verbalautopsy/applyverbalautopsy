@@ -1,3 +1,7 @@
+# applyverbalautopsy 0.0.5
+
+The same functions and results as in 0.0.3, with a new version number, so that the packages and the desktop program are released together from the same source.
+
 # applyverbalautopsy 0.0.3
 
 The first version of the R package. (The package's versions count with the Rust crate's and the Python package's, which had versions 0.0.1 and 0.0.2 before it.)

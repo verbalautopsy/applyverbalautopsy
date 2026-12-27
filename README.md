@@ -4,11 +4,11 @@
 
 AVA ("apply verbal autopsy") assigns causes of death from verbal autopsy (VA) interviews. Its home is [verbalautopsy.org](https://verbalautopsy.org).
 
-This repository holds two parts of AVA. The desktop program, in `app/`, assigns causes of death; 0.0.4 is its first release. The packages `applyverbalautopsy` for Rust, Python and R score how well a method assigns causes of death; they are at 0.0.3. The two parts share one sequence of version numbers, and 0.0.1 to 0.0.3 were the packages.
+This repository holds two parts of AVA. The desktop program, in `app/`, assigns causes of death. The packages `applyverbalautopsy` for Rust, Python and R score how well a method assigns causes of death. Both are at version 0.0.5.
 
 ## The desktop program
 
-AVA 0.0.4 runs InterVA5 and InSilicoVA on WHO 2016 and WHO 2012 interviews, on Windows, macOS and Linux. It checks your file, explains what it finds, and shows and saves the causes of death. It installs once, works offline, and needs no R, Java or Python. Your data stay on your computer. The Windows version has passed automatic tests, but nobody has tried it by hand yet. The code is new, written in Rust from the published papers and the WHO questionnaires. No code of the existing software was copied or translated.
+AVA 0.0.5 runs InterVA5 and InSilicoVA on WHO 2016 and WHO 2012 interviews, on Windows, macOS and Linux. It checks your file, explains what it finds, and shows and saves the causes of death. It installs once, works offline, and needs no R, Java or Python. Your data stay on your computer. The Windows version has passed automatic tests, but nobody has tried it by hand yet. The code is new, written in Rust from the published papers and the WHO questionnaires. No code of the existing software was copied or translated.
 
 **[Download AVA](https://github.com/verbalautopsy/applyverbalautopsy/releases)**. The source and more about it are in [`app/`](app/README.md).
 
@@ -17,7 +17,7 @@ AVA 0.0.4 runs InterVA5 and InSilicoVA on WHO 2016 and WHO 2012 interviews, on W
 
 ## Packages for Rust, Python and R
 
-The package `applyverbalautopsy` 0.0.3 scores how well a method assigns causes of death, by comparing the causes it gives a set of test deaths with their true causes. It provides AVA's metric set and the two measures in standard use. The computations are written once, in Rust. The Python and R packages call the same compiled engine, so the three give the same results under the same names.
+The package `applyverbalautopsy` 0.0.5 scores how well a method assigns causes of death, by comparing the causes it gives a set of test deaths with their true causes. It provides AVA's metric set and the two measures in standard use. The computations are written once, in Rust. The Python and R packages call the same compiled engine, so the three give the same results under the same names.
 
 | Language | Package | Folder |
 |---|---|---|
