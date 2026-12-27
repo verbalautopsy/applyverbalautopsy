@@ -2,18 +2,20 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25070919.svg)](https://doi.org/10.5281/zenodo.25070919)
 
-AVA ("apply verbal autopsy") assigns causes of death from verbal autopsy (VA) interviews. Its home is [verbalautopsy.org](https://verbalautopsy.org).
+AVA ("apply verbal autopsy") assigns causes of death from verbal autopsy (VA) data. Its home is [verbalautopsy.org](https://verbalautopsy.org).
 
-This repository holds two parts of AVA. The desktop program, in `app/`, assigns causes of death. The packages `applyverbalautopsy` for Rust, Python and R score how well a method assigns causes of death. Both are at version 0.0.5.
+This repository holds two parts of AVA. The desktop program, in `app/`, assigns causes of death. The packages `applyverbalautopsy` for Rust, Python and R score how well a method assigns causes of death. The program is at version 0.0.6 and the packages are at 0.0.5.
+
+AVA is a pre-release, for testing and refinement on the way to version 1.0.0. We'd be glad if you tried it and told us what you find, as an [issue here](https://github.com/verbalautopsy/applyverbalautopsy/issues) or by email to [issue@verbalautopsy.org](mailto:issue@verbalautopsy.org). Please don't put real VA data in an issue or an email. Until version 1.0.0, please don't rely on AVA alone for results you will publish or act on.
 
 ## The desktop program
 
-AVA 0.0.5 runs InterVA5 and InSilicoVA on WHO 2016 and WHO 2012 interviews, on Windows, macOS and Linux. It checks your file, explains what it finds, and shows and saves the causes of death. It installs once, works offline, and needs no R, Java or Python. Your data stay on your computer. The Windows version has passed automatic tests, but nobody has tried it by hand yet. The code is new, written in Rust from the published papers and the WHO questionnaires. No code of the existing software was copied or translated.
+AVA 0.0.6 runs InterVA5 and InSilicoVA on WHO 2016 and WHO 2012 data, on Windows, macOS and Linux. It checks your file, explains what it finds, and shows and saves the causes of death. It installs once, works offline, and needs no R, Java or Python. Your data stay on your computer. The Windows version has passed automatic tests, but nobody has tried it by hand yet. The code is new, written in Rust from the published papers and the WHO questionnaires. No code of the existing software was copied or translated. The existing packages were read and run for comparison, and the experts' table, the check's rules and the conversion tables come from them, with adjustments.
 
 **[Download AVA](https://github.com/verbalautopsy/applyverbalautopsy/releases)**. The source and more about it are in [`app/`](app/README.md).
 
 - [How AVA works](docs/how-ava-works.md) describes the algorithms, with their equations and steps, and each place where AVA does something else than the existing software.
-- [Items for consideration in the openVA software](docs/items-for-consideration.md) lists what came up in the existing packages while AVA was written, which results it can affect, and what can be done. Each item is offered to the package's own repository for discussion.
+- [Items for consideration in the openVA software](docs/items-for-consideration.md) lists what came up in the existing packages while AVA was written, which results it can affect, and what can be done. Each item will be offered to the package's own repository for discussion.
 
 ## Packages for Rust, Python and R
 
@@ -58,11 +60,11 @@ Both measures depend on the cause list as well as on the deaths: CSMF accuracy t
 
 ## What comes next
 
-In the next release, the packages will run InterVA5 and InSilicoVA, so that analysts who work in code can assign causes of death from Rust, Python or R, with the same results as the desktop program.
+In their next release, the packages will run InterVA5 and InSilicoVA, so that analysts who work in code can assign causes of death from Rust, Python or R, with the same results as the desktop program.
 
 After that:
 
-- WHO 2022 interviews.
+- WHO 2022 data.
 - Software for doing the interviews, which checks the answers while the interview is going on.
 - The other established methods, and calibration of the results.
 - Open, versioned data for every method (the instruments, the mappings between them, and the symptom–cause information), with a way for experts to propose and review corrections.
@@ -71,13 +73,13 @@ After that:
 
 - [help@verbalautopsy.org](mailto:help@verbalautopsy.org): general help with AVA.
 - [info@verbalautopsy.org](mailto:info@verbalautopsy.org): general information about AVA and its related projects.
-- [issue@verbalautopsy.org](mailto:issue@verbalautopsy.org): to report an issue (a problem, a mistake or a suggestion). Please say what happened and which version of AVA you used.
+- [issue@verbalautopsy.org](mailto:issue@verbalautopsy.org): to report an issue (a problem, a mistake or a suggestion). Please say what happened and which version of AVA you used, and leave out anything about real people.
 
 ## How to cite
 
 Clark SJ. AVA (apply verbal autopsy). Zenodo. https://doi.org/10.5281/zenodo.25070919
 
-That DOI covers every version and resolves to the latest. Each version also has a DOI of its own, listed on the Zenodo page; version 0.0.1 is https://doi.org/10.5281/zenodo.25070920. `CITATION.cff` gives the same in machine-readable form (GitHub's "Cite this repository" button).
+That DOI covers every version and resolves to the latest. The versions on Zenodo also have a DOI each, listed there; version 0.0.1 is https://doi.org/10.5281/zenodo.25070920. `CITATION.cff` gives the same in machine-readable form (GitHub's "Cite this repository" button).
 
 ## References
 

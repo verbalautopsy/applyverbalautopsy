@@ -5,7 +5,7 @@ message: >-
   the author reviewed everything it produced.
 title: "AVA (apply verbal autopsy)"
 type: software
-version: 0.0.5
+version: 0.0.6
 date-released: "2026-12-27"
 doi: 10.5281/zenodo.25070919
 license: GPL-3.0-or-later
@@ -73,6 +73,28 @@ references:
     end: 1049
     year: 2016
     doi: 10.1080/01621459.2016.1152191
+  - type: article
+    title: "The openVA toolkit for verbal autopsies"
+    authors:
+      - {family-names: Li, given-names: Zehang Richard}
+      - {family-names: Thomas, given-names: Jason}
+      - {family-names: Choi, given-names: Eungang}
+      - {family-names: McCormick, given-names: Tyler H.}
+      - {family-names: Clark, given-names: Samuel J.}
+    journal: The R Journal
+    volume: 14
+    issue: 4
+    start: 316
+    end: 334
+    year: 2023
+    doi: 10.32614/RJ-2023-020
+  - type: software
+    title: "InSilicoVA (R package)"
+    authors:
+      - {family-names: Li, given-names: Zehang Richard}
+      - {family-names: McCormick, given-names: Tyler}
+      - {family-names: Clark, given-names: Sam}
+    version: 1.4.2
   - type: software
     title: "InterVA5 (R package)"
     authors:
@@ -86,6 +108,12 @@ references:
   - type: software
     title: "pyCrossVA (Python package)"
     authors:
+      - alias: ekarpinskiMITRE
+      - alias: pkmitre
+      - alias: owentrigueros
+      - {family-names: Choi, given-names: Peter}
+      - {family-names: Chu, given-names: Yue}
+      - {family-names: Thomas, given-names: Jason}
       - name: "The openVA Team"
     version: "1.01"
   - type: article
@@ -107,7 +135,7 @@ references:
         given-names: Alan D.
     journal: Population Health Metrics
     volume: 13
-    issue: 28
+    start: 28
     year: 2015
     doi: 10.1186/s12963-015-0061-1
   - type: article
@@ -141,7 +169,7 @@ references:
         given-names: Alan D.
     journal: Population Health Metrics
     volume: 9
-    issue: 28
+    start: 28
     year: 2011
     doi: 10.1186/1478-7954-9-28
   - type: article
@@ -161,6 +189,6 @@ references:
         given-names: Alan D.
     journal: Population Health Metrics
     volume: 12
-    issue: 7
+    start: 7
     year: 2014
     doi: 10.1186/1478-7954-12-7
